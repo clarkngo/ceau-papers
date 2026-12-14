@@ -1,0 +1,2758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEAU Paper Defense Guide</title>
+<meta name="description" content="Study guide for the sociomaterial CEAU paper (Research Charter V5 and Paper 1 master draft V2): concepts, labels, propositions, tough questions, a draft-consistency review and quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a study binder. Sticky contents rail on the left (desktop), one reading column;
+     Research Charter = blue, master draft manuscript = orange, a failure/missing cost = red. */
+  :root {
+    --paper: #f4f6f8;
+    --card: #ffffff;
+    --ink: #131c27;
+    --muted: #586474;
+    --line: #dce1e8;
+    --orig: #2a6fc9;
+    --rev: #c9561c;
+    --loss: #b8322a;
+    --good: #2f7d4f;
+    --tint: #e9eef5;
+    --display: "Spectral", Georgia, "Times New Roman", serif;
+    --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e141b; --card: #151e28; --ink: #e5eaf0; --muted: #9ba7b6; --line: #273443;
+      --orig: #6aa6f2; --rev: #f0925e; --loss: #f07a70; --good: #6cc492; --tint: #1b2633;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e141b; --card: #151e28; --ink: #e5eaf0; --muted: #9ba7b6; --line: #273443;
+    --orig: #6aa6f2; --rev: #f0925e; --loss: #f07a70; --good: #6cc492; --tint: #1b2633;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); }
+  .wrap {
+    max-width: 1180px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 72px;
+  }
+  a { color: var(--orig); }
+  :focus-visible { outline: 2px solid var(--orig); outline-offset: 2px; border-radius: 3px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 600; }
+  h3 { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0; }
+  .eyebrow { font: 600 0.72rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: var(--mono); font-size: 0.88em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .o { color: var(--orig); font-weight: 600; }
+  .r { color: var(--rev); font-weight: 600; }
+  .x { color: var(--loss); font-weight: 600; }
+
+  /* ticker tape: real extreme days from the data */
+  .tape {
+    border-bottom: 1px solid var(--line); background: var(--card);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 8px; overflow-x: auto; white-space: nowrap;
+    font: 500 0.78rem/1.4 var(--mono); color: var(--muted);
+  }
+  .tape span { margin-right: 22px; }
+  .tape b { font-weight: 500; }
+  .tape .dn { color: var(--loss); }
+  .tape .up { color: var(--good); }
+
+  header.hero { padding-block: 44px 28px; display: grid; gap: 14px; max-width: 760px; }
+  header.hero .lede { font-size: 1.12rem; color: var(--muted); max-width: 64ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.86rem; color: var(--muted); }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+  nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); font-size: 0.88rem; }
+  nav.toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+  nav.toc li { counter-increment: toc; }
+  nav.toc a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  nav.toc a::before { content: counter(toc) "  "; font-family: var(--mono); color: var(--muted); font-size: 0.8em; }
+  nav.toc a:hover { background: var(--tint); }
+  main { min-width: 0; display: grid; gap: 64px; }
+  section { display: grid; gap: 18px; scroll-margin-top: 20px; min-width: 0; }
+  .sec-head { display: grid; gap: 8px; border-top: 2px solid var(--ink); padding-top: 14px; }
+  .sec-head p { color: var(--muted); max-width: 68ch; }
+  .prose { max-width: 70ch; display: grid; gap: 12px; }
+
+  /* pitch script */
+  .pitch { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; display: grid; gap: 12px; }
+  .pitch ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+  .pitch li::marker { font-family: var(--mono); color: var(--muted); }
+  .say { font-family: var(--display); font-size: 1.12rem; line-height: 1.5; }
+
+  /* four ideas */
+  .ideas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .idea { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+  .idea .tag { font: 500 0.75rem/1 var(--mono); color: var(--muted); }
+  .idea .ev { font-size: 0.9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  /* simulator */
+  .sim { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 18px; }
+  .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .ctl { display: grid; gap: 6px; }
+  .ctl label { font-weight: 600; font-size: 0.92rem; display: flex; justify-content: space-between; gap: 8px; }
+  .ctl output { font-family: var(--mono); font-weight: 500; }
+  .ctl small { color: var(--muted); font-size: 0.8rem; }
+  input[type=range] { width: 100%; accent-color: var(--ink); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.chip, .chip {
+    font: 500 0.82rem/1 var(--body); padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  }
+  button.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .bars { display: grid; gap: 14px; }
+  .bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 92px; gap: 10px; align-items: center; font-size: 0.9rem; }
+  .track { height: 16px; background: var(--tint); border-radius: 4px; position: relative; overflow: hidden; }
+  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transition: width 0.25s ease; }
+  .fill.o { background: var(--orig); }
+  .fill.r { background: var(--rev); }
+  .bar-val { font-family: var(--mono); text-align: right; }
+  .readout { font-size: 0.95rem; background: var(--tint); border-radius: 8px; padding: 12px 14px; }
+
+  /* glossary */
+  .gtools { display: grid; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--paper); padding-block: 10px; z-index: 2; }
+  .search { width: 100%; font: 400 1rem var(--body); padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-size: 0.82rem; color: var(--muted); }
+  .glist { display: grid; gap: 28px; }
+  .group { display: grid; gap: 10px; }
+  .group > h3 { font-size: 1.05rem; color: var(--muted); font-family: var(--body); font-weight: 600; letter-spacing: 0.02em; }
+  .term { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+  .term h4 { margin: 0; font: 600 1.08rem/1.3 var(--display); }
+  .term h4 .aka { font: 400 0.8rem var(--body); color: var(--muted); margin-left: 6px; }
+  .term .plain { font-size: 1rem; }
+  .facets { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 14px; font-size: 0.92rem; margin: 0; }
+  .facets dt { font: 600 0.7rem/1.9 var(--body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .facets dd { margin: 0; min-width: 0; overflow-x: auto; }
+  .facets dd.ask { font-style: italic; }
+  .nohits { color: var(--muted); }
+
+  /* tables */
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font: 600 0.72rem/1.3 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--tint); }
+  tbody tr:last-child td { border-bottom: 0; }
+  tr.is-o td:first-child { box-shadow: inset 3px 0 0 var(--orig); }
+  tr.is-r td:first-child { box-shadow: inset 3px 0 0 var(--rev); }
+  td.fail { color: var(--loss); }
+  td.pass { color: var(--good); }
+  .read { font-size: 0.93rem; color: var(--muted); max-width: 72ch; }
+  .note { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; color: var(--muted); font-size: 0.93rem; max-width: 72ch; }
+
+  /* Q&A */
+  .qa { display: grid; gap: 8px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+  details[open] summary::after { content: "−"; }
+  summary .lvl { font: 500 0.72rem/1.9 var(--mono); color: var(--muted); grid-column: 1; }
+  .ans { padding: 0 18px 16px; display: grid; gap: 10px; max-width: 74ch; }
+  .ans ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .qa-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* say / avoid */
+  .pairs { display: grid; gap: 8px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); font-size: 0.93rem; }
+  .pair > div { padding: 12px 14px; }
+  .pair .no { border-right: 1px solid var(--line); color: var(--muted); }
+  .pair .no::before { content: "Avoid  "; font: 600 0.68rem var(--body); letter-spacing: 0.08em; color: var(--loss); }
+  .pair .yes::before { content: "Say  "; font: 600 0.68rem var(--body); letter-spacing: 0.08em; color: var(--good); }
+
+  /* formulas */
+  .formulas { display: grid; gap: 10px; }
+  .f { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .f .fname { font-weight: 600; font-size: 0.92rem; }
+  .f .fname small { display: block; font-weight: 400; color: var(--muted); }
+  .f .fmath { overflow-x: auto; min-width: 0; }
+
+  /* references */
+  .refs { display: grid; gap: 8px; }
+  .ref { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+  .ref b { font-weight: 600; }
+
+  /* flashcards */
+  .card-q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px; display: grid; gap: 14px; min-height: 220px; align-content: start; }
+  .card-q .front { font: 600 1.6rem/1.2 var(--display); }
+  .card-q .back { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.btn { font: 600 0.9rem var(--body); padding: 10px 16px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  button.btn.ghost { background: transparent; color: var(--ink); }
+  .score { font-size: 0.85rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    nav.toc { position: static; }
+    nav.toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .ideas, .controls { grid-template-columns: minmax(0, 1fr); }
+    .facets { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .facets dd { margin-bottom: 6px; }
+    .bar-row { grid-template-columns: minmax(0, 1fr) 84px; }
+    .bar-row .track { grid-column: 1 / -1; grid-row: 2; }
+    .f, .ref { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .pair { grid-template-columns: minmax(0, 1fr); }
+    .pair .no { border-right: 0; border-bottom: 1px solid var(--line); }
+    nav.toc ol { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+  /* plain-language equations */
+  .decoder-big { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; }
+  .dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; font-size: 0.92rem; }
+  .dgrid > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; }
+  .dgrid b { font: 600 1.15rem var(--display); grid-row: span 2; }
+  .dgrid i { font-size: 0.75rem; color: var(--muted); display: none; }
+  .dgrid span { color: var(--ink); }
+  .plain-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+  .pc-head { display: flex; gap: 12px; align-items: center; }
+  .step { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 0.9rem var(--mono); }
+  .eqline { font: 500 1.08rem/1.5 var(--mono); background: var(--tint); border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+  .picture { font-size: 1rem; }
+  .example { font-size: 0.95rem; border-left: 3px solid var(--rev); padding-left: 12px; }
+  .takeaway { font: 600 1.02rem/1.45 var(--display); }
+  .takeaway::before { content: "Aha: "; color: var(--good); }
+  .recipe { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; font-size: 0.93rem; }
+  .recipe > div { font: 600 0.92rem var(--mono); }
+  .c-floor { color: #7a6a1f; } .c-react { color: var(--loss); } .c-mem { color: var(--orig); } .c-gamma { color: var(--rev); }
+  .viz { margin: 0; display: grid; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+  .viz figcaption { font-size: 0.85rem; color: var(--muted); }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .viz text { font-family: var(--body); fill: var(--ink); }
+  .viz .tk, .viz .tick text { font-size: 12px; fill: var(--muted); }
+  .viz .tick text { text-anchor: middle; }
+  .viz .lbl { font-size: 13px; }
+  .viz .lbl.loss, .viz .loss { fill: var(--loss); }
+  .viz .lbl.o { fill: var(--orig); } .viz .lbl.r { fill: var(--rev); }
+  .viz .ax, .viz .tick line { stroke: var(--muted); stroke-width: 1.2; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .dot-ink { fill: var(--ink); } .viz .dot-loss { fill: var(--loss); }
+  .viz .arrow-loss { stroke: var(--loss); stroke-width: 2; fill: none; }
+  .viz .ah { fill: var(--loss); }
+  .viz .bar-mut { fill: var(--muted); opacity: 0.55; } .viz .bar-loss { fill: var(--loss); } .viz .bar-ink { fill: var(--ink); }
+  .viz .line-o { stroke: var(--orig); stroke-width: 2.5; fill: none; } .viz .line-r { stroke: var(--rev); stroke-width: 2.5; fill: none; }
+  .viz .area-r { fill: var(--rev); opacity: 0.25; stroke: var(--rev); stroke-width: 2; }
+  .viz .area-loss { fill: var(--loss); opacity: 0.45; }
+  .viz .mark { stroke: var(--ink); stroke-dasharray: 4 4; } .viz .mark-loss { stroke: var(--loss); stroke-width: 2; stroke-dasharray: 5 4; }
+  .viz .contour ellipse { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .viz .tri { fill: var(--orig); fill-opacity: 0.08; stroke: var(--orig); stroke-width: 1.5; }
+  .viz .t1 { stroke-opacity: 0.3; } .viz .t2 { stroke-opacity: 0.4; } .viz .t3 { stroke-opacity: 0.5; } .viz .t4 { stroke-opacity: 0.6; } .viz .t5 { stroke-opacity: 0.75; } .viz .t6 { stroke-opacity: 0.9; }
+  .viz .cell { fill: var(--tint); stroke: var(--line); } .viz .cell-hit { fill: var(--loss); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .sw.floor, .seg.floor { background: #b39b2c; } .sw.react, .seg.react { background: var(--loss); } .sw.mem, .seg.mem { background: var(--orig); }
+  .sw.o { background: var(--orig); } .sw.r { background: var(--rev); } .sw.mut { background: var(--muted); opacity: 0.55; } .sw.ink { background: var(--ink); }
+  .stack-rows { display: grid; gap: 10px; }
+  .srow { display: grid; grid-template-columns: 90px minmax(0, 1fr) 120px; gap: 10px; align-items: center; font-size: 0.88rem; }
+  .strack { display: flex; height: 18px; background: var(--tint); border-radius: 4px; overflow: hidden; }
+  .seg { display: block; height: 100%; }
+  .sval { font-family: var(--mono); font-size: 0.82rem; text-align: right; }
+  .switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sw-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; font-size: 0.92rem; }
+  .sw-card .big { font: 600 1.25rem var(--display); }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; font: 500 0.85rem var(--mono); }
+  .toggle i { width: 40px; height: 22px; border-radius: 11px; background: var(--line); position: relative; }
+  .toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .toggle.on i { background: var(--rev); } .toggle.on i::after { left: 21px; }
+  .hbars { display: grid; gap: 8px; }
+  .hrow { display: grid; grid-template-columns: 190px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 0.86rem; }
+  .htrack { position: relative; height: 16px; background: var(--tint); border-radius: 4px; }
+  .hfill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+  .hfill.loss { background: var(--loss); } .hfill.good { background: var(--good); } .hfill.o { background: var(--orig); } .hfill.r { background: var(--rev); } .hfill.mut { background: var(--muted); opacity: 0.6; }
+  .href { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink); z-index: 1; }
+  .hval { font-family: var(--mono); text-align: right; }
+  .hnote { font-size: 0.8rem; color: var(--muted); }
+
+  /* mini quizzes */
+  .quiz { border: 1px dashed var(--ink); border-radius: 10px; padding: 14px 16px; display: grid; gap: 14px; background: var(--card); }
+  .quiz-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .quiz-head .eyebrow { color: var(--ink); }
+  .quiz-score { font: 500 0.85rem var(--mono); color: var(--muted); }
+  .qz { display: grid; gap: 8px; }
+  .qz-q { font-weight: 600; }
+  .qz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .qz-opt { font: 400 0.9rem/1.35 var(--body); text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .qz-opt:hover:not(:disabled) { border-color: var(--ink); }
+  .qz-opt:disabled { cursor: default; opacity: 0.6; }
+  .qz-opt.ok { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); opacity: 1; }
+  .qz-opt.bad { border-color: var(--loss); background: color-mix(in srgb, var(--loss) 14%, var(--card)); opacity: 1; }
+  .qz-why { font-size: 0.9rem; background: var(--tint); border-radius: 8px; padding: 8px 12px; }
+  .qz-why .g { color: var(--good); } .qz-why .x { color: var(--loss); }
+  .qz-reset { justify-self: start; }
+  .tally { font: 500 0.82rem var(--mono); color: var(--muted); margin-top: 12px; display: block; }
+  #exam { border-style: solid; }
+  @media (max-width: 640px) {
+    .dgrid, .switches, .qz-opts { grid-template-columns: minmax(0, 1fr); }
+    .recipe { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .recipe > p { margin-bottom: 8px; }
+    .srow { grid-template-columns: minmax(0, 1fr) 110px; }
+    .srow .strack { grid-column: 1 / -1; grid-row: 2; }
+    .hrow { grid-template-columns: minmax(0, 1fr) 50px; }
+    .hrow .htrack { grid-column: 1 / -1; grid-row: 2; }
+    .plain-card { padding: 16px; }
+  }
+
+  .symtab table { font-size: 0.88rem; }
+  .symtab td, .symtab th { white-space: normal; vertical-align: top; text-align: left; }
+  .symtab td.sym { font: 600 1.1rem var(--display); white-space: nowrap; }
+  .symtab td:nth-child(2) { color: var(--muted); font-style: italic; white-space: nowrap; }
+  .symtab td:nth-child(3) { font-weight: 600; }
+  .trio { display: grid; gap: 14px; }
+  .family { display: grid; gap: 6px; justify-items: start; }
+  .fam { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--paper); display: grid; gap: 2px; min-width: 260px; }
+  .fam b { font: 600 1rem var(--display); }
+  .fam span { font-size: 0.85rem; } .fam small { color: var(--muted); }
+  .fam.r-fam { border-color: var(--rev); box-shadow: inset 3px 0 0 var(--rev); }
+  .family .arrow { font: 500 0.8rem var(--mono); color: var(--muted); padding-left: 18px; }
+  .family .arrow::before { content: "↓  "; }
+  @media (max-width: 640px) { .fam { min-width: 0; width: 100%; } }
+  .map { margin: 4px 0; font-size: 0.88rem; }
+  .map td, .map th { white-space: normal; text-align: left; vertical-align: top; }
+
+  /* collapsible cards and quizzes */
+  [data-fold] > .pc-head, [data-fold] > .quiz-head { cursor: pointer; user-select: none; }
+  [data-fold] > .pc-head::after, [data-fold] > .quiz-head::after { content: "+"; margin-left: auto; font: 500 1.1rem var(--mono); color: var(--muted); padding-left: 10px; }
+  .open > .pc-head::after, .open > .quiz-head::after { content: "−"; }
+  .plain-card[data-fold] > .pc-head:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+  .plain-card.closed > :not(.pc-head) { display: none; }
+  .plain-card.closed { padding-block: 14px; }
+  .quiz.closed > :not(.quiz-head) { display: none; }
+  .quiz-head .quiz-score:empty { display: none; }
+  .fold-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  #toTop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 5;
+    font: 600 0.85rem var(--body); padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,.15); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #toTop.show { opacity: 1; pointer-events: auto; }
+  .decoder-big.closed > :not(.pc-head) { display: none; }
+  .term.closed .facets { display: none; }
+  [data-fold] > h4 { cursor: pointer; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  [data-fold] > h4::after { content: "+ details"; margin-left: auto; font: 500 0.75rem var(--mono); color: var(--muted); }
+  .term.open > h4::after { content: "− hide"; }
+  .fold-end { display: flex; margin: 14px 0 0 auto; align-items: center; gap: 6px; font: 600 0.8rem var(--body); color: var(--muted);
+    background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .fold-end:hover { color: var(--ink); border-color: var(--muted); }
+  .fold-end b { font: 500 1rem var(--mono); line-height: 1; }
+  .quiz > .fold-end { display: inline-flex; margin: 10px 0 0 8px; float: right; }
+  /* CEAU guide additions */
+  .sw-card { font: inherit; color: var(--ink); background: var(--paper); text-align: left; cursor: pointer; }
+  .sw-card[aria-pressed="true"] { border-color: var(--rev); box-shadow: inset 3px 0 0 var(--rev); background: var(--card); }
+  .sw-card > span:last-child { color: var(--muted); font-size: 0.88rem; }
+  select.search { width: 100%; font: 400 16px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .viz .bx-mut { fill: var(--muted); opacity: 0.25; } .viz .bx-o { fill: var(--orig); } .viz .bx-loss { fill: var(--loss); } .viz .bx-good { fill: var(--good); }
+  .viz .lbl.good { fill: var(--good); }
+  .viz .lbl-in { font-size: 13px; font-weight: 600; fill: #fff; }
+  .viz .bx-gov { fill: var(--tint); stroke: var(--line); }
+  .viz .layer rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; }
+  .viz .lt { font-size: 13.5px; font-weight: 700; } .viz .ls { font-size: 12px; fill: var(--muted); }
+  .viz .arr { stroke: var(--ink); stroke-width: 1.8; fill: none; } .viz .arr.dash { stroke-dasharray: 6 5; stroke: var(--rev); }
+  .viz .ah2 { fill: var(--ink); }
+  .ans .sayline { font-family: var(--display); font-size: 1.02rem; }
+  .tbl table.map td, .tbl table.map th { white-space: normal; text-align: left; vertical-align: top; }
+
+</style>
+</head>
+<body>
+<div class="tape" aria-label="The paper at a glance">
+  <span>THE CEAU PAPER AT A GLANCE:</span>
+  <span><b>2</b> linked papers</span>
+  <span><b>3</b> research questions</span>
+  <span><b>7</b> literature streams</span>
+  <span><b>36</b> distinct candidate works</span>
+  <span><b>4</b> framework layers</span>
+  <span><b>4</b> CEAU stages</span>
+  <span><b>5</b> effectiveness dimensions</span>
+  <span><b>8</b> propositions</span>
+  <span><b>7</b> poor-fit criteria</span>
+  <span>journal target <b>5,000–7,000</b> words</span>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Sociomaterial CEAU paper · Study guide · Work in progress</span>
+    <h1>CEAU Paper Defense Guide</h1>
+    <p class="lede">Every idea, label and name in the Research Charter (V5) and the Paper 1 master draft (V2), explained plainly and tied back to the drafts. It also covers the questions a reviewer is likely to ask, and where the two drafts don't line up yet. Use it to get ready to review Jim's sections and to defend the argument out loud.</p>
+    <div class="meta">
+      <span>Jim O'Farrell, Ph.D. &amp; Clark Jason Ngo</span>
+      <span>Sources: Research Charter V5 and Conceptual Paper Master Draft V2 (both dated 26 Nov 2026)</span>
+      <span>No participant data; nothing here is a finding</span>
+      <span><a href="./">CEAU papers home</a> · <a href="https://clarkngo.github.io/stc-transformation/">STC hub</a> · <a href="https://clarkngo.github.io/stc-transformation/jim-paper-clark-workpack.html">Clark's work pack</a> · <a href="https://clarkngo.github.io/stc-transformation/jim-ofarrell-collaboration.html">Collaboration</a></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <span class="eyebrow">Contents</span>
+      <ol>
+        <li><a href="#pitch">The paper in one minute</a></li>
+        <li><a href="#ideas">Four ideas to own</a></li>
+        <li><a href="#feel">Feel the framework</a></li>
+        <li><a href="#plain">Labels &amp; concepts, dumbed down</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#numbers">The structure, explained</a></li>
+        <li><a href="#review">Reviewing Jim's drafts</a></li>
+        <li><a href="#questions">Tough questions</a></li>
+        <li><a href="#words">Say this, not that</a></li>
+        <li><a href="#formulas">Framework sheet</a></li>
+        <li><a href="#sources">Who said what</a></li>
+        <li><a href="#drill">Flashcard drill</a></li>
+        <li><a href="#exam-sec">Final exam</a></li>
+      </ol>
+      <span class="tally" id="quizTally"></span>
+    </nav>
+
+    <main>
+      <!-- 1 -->
+      <section id="pitch">
+        <div class="sec-head">
+          <span class="eyebrow">Section 1</span>
+          <h2>The paper in one minute</h2>
+          <p>If you remember nothing else, be able to say these five sentences out loud without notes.</p>
+        </div>
+        <div class="pitch">
+          <ol>
+            <li class="say">When a learner hands in polished work made with AI, the work alone doesn't tell us what <em>they</em> understand or can do on their own. That is a problem of <strong>inference</strong>, not just of cheating.</li>
+            <li class="say">We use <strong>sociomateriality</strong> (Orlikowski) to say learning happens in a whole arrangement of people, AI, task, language, culture and devices. So evidence of learning has to be read in that arrangement.</li>
+            <li class="say">We propose <strong>effective AI-supported instruction</strong> as five separate checks: verified learning, retained learner agency, contextual fidelity, ethical legitimacy and feasible access. A strong score on one can't make up for a weak score on another.</li>
+            <li class="say"><strong>CEAU</strong> (Create/Scaffold, Evaluate, Analyze, Understand &amp; Refine), a design we developed, is one <em>candidate</em> way to make a learner's judgment visible. We compare it with the AI Assessment Scale and Sydney's two-lane approach, and we name seven ways it could fail.</li>
+            <li class="say">Paper 1 is conceptual: a four-layer framework and eight testable propositions, with no participant data. Paper 2 would test them in the field with generic, language-localized and fully contextualized versions of the same lesson.</li>
+          </ol>
+        </div>
+        <p class="note"><b>Two papers, one charter.</b> The <span class="o">Research Charter (V5)</span> plans both studies. The <span class="r">master draft (V2)</span> is Paper 1, working title <em>Beyond One-Size-Fits-All AI Learning: A Sociomaterial Framework for Contextualized Education and Authentic Assessment</em>. Throughout this page, <span class="o">blue</span> marks the charter and <span class="r">orange</span> marks the manuscript.</p>
+        <p class="note"><b>Who does what (charter milestones):</b> Clark delivers the CEAU rubric, the comparisons with other approaches and Figure 1 by 4 Dec. Both authors do the synthesis, propositions, evidence map and contributor roles by 11 Dec. Jim integrates the manuscript by 18 Dec and Clark edits it. Joint revision runs 5–12 Jan. Clark coordinates the ACBSP Baltimore abstract (19 Jan 2027), and Jim submits to the <em>Transnational Journal of Business</em> (31 Jan 2027).</p>
+        <div class="quiz" data-quiz="pitch"></div>
+      </section>
+
+      <!-- 2 -->
+      <section id="ideas">
+        <div class="sec-head">
+          <span class="eyebrow">Section 2</span>
+          <h2>Four ideas to own</h2>
+          <p>Each one is a plain observation, then the technical name, then where the drafts make the point.</p>
+        </div>
+        <div class="ideas">
+          <div class="idea">
+            <span class="tag">The inference problem</span>
+            <h3>A good answer isn't proof of a good learner</h3>
+            <p>Two learners can hand in the same price for a batch of mangoes. One worked it out and caught the AI's mistake. The other copied the AI. The answer looks identical.</p>
+            <p class="ev">In the drafts: the manuscript opens with an AI-generated community proposal whose quality "alone does not establish" understanding (¶8). It also notes this holds even when AI use is fully disclosed and permitted.</p>
+          </div>
+          <div class="idea">
+            <span class="tag">Sociomateriality</span>
+            <h3>Learning happens in a setup, not in a head alone</h3>
+            <p>What a learner can show depends on the people, the AI, the language, the task and the phone or laptop they have. Change the setup and you change what you can see.</p>
+            <p class="ev">In the drafts: the unit of analysis is the "learning-and-assessment practice" (ms ¶30). The learner stays morally accountable, but competence isn't legible from an isolated output.</p>
+          </div>
+          <div class="idea">
+            <span class="tag">A bounded construct</span>
+            <h3>"Effective" means passing five separate checks</h3>
+            <p>A lesson can reach more people and still teach nothing, or teach well while using community knowledge without permission. You report each check; you don't average them.</p>
+            <p class="ev">In the drafts: the five dimensions "must be evaluated separately and may conflict" (abstract). Completion, fluency or satisfaction alone never qualify (ms ¶100).</p>
+          </div>
+          <div class="idea">
+            <span class="tag">Candidate, not champion</span>
+            <h3>CEAU is put up to be tested, and to fail</h3>
+            <p>We built CEAU, so we're biased. The paper deals with that by comparing it with two outside approaches and declaring, in advance, seven results that would count against it.</p>
+            <p class="ev">In the drafts: seven predeclared poor-fit criteria appear in both the charter (¶35) and the manuscript (table after ¶91), and they match. The 20/80 split is called an unvalidated heuristic.</p>
+          </div>
+        </div>
+        <div class="quiz" data-quiz="ideas"></div>
+      </section>
+
+      <!-- 3 -->
+      <section id="feel">
+        <div class="sec-head">
+          <span class="eyebrow">Section 3</span>
+          <h2>Feel the framework</h2>
+          <p>This is the charter's mango-pricing example. A learner sells a batch for $25. The AI tutor counts $20 in costs and says $5 is left, but it forgot $4 of transport. Every learner below submits the same $25 price. Switch on what this learner actually did, and choose the setting, to see what an educator can and can't infer.</p>
+        </div>
+        <div class="sim">
+          <div class="presets" role="group" aria-label="Example learners">
+            <button class="chip" type="button" data-preset="copy">Copied the AI</button>
+            <button class="chip" type="button" data-preset="catch">Caught the cost, never re-tested</button>
+            <button class="chip" type="button" data-preset="full">Full CEAU evidence</button>
+          </div>
+          <div class="switches" id="stageSwitches">
+            <button class="sw-card" type="button" data-stage="0" aria-pressed="false"><span class="toggle"><i></i>Create/Scaffold</span><span>Set up the problem and gave the AI the costs it needed.</span></button>
+            <button class="sw-card" type="button" data-stage="1" aria-pressed="false"><span class="toggle"><i></i>Evaluate</span><span>Checked the AI's answer and caught the missing $4 transport cost.</span></button>
+            <button class="sw-card" type="button" data-stage="2" aria-pressed="false"><span class="toggle"><i></i>Analyze</span><span>Compared options and explained whether $25 is still a sensible price.</span></button>
+            <button class="sw-card" type="button" data-stage="3" aria-pressed="false"><span class="toggle"><i></i>Understand &amp; Refine</span><span>Two weeks later, priced tomatoes without AI and explained the transport effect.</span></button>
+          </div>
+          <div class="ctl">
+            <label for="setting">Learning setting (P1, P5)</label>
+            <select id="setting" class="search">
+              <option value="laptop">Laptop class: chat log and written reflection</option>
+              <option value="phone">Shared basic phone, low bandwidth: voice explanation</option>
+              <option value="elder">Working with a local educator or community knowledge holder</option>
+            </select>
+          </div>
+          <div class="bars" aria-live="polite">
+            <div class="bar-row"><span>Profit the learner claims</span><div class="track"><div class="fill r" id="bProfit"></div></div><span class="bar-val" id="vProfit"></span></div>
+            <div class="bar-row"><span>Product-only grade</span><div class="track"><div class="fill o" id="bProd"></div></div><span class="bar-val" id="vProd"></span></div>
+            <div class="bar-row"><span>CEAU evidence of judgment</span><div class="track"><div class="fill r" id="bCeau"></div></div><span class="bar-val" id="vCeau"></span></div>
+          </div>
+          <p class="readout" id="readout"></p>
+          <p class="readout" id="channel"></p>
+        </div>
+        <p class="read">How it works: the arithmetic is the charter's ($25 − $20 = $5, and $5 − $4 transport = $1). The product-only grade never moves, because every learner submits $25: that is the inference problem. The CEAU bar counts stages with evidence. It is a teaching aid, not a scored rubric; the real rubric is Clark's 4 Dec deliverable.</p>
+        <div class="quiz" data-quiz="feel"></div>
+      </section>
+
+      <!-- 4 -->
+      <section id="plain">
+        <div class="sec-head">
+          <span class="eyebrow">Section 4</span>
+          <h2>Labels &amp; concepts, dumbed down</h2>
+          <p>Every abbreviation and name, said out loud. Then the ideas people forget most, then the core argument rebuilt one step at a time. Each step starts with an everyday picture, decodes the parts, and plugs in the drafts' own example.</p>
+        </div>
+
+        <div class="fold-tools">
+          <button class="chip" type="button" id="expandCards">Expand all cards</button>
+          <button class="chip" type="button" id="collapseCards">Collapse all cards</button>
+        </div>
+        <div class="decoder-big" id="symbols">
+          <div class="pc-head"><span class="eyebrow">The whole cast of labels and names (34): how to say them and what they mean</span></div>
+          <div class="tbl symtab">
+            <table>
+              <thead><tr><th>Label</th><th>Say it</th><th>Stands for</th><th>What it means here</th></tr></thead>
+              <tbody>
+              <tr><td class="sym">CEAU</td><td>"see-ee-ay-you" (spell it)</td><td>Create/Scaffold, Evaluate, Analyze, Understand &amp; Refine</td><td>Our candidate assessment design: four stages where a learner's judgment can be seen.</td></tr>
+              <tr><td class="sym">C/S</td><td>"create or scaffold"</td><td>Create/Scaffold stage</td><td>Framing the task and directing the AI. The "20" in 20/80.</td></tr>
+              <tr><td class="sym">E · A · U&amp;R</td><td>"evaluate, analyze, understand and refine"</td><td>The other three stages</td><td>Checking, comparing and revising. The "80" in 20/80.</td></tr>
+              <tr><td class="sym">20/80</td><td>"twenty-eighty"</td><td>Design emphasis</td><td>About 20% of effort on Create, 80% on the rest. An unvalidated heuristic, not a measured optimum.</td></tr>
+              <tr><td class="sym">RQ1–RQ3</td><td>"R-Q one"</td><td>Paper 1 research questions</td><td>Explanation, conditions, assessment.</td></tr>
+              <tr><td class="sym">P1–P8</td><td>"P one to P eight"</td><td>The eight propositions</td><td>Testable claims. Don't confuse with Paper 2's "P2-RQ" labels.</td></tr>
+              <tr><td class="sym">P2-RQ1–3</td><td>"Paper-two R-Q one"</td><td>Paper 2 research questions</td><td>Outcomes, mechanisms, variation. "P2" here means Paper 2, not Proposition 2.</td></tr>
+              <tr><td class="sym">H1–H4</td><td>"H one"</td><td>Paper 2 hypotheses</td><td>Charter only: immediate gains, delayed gains, why gains happen, low-bandwidth reach.</td></tr>
+              <tr><td class="sym">A · B · C</td><td>"condition A, B, C"</td><td>Paper 2 conditions</td><td>A generic, B language-localized, C language plus cultural/occupational adaptation.</td></tr>
+              <tr><td class="sym">AIAS</td><td>"A-I-A-S" or "ay-yas"</td><td>AI Assessment Scale</td><td>Perkins et al. (2024): sets how much AI use an assessment permits.</td></tr>
+              <tr><td class="sym">Lane 1 / Lane 2</td><td>"lane one, lane two"</td><td>Sydney two-lane approach</td><td>Lane 1 secure, no outside aids; Lane 2 open, AI allowed responsibly.</td></tr>
+              <tr><td class="sym">GenAI</td><td>"gen-A-I"</td><td>Generative AI</td><td>Models that produce text, images or code.</td></tr>
+              <tr><td class="sym">LLM</td><td>"L-L-M"</td><td>Large language model</td><td>The kind of model behind AI tutors and chat assistants.</td></tr>
+              <tr><td class="sym">SMS / IVR</td><td>"S-M-S", "I-V-R"</td><td>Text messages / interactive voice response</td><td>Ways a basic phone could reach a server-hosted AI.</td></tr>
+              <tr><td class="sym">GEI</td><td>"G-E-I"</td><td>The prospective application programme</td><td>Stackable leadership, community excellence and entrepreneurship certificates. A possible setting, not a confirmed site.</td></tr>
+              <tr><td class="sym">Project Leo</td><td>"lee-oh"</td><td>Satellite connectivity service</td><td>Named as a possible connectivity enabler, never assumed.</td></tr>
+              <tr><td class="sym">IRB</td><td>"I-R-B"</td><td>Institutional Review Board</td><td>Ethics approval. Needed before Paper 2 recruits anyone; Paper 1 uses no participant data.</td></tr>
+              <tr><td class="sym">TJB</td><td>"T-J-B"</td><td><em>Transnational Journal of Business</em></td><td>Paper 1's journal target: APA 7, 5,000–7,000 words, 31 Jan 2027.</td></tr>
+              <tr><td class="sym">ACBSP</td><td>"A-C-B-S-P"</td><td>Accreditation Council for Business Schools and Programs</td><td>Baltimore conference (24–26 June 2027). Teaching with AI abstract due 19 Jan 2027.</td></tr>
+              <tr><td class="sym">APA 7</td><td>"A-P-A seven"</td><td>APA style, 7th edition</td><td>The citation and format style the journal requires.</td></tr>
+              <tr><td class="sym">ICMJE</td><td>"I-C-M-J-E"</td><td>International Committee of Medical Journal Editors</td><td>Its criteria decide who qualifies as an author.</td></tr>
+              <tr><td class="sym">CRediT</td><td>"credit"</td><td>Contributor Roles Taxonomy</td><td>Standard labels for who did what (conceptualization, writing, and so on).</td></tr>
+              <tr><td class="sym">Zotero / LibKey</td><td>"zoh-TAIR-oh", "lib-key"</td><td>Reference manager / library link resolver</td><td>Where references are kept and how full texts are checked.</td></tr>
+              <tr><td class="sym">Bloom</td><td>"bloom"</td><td>Bloom's taxonomy</td><td>A reference point for kinds of thinking. The paper does not claim to disprove it.</td></tr>
+              <tr><td class="sym">Orlikowski</td><td>"or-lih-KOV-skee"</td><td>Wanda J. Orlikowski (MIT)</td><td>The anchor theorist: sociomateriality and constitutive entanglement.</td></tr>
+              <tr><td class="sym">Scott</td><td>"scott"</td><td>Susan V. Scott (LSE)</td><td>Orlikowski's frequent co-author (2008, 2023, 2025).</td></tr>
+              <tr><td class="sym">Jaakkola</td><td>"YAH-koh-lah"</td><td>Elina Jaakkola (2020)</td><td>Four designs for conceptual articles. Our method: theory adaptation.</td></tr>
+              <tr><td class="sym">Weick</td><td>"wike"</td><td>Karl E. Weick</td><td>Sensemaking scholar; with Patriotta (2026) on the experience of time.</td></tr>
+              <tr><td class="sym">Schlauch</td><td>"shlowkh"</td><td>M. Schlauch (2026)</td><td>The closest bridge from sociomateriality to education and literacy.</td></tr>
+              <tr><td class="sym">Uğraş</td><td>"OO-rahsh"</td><td>H. Uğraş &amp; M. Uğraş (2026)</td><td>Teachers, AI and hidden ecological costs.</td></tr>
+              <tr><td class="sym">Sociomateriality</td><td>"SOH-see-oh-muh-teer-ee-AL-ih-tee"</td><td>Social + material, together</td><td>People and technology make each other up in practice; you can't study one apart.</td></tr>
+              <tr><td class="sym">Ontology</td><td>"on-TOL-uh-jee"</td><td>What exists, and how</td><td>The "separateness" ontology treats people and tools as separate things; sociomateriality rejects it.</td></tr>
+              <tr><td class="sym">Genealogy</td><td>"jee-nee-AL-uh-jee"</td><td>Sociomaterial genealogy</td><td>Scott &amp; Orlikowski's method: trace how a particular version of AI came to be and what it includes or leaves out.</td></tr>
+              <tr><td class="sym">¶</td><td>"paragraph"</td><td>Pilcrow</td><td>Paragraph numbers in this guide point to the docx paragraphs of each draft.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="trio">
+          <article class="plain-card" id="sociomateriality">
+            <div class="pc-head"><span class="step">?</span><h3>What is sociomateriality, and "constitutive entanglement"?</h3></div>
+            <p class="picture"><b>In one line:</b> people and things don't just affect each other from the outside. A practice is made of both at once, so you can't add up "the learner's part" plus "the AI's part" plus "the phone's part".</p>
+            <p>Think of a dance with a partner. You can't say the dance is 60% you and 40% them; the dance <em>is</em> the two of you moving together. "Constitutive" means they make each other up; "entanglement" means you can't pull them apart cleanly.</p>
+            <div class="recipe">
+              <div>Separateness</div><p>The view the paper rejects: technology is an object with fixed effects on people.</p>
+              <div>Orlikowski 2007</div><p>Constitutive entanglement: the social and material are inseparable in practice.</p>
+              <div>Orlikowski &amp; Scott 2008</div><p>Names sociomateriality as a way to challenge that separation.</p>
+              <div>Our move</div><p>Bring this lens from organization studies to the question "what counts as evidence of learning?"</p>
+            </div>
+            <p class="example"><b>In the drafts:</b> the charter says the grounding is "provisional" and that related traditions (actor-network theory, agential realism) are acknowledged without merging them (¶6). The manuscript uses Scott &amp; Orlikowski (2025) as "compatible" without importing all of its commitments (¶31).</p>
+            <p class="takeaway">Learning is enacted in a configuration, not simply explained by adding the independent contributions of a learner, a model and a device.</p>
+          </article>
+
+          <article class="plain-card" id="relational-agency">
+            <div class="pc-head"><span class="step">?</span><h3>If learning is "relational", who gets the grade?</h3></div>
+            <p class="picture"><b>In one line:</b> the capacity to act is produced by the whole setup, but the learner is still the one who is accountable and gets certified.</p>
+            <p>A climber's ability to reach the top depends on the rope, the guide and the weather. But we still ask whether <em>this</em> climber can read the route. The paper keeps both ideas: the setup enables or blocks what the learner can show, and the institution still judges the individual.</p>
+            <p class="example"><b>In the drafts:</b> "The claim is not that human and nonhuman entities carry identical responsibility" (ms ¶29). The fix is to document the arrangement and collect evidence of the learner's "enacted, accountable participation within it" (ms ¶69).</p>
+            <p class="takeaway">Relational agency explains <em>what can be shown</em>; individual accountability decides <em>who is judged</em>. The paper needs both.</p>
+          </article>
+
+          <article class="plain-card" id="jaakkola">
+            <div class="pc-head"><span class="step">?</span><h3>What kind of paper is this? (Jaakkola's designs)</h3></div>
+            <p class="picture"><b>In one line:</b> a conceptual article, not an empirical study. Jaakkola (2020) describes four designs for one: theory synthesis, theory adaptation, typology and model building.</p>
+            <div class="recipe">
+              <div>Theory adaptation</div><p>Our main design: take a theory from one field (sociomateriality, organization studies) and use it to rework another (assessment in education).</p>
+              <div>Theory synthesis</div><p>Supporting role: join seven literature streams into one argument.</p>
+              <div>Model building</div><p>The output: a four-layer model and eight propositions that predict relationships.</p>
+              <div>Not a systematic review</div><p>A "selective, concept-centric theory-building review", with no meta-analysis and no claim to cover everything.</p>
+            </div>
+            <p class="example"><b>In the drafts:</b> the method is stated in ms ¶19 and charter ¶23, which also adds hypothetical scenarios and an illustrative assignment and rubric case.</p>
+            <p class="takeaway">If someone asks "where's your data?": "This is a theory-adaptation paper. The data comes in Paper 2."</p>
+          </article>
+
+          <article class="plain-card" id="warrant">
+            <div class="pc-head"><span class="step">?</span><h3>What is an "educational warrant"?</h3></div>
+            <p class="picture"><b>In one line:</b> a permission slip for using a workplace study in an education paper. Most of our sources study offices, project teams or developers, not students.</p>
+            <div class="recipe">
+              <div>1. Mechanism</div><p>Name the process the workplace study shows (for example, people shift from producing to reviewing AI output).</p>
+              <div>2. Comparable task</div><p>Point to a learning task where the same process happens.</p>
+              <div>3. Bears on competence</div><p>Explain why it tells us about a learner's competence, not just about productivity.</p>
+            </div>
+            <p class="example"><b>In the drafts:</b> ms ¶21. A source about perceptions or governance "cannot establish learning effects". Each stream in §3 ends with its warrant and its limit.</p>
+            <p class="takeaway">Workplace research gives mechanisms, not proof of learning. Say which one you're using it for.</p>
+          </article>
+
+          <article class="plain-card" id="incremental">
+            <div class="pc-head"><span class="step">?</span><h3>What are incremental and predictive validity?</h3></div>
+            <p class="picture"><b>In one line:</b> predictive validity asks "does the CEAU score predict later independent performance?" Incremental validity asks "does it predict it <em>better than what we already had</em>?"</p>
+            <p>A new weather app is only worth installing if it beats the forecast you already get. CEAU has two competitors: the finished product's grade and an initial secure no-AI test. If those already predict how the learner does two weeks later, CEAU adds nothing.</p>
+            <div class="recipe">
+              <div>Already known</div><p>The finished product's grade.</p>
+              <div>Already known</div><p>An initial secure no-AI assessment.</p>
+              <div>CEAU adds?</div><p>Only worth keeping if it improves prediction of delayed no-AI transfer after accounting for both of those (charter ¶99).</p>
+            </div>
+            <p class="example"><b>In the drafts:</b> P6 says CEAU should improve prediction of later unaided performance "beyond the finished product and an initial secure no-AI assessment" (charter ¶97). Poor-fit criteria 1 (no incremental value) and 7 (weak predictive validity) are these two ideas.</p>
+            <p class="takeaway">"Does it predict?" is the low bar. "Does it predict <em>more</em>?" is the bar CEAU has to clear.</p>
+          </article>
+
+          <article class="plain-card" id="raters">
+            <div class="pc-head"><span class="step">?</span><h3>What are blind scoring and inter-rater agreement?</h3></div>
+            <p class="picture"><b>In one line:</b> two graders score the same work without knowing anything that could bias them, then you check how often they agree.</p>
+            <p>Like two judges at a cooking contest who taste without seeing which chef made the dish. If they agree, the scorecard is measuring the food; if not, it is measuring the judge.</p>
+            <p class="example"><b>In the drafts:</b> Paper 2 has independent raters score CEAU evidence and final products "without seeing later outcomes" (charter ¶99). Poor-fit criterion 2 is "low reliability": different assessors give materially different scores.</p>
+            <p class="takeaway">A rubric two people can't apply the same way isn't measuring the learner yet.</p>
+          </article>
+
+          <article class="plain-card" id="frames">
+            <div class="pc-head"><span class="step">?</span><h3>What are technological frames?</h3></div>
+            <p class="picture"><b>In one line:</b> the assumptions and expectations a group brings to a technology, which shape how they use it and what they think it is for.</p>
+            <p>A teacher who frames an AI tutor as a "cheating machine" and a learner who frames it as "the only teacher I can afford" will use the same tool very differently.</p>
+            <p class="example"><b>In the drafts:</b> Orlikowski &amp; Gash (1994) studied groups with different frames for a groupware system (ms ¶57). The paper uses this as a mechanism for why language, culture and authority shape interpretation. It is not evidence that translation improves learning.</p>
+            <p class="takeaway">Frames explain why the same AI lesson can mean different things to different communities.</p>
+          </article>
+
+          <article class="plain-card" id="fidelity">
+            <div class="pc-head"><span class="step">?</span><h3>Contextual fidelity is not translation</h3></div>
+            <p class="picture"><b>In one line:</b> contextual fidelity means the lesson keeps its meaning and respects locally legitimate knowledge. Fluent words aren't enough.</p>
+            <div class="recipe">
+              <div>Language</div><p>Comprehensible register and accurate disciplinary terms.</p>
+              <div>Occupation</div><p>Examples that match how local sellers actually price (shared transport, seasonal prices).</p>
+              <div>Authority</div><p>Community knowledge used with permission, and a human who can correct errors.</p>
+            </div>
+            <p class="example"><b>In the drafts:</b> a fluent answer that repeats a wrong assumption "may be less educationally useful than a less polished explanation validated by an educator or community knowledge holder" (ms ¶59). In P8, a fluent local-language lesson tells learners to leave out transport costs.</p>
+            <p class="takeaway">Grammatically correct can still be educationally wrong.</p>
+          </article>
+
+          <article class="plain-card" id="proposition">
+            <div class="pc-head"><span class="step">?</span><h3>Proposition vs hypothesis: what's the difference?</h3></div>
+            <p class="picture"><b>In one line:</b> a proposition links concepts (Paper 1); a hypothesis links measured variables you will test (Paper 2).</p>
+            <div class="recipe">
+              <div>Proposition (P6)</div><p>"CEAU-based evidence may improve inference of judgment relative to artifact-only assessment."</p>
+              <div>Hypothesis (H2)</div><p>"Community-validated contextualization improves delayed retention and transfer."</p>
+              <div>Each P has</div><p>A definition and prediction, a working example, Paper 2 measures, supporting and disconfirming evidence, and a boundary (charter appendix).</p>
+            </div>
+            <p class="takeaway">Paper 1 argues propositions. Paper 2 turns them into hypotheses with data.</p>
+          </article>
+        </div>
+        <div class="quiz" data-quiz="vocab"></div>
+
+        <!-- 1 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">1</span><h3>A polished product doesn't prove learning</h3></div>
+          <div class="eqline">same product  ⇏  same understanding</div>
+          <p class="picture"><b>Everyday picture:</b> two students hand in identical, perfect cakes. One baked it; the other bought it and moved it to a new plate. Tasting the cake can't tell you which is which. You have to watch them bake, or ask them to bake another.</p>
+          <div class="recipe">
+            <div>Product</div><p>What gets submitted: a price, a proposal, an essay.</p>
+            <div>Process evidence</div><p>Traces of what the learner did: critiques of AI output, reasons for accepting or rejecting advice, sources consulted, revisions.</p>
+            <div>Independent evidence</div><p>A comparable task done without the same help, now or later.</p>
+          </div>
+          <p class="example"><b>From the drafts:</b> "The same observable artifact is consistent with different learning pathways" (ms ¶35). P2 predicts that as AI does more of the work, artifact quality alone becomes less diagnostic, unless backed by the learner's own performance.</p>
+          <p class="takeaway">Assessment needs traces of action and explanation, not invasive surveillance or logging everything (ms ¶36).</p>
+          <div class="quiz" data-quiz="c1"></div>
+        </article>
+
+        <!-- 2 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">2</span><h3>The mango arithmetic: where judgment shows up</h3></div>
+          <div class="eqline">$25 − $20 = $5   →   $5 − $4 transport = $1</div>
+          <p class="picture"><b>Everyday picture:</b> a calculator gives you the right answer to the question you typed. If you forgot to type a cost, it's still "right". Judgment is noticing what's missing from the question.</p>
+          <figure class="viz">
+            <svg viewBox="0 0 640 150" role="img" aria-label="Bar showing $25 sale price split into $20 costs counted by AI, $4 missed transport cost, and $1 real profit">
+              <text x="20" y="22" class="lbl">Sale price $25</text>
+              <rect x="20" y="34" width="600" height="34" rx="4" class="bx-mut"/>
+              <rect x="20" y="34" width="480" height="34" rx="4" class="bx-o"/>
+              <text x="260" y="56" class="lbl-in" text-anchor="middle">$20 costs the AI counted</text>
+              <rect x="500" y="34" width="96" height="34" class="bx-loss"/>
+              <text x="548" y="56" class="lbl-in" text-anchor="middle">$4</text>
+              <rect x="596" y="34" width="24" height="34" rx="4" class="bx-good"/>
+              <text x="548" y="96" class="lbl loss" text-anchor="middle">transport the AI missed</text>
+              <text x="608" y="122" class="lbl good" text-anchor="end">$1 real profit</text>
+              <text x="20" y="96" class="lbl">AI says: "$5 left over"</text>
+              <text x="20" y="122" class="lbl">A learner who checks says: "only $1"</text>
+            </svg>
+          </figure>
+          <div class="recipe">
+            <div>Create/Scaffold</div><p>Did the learner set up the problem and give the AI the relevant information?</p>
+            <div>Evaluate</div><p>Did they check the answer and catch the missing cost?</p>
+            <div>Analyze</div><p>Did they compare options and explain whether $25 is still a reasonable price?</p>
+            <div>Understand &amp; Refine</div><p>Did they revise their reasoning and later price a different product without AI?</p>
+          </div>
+          <p class="example"><b>From the drafts:</b> charter ¶36–40. The example is hypothetical: a GEI certificate module where learners price a farm product with an AI tutor (charter ¶65).</p>
+          <p class="takeaway">Catching the $4 is evidence of judgment <em>now</em>. Pricing tomatoes correctly two weeks later is stronger evidence the judgment lasts (charter ¶44).</p>
+          <div class="quiz" data-quiz="c2"></div>
+        </article>
+
+        <!-- 3 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">3</span><h3>The four-layer framework (Figure 1)</h3></div>
+          <div class="eqline">Configuration → Enacted practices → Assessment evidence → Effectiveness conditions</div>
+          <p class="picture"><b>Everyday picture:</b> a kitchen (configuration) shapes what the cook can do (practices). What you can taste and watch is your evidence. Whether the restaurant is "good" is judged on several separate criteria. The health inspector (governance) covers all of it, and feedback from diners changes the kitchen over time.</p>
+          <figure class="viz">
+            <svg viewBox="0 0 640 250" role="img" aria-label="Four boxes in a row: configuration, enacted practices, assessment evidence, effectiveness conditions, joined by solid arrows; a dashed feedback arrow returns from the last to the first; a governance band spans all four">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="ah2"/></marker></defs>
+              <rect x="10" y="10" width="620" height="28" rx="6" class="bx-gov"/>
+              <text x="320" y="29" class="lbl" text-anchor="middle">Governance: policy, ethics review, community consent, data sovereignty</text>
+              <g class="layer"><rect x="10" y="60" width="140" height="96" rx="8"/><text x="80" y="88" text-anchor="middle" class="lt">Configuration</text><text x="80" y="108" text-anchor="middle" class="ls">people, AI, task,</text><text x="80" y="124" text-anchor="middle" class="ls">language, devices</text><text x="80" y="144" text-anchor="middle" class="ls">RQ1</text></g>
+              <g class="layer"><rect x="170" y="60" width="140" height="96" rx="8"/><text x="240" y="88" text-anchor="middle" class="lt">Enacted practices</text><text x="240" y="108" text-anchor="middle" class="ls">activity by</text><text x="240" y="124" text-anchor="middle" class="ls">CEAU stage</text><text x="240" y="144" text-anchor="middle" class="ls">RQ3</text></g>
+              <g class="layer"><rect x="330" y="60" width="140" height="96" rx="8"/><text x="400" y="88" text-anchor="middle" class="lt">Assessment evidence</text><text x="400" y="108" text-anchor="middle" class="ls">rubric, explanation,</text><text x="400" y="124" text-anchor="middle" class="ls">delayed transfer</text><text x="400" y="144" text-anchor="middle" class="ls">RQ3</text></g>
+              <g class="layer"><rect x="490" y="60" width="140" height="96" rx="8"/><text x="560" y="88" text-anchor="middle" class="lt">Effectiveness</text><text x="560" y="108" text-anchor="middle" class="ls">five dimensions,</text><text x="560" y="124" text-anchor="middle" class="ls">judged separately</text><text x="560" y="144" text-anchor="middle" class="ls">RQ2</text></g>
+              <path d="M150 108 L168 108" class="arr" marker-end="url(#ah)"/>
+              <path d="M310 108 L328 108" class="arr" marker-end="url(#ah)"/>
+              <path d="M470 108 L488 108" class="arr" marker-end="url(#ah)"/>
+              <path d="M560 158 C560 210, 80 210, 80 160" class="arr dash" marker-end="url(#ah)"/>
+              <text x="320" y="232" class="lbl" text-anchor="middle">dashed: feedback over time (P7)</text>
+            </svg>
+          </figure>
+          <p class="example"><b>From the drafts:</b> ms ¶73. Arrows are "analytical relations to examine, not established causal estimates". The drafts don't agree on which propositions the solid arrows show; see Section 7.</p>
+          <p class="takeaway">Each layer answers a different question: what's set up, what's done, what's seen, and is it worth it.</p>
+          <div class="quiz" data-quiz="c3"></div>
+        </article>
+
+        <!-- 4 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">4</span><h3>"Effective" = five checks, reported side by side</h3></div>
+          <div class="eqline">effective ≠ average(learning, agency, fidelity, legitimacy, access)</div>
+          <p class="picture"><b>Everyday picture:</b> a car isn't safe because it averages a great engine with no brakes. Each check has to pass on its own, and you report the profile.</p>
+          <div class="recipe">
+            <div>Verified learning</div><p>Understanding, competence, retention and transfer you can demonstrate.</p>
+            <div>Retained agency</div><p>Learners still question, choose and control.</p>
+            <div>Contextual fidelity</div><p>Language, culture and occupation accurate and locally appropriate.</p>
+            <div>Ethical legitimacy</div><p>Fair, appropriate, community-governed knowledge use.</p>
+            <div>Feasible access</div><p>Workable on learners' devices, connectivity and budgets.</p>
+          </div>
+          <p class="example"><b>From the drafts:</b> charter ¶8–11, ms ¶96–100. Failures named: mistranslation, stereotyping, cultural mismatch, device exclusion, overreliance and educator displacement. The construct is "informed by Taylor Black's discussion of contextual, efficient and explainable AI" (charter ¶8).</p>
+          <p class="takeaway">A locally adapted module that leaves independent competence unchanged fails verified learning, however popular it is.</p>
+          <div class="quiz" data-quiz="c4"></div>
+        </article>
+
+        <!-- 5 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">5</span><h3>CEAU's 20/80 emphasis</h3></div>
+          <div class="eqline">~20% Create/Scaffold  +  ~80% Evaluate · Analyze · Understand &amp; Refine</div>
+          <p class="picture"><b>Everyday picture:</b> if AI makes the first draft cheap, the valuable work moves to editing, checking and deciding. CEAU spends most of the learner's effort there.</p>
+          <div class="hbars" id="ratioBars"></div>
+          <p class="example"><b>From the drafts:</b> charter ¶30 calls it "an unvalidated design heuristic". The manuscript calls it "oft-suggested" (¶42) and "often-proposed" (¶85). Both say it is not literature-derived or empirically optimized. Bloom stays "a useful reference", not something the paper disproves.</p>
+          <p class="takeaway">Defend 20/80 pedagogically ("AI shifts the scarce skill to judgment"), never statistically.</p>
+          <div class="quiz" data-quiz="c5"></div>
+        </article>
+
+        <!-- 6 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">6</span><h3>CEAU vs AIAS vs two-lane: three different questions</h3></div>
+          <div class="eqline">AIAS: how much AI?   ·   Two-lane: secure or open?   ·   CEAU: what shows judgment?</div>
+          <p class="picture"><b>Everyday picture:</b> a driving test. AIAS is the rule about whether you may use cruise control. Two-lane is "one test on a closed track, one on the open road". CEAU is the examiner's checklist of what to watch you do.</p>
+          <div class="tbl"><table class="map">
+            <thead><tr><th>Approach</th><th>Answers</th><th>Where CEAU must prove itself</th></tr></thead>
+            <tbody>
+              <tr><td>AI Assessment Scale (Perkins et al., 2024)</td><td>What level of AI use is permitted for this outcome</td><td>Permission alone doesn't show understanding; CEAU may add evidence within a level.</td></tr>
+              <tr><td>Sydney two-lane (2024)</td><td>Lane 1 secure, no aids; Lane 2 open, tools allowed</td><td>Lane 1 may already be enough evidence. CEAU must add value, not duplicate Lane 1.</td></tr>
+              <tr class="is-r"><td>CEAU (candidate)</td><td>Which performances inside an arrangement show judgment</td><td>May add workload, bias or gameable artifacts; needs reliable scoring and independent corroboration.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="example"><b>From the drafts:</b> ms ¶53 and ¶87–89; charter ¶34. Compare them consistently on evidence, contextual fit, workload and susceptibility to gaming, and disclose that the authors developed CEAU.</p>
+          <p class="takeaway">They can be complementary. Never pitch CEAU as a replacement for either.</p>
+          <div class="quiz" data-quiz="c6"></div>
+        </article>
+
+        <!-- 7 -->
+        <article class="plain-card">
+          <div class="pc-head"><span class="step">7</span><h3>Paper 2's design: A vs B vs C</h3></div>
+          <div class="eqline">B − A = effect of language   ·   C − B = effect of cultural/occupational adaptation</div>
+          <p class="picture"><b>Everyday picture:</b> to know whether the sauce or the spice made the dish better, add one at a time. Plain dish (A), plus sauce (B), plus sauce and spice (C). Keep the oven, the cook and the time the same.</p>
+          <div class="recipe">
+            <div>A</div><p>Generic instruction.</p>
+            <div>B</div><p>Language-localized instruction.</p>
+            <div>C</div><p>Language plus cultural/occupational contextualization, community-validated.</p>
+            <div>Held equal</div><p>Learning objectives, AI assistance, teaching time, assessments and human support. Device access is separated from localization.</p>
+            <div>Measured</div><p>Baseline, immediate and delayed tests; blind-scored authentic tasks; CEAU and product scores; completion, time and cost; interviews.</p>
+          </div>
+          <p class="example"><b>From the drafts:</b> charter ¶53–54. Randomize learners or cohorts where feasible and ethical; otherwise use a quasi-experimental comparison with baseline adjustment. Report null, negative and unintended effects.</p>
+          <p class="takeaway">If AI help or device access differs between groups, you can't credit localization for the difference.</p>
+          <div class="quiz" data-quiz="c7"></div>
+        </article>
+      </section>
+
+      <!-- 5 glossary -->
+      <section id="glossary">
+        <div class="sec-head">
+          <span class="eyebrow">Section 5</span>
+          <h2>Glossary</h2>
+          <p>Each entry has a plain meaning, where it shows up in the drafts, and a one-line answer if someone asks about it.</p>
+        </div>
+        <div class="gtools">
+          <div class="fold-tools"><button class="chip" type="button" id="expandTerms">Show all details</button><button class="chip" type="button" id="collapseTerms">Hide all details</button></div>
+          <input class="search" id="q" type="search" placeholder="Search terms, e.g. warrant, transfer, two-lane" aria-label="Search the glossary">
+          <div class="cats" role="group" aria-label="Filter by topic">
+            <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-cat="theory" aria-pressed="false">Theory</button>
+            <button class="chip" type="button" data-cat="construct" aria-pressed="false">Effectiveness</button>
+            <button class="chip" type="button" data-cat="ceau" aria-pressed="false">CEAU</button>
+            <button class="chip" type="button" data-cat="assess" aria-pressed="false">Assessment</button>
+            <button class="chip" type="button" data-cat="method" aria-pressed="false">Method</button>
+            <button class="chip" type="button" data-cat="study" aria-pressed="false">Paper 2 &amp; ethics</button>
+          </div>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="glist" id="glist">
+          <div class="group" data-group="theory">
+            <h3>Theory</h3>
+            <article class="term" data-cat="theory">
+              <h4>Sociomateriality</h4>
+              <p class="plain">The view that the social (people, roles, norms) and the material (technology, devices, documents) are inseparable in practice: each helps make the other up.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The paper's primary lens, provisionally grounded in Orlikowski's constitutive-entanglement tradition (charter ¶6).</dd>
+                <dt>If asked</dt><dd class="ask">"We use it because AI-assisted learning is never just a learner plus a tool; the arrangement shapes what learning can be seen."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Constitutive entanglement <span class="aka">Orlikowski 2007</span></h4>
+              <p class="plain">People and things don't just interact from the outside; they constitute each other, so their contributions can't be separated and added up.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The specific tradition the paper adopts, rather than the softer "technology affects people" view (ms ¶27).</dd>
+                <dt>If asked</dt><dd class="ask">"We don't split a learner's work into human and AI shares; we study how the arrangement makes certain performances possible."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Ontology of separateness</h4>
+              <p class="plain">Treating people and technology as independent things with fixed properties that then interact.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The view Orlikowski (2010) argues can't describe changing configurations; the paper rejects it as a basis for reading AI-assisted work.</dd>
+                <dt>If asked</dt><dd class="ask">"Artifact-only grading quietly assumes separateness: as if the product tells you about the person alone."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Relational agency</h4>
+              <p class="plain">The capacity to act is produced by a whole configuration of people and artifacts, not owned by one actor.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Paired with individual accountability: the learner remains the morally accountable participant (ms ¶29–30).</dd>
+                <dt>If asked</dt><dd class="ask">"Agency is relational; accountability is still individual. Assessment needs both."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Learning-and-assessment practice <span class="aka">the unit of analysis</span></h4>
+              <p class="plain">A traceable sequence: a learner meets a task, uses or declines AI, consults people or sources, acts, gets feedback and revises.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The educational unit of analysis the paper proposes (ms ¶30).</dd>
+                <dt>If asked</dt><dd class="ask">"We assess the practice, not an isolated output."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Practice lens <span class="aka">Orlikowski 2000</span></h4>
+              <p class="plain">Technology is enacted in recurrent everyday use, not fixed when it is installed.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Background for why the same certificate content becomes a different learning opportunity in different settings (ms ¶28).</dd>
+                <dt>If asked</dt><dd class="ask">"The same AI tutor is a different thing in a laptop class and on a shared phone."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Technological frames <span class="aka">Orlikowski &amp; Gash 1994</span></h4>
+              <p class="plain">The assumptions, expectations and knowledge a group brings to a technology, which shape how they use and interpret it.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>A mechanism for why language, culture and authority change how AI instruction is understood (ms ¶57).</dd>
+                <dt>If asked</dt><dd class="ask">"Frames explain divergent interpretations; they don't prove translation improves learning."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Temporality</h4>
+              <p class="plain">Paying attention to how practices and understanding change over time.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Stream 7 and P7: one good output isn't enough; look for revision, delayed retention and transfer.</dd>
+                <dt>If asked</dt><dd class="ask">"A learning claim has to survive time and a new task."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Sociomaterial genealogy <span class="aka">Scott &amp; Orlikowski 2025</span></h4>
+              <p class="plain">Tracing how a particular enactment of AI came to be, its history and what it includes or excludes.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Used as a conceptual mechanism for comparing enactments of the same task under different supports (ms ¶33).</dd>
+                <dt>If asked</dt><dd class="ask">"It's a theory-based warrant for comparing setups, not a causal estimate."</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="group" data-group="construct">
+            <h3>Effectiveness</h3>
+            <article class="term" data-cat="construct">
+              <h4>Effective AI-supported instruction <span class="aka">the proposed construct</span></h4>
+              <p class="plain">Judging an instructional arrangement, not the AI model, by five separately observable dimensions that may conflict.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Proposed by the authors, informed by Taylor Black's discussion of contextual, efficient and explainable AI (charter ¶8).</dd>
+                <dt>If asked</dt><dd class="ask">"Effectiveness is a profile of five checks, not a single score."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Verified learning <span class="aka">dimension 1</span></h4>
+              <p class="plain">Demonstrable understanding, competence, retention and transfer.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Evidence: baseline-adjusted performance, authentic tasks, independent explanation, delayed retention and transfer (ms table after ¶97).</dd>
+                <dt>If asked</dt><dd class="ask">"High-quality AI output with no gain in unaided performance fails this check."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Retained learner agency <span class="aka">dimension 2</span></h4>
+              <p class="plain">Learners keep exercising independent judgment, choice and control.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Evidence: observed choices, warranted trust, seeking help, correcting, refusing or revising.</dd>
+                <dt>If asked</dt><dd class="ask">"Fluent output that breeds dependence fails this check."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Contextual fidelity <span class="aka">dimension 3</span></h4>
+              <p class="plain">Language, cultural and occupational content is accurate and locally appropriate, and preserves meaning.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Community-reviewed meaning, occupational relevance and cultural accuracy; P4.</dd>
+                <dt>If asked</dt><dd class="ask">"Fidelity is about meaning and legitimacy, not just fluent translation."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Ethical legitimacy <span class="aka">dimension 4</span></h4>
+              <p class="plain">Instruction is fair, appropriate and supported by relevant community governance.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Consent, authorized knowledge use, data governance, safety and human recourse.</dd>
+                <dt>If asked</dt><dd class="ask">"Using community knowledge without permission fails this check, however well learners score."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Feasible access <span class="aka">dimension 5</span></h4>
+              <p class="plain">Learners can realistically take part given their devices, connectivity, accessibility needs and costs.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Device/channel usability, equitable participation, data, power and time costs; P5.</dd>
+                <dt>If asked</dt><dd class="ask">"A module that only works on a laptop fails learners on shared phones."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Contextualization <span class="aka">vs localization</span></h4>
+              <p class="plain">Adapting instruction to a community's language, knowledge, occupations and practices.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Kept distinct from AI assistance and from device or network access (ms ¶11; RQ2).</dd>
+                <dt>If asked</dt><dd class="ask">"If we don't separate those three, we can't tell what caused a gain."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="construct">
+              <h4>Calibrated trust</h4>
+              <p class="plain">Knowing when an AI system is useful, when it's fallible, and when another authority should win.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>What matters for the model, more than high or low trust (ms ¶40).</dd>
+                <dt>If asked</dt><dd class="ask">"Heavy use can come with careful checking; trust should match reliability."</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="group" data-group="ceau">
+            <h3>CEAU</h3>
+            <article class="term" data-cat="ceau">
+              <h4>CEAU <span class="aka">Create/Scaffold, Evaluate, Analyze, Understand &amp; Refine</span></h4>
+              <p class="plain">A four-stage design developed by the authors to make a learner's judgment visible during and after AI-supported work.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>A candidate for RQ3 and the subject of P6. Not claimed to be proven or uniquely superior (ms ¶12).</dd>
+                <dt>If asked</dt><dd class="ask">"It's one candidate, put next to two alternatives and seven ways it could fail."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Create/Scaffold <span class="aka">stage 1</span></h4>
+              <p class="plain">Framing the task, supplying relevant information and directing AI help; often produces a first draft.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Evidence: initial framing, prompt choices, sources, assumptions. Safeguard: don't over-credit fluent output.</dd>
+                <dt>If asked</dt><dd class="ask">"Create is cheap with AI, so it gets about 20% of the emphasis."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Evaluate <span class="aka">stage 2</span></h4>
+              <p class="plain">Checking AI output: spotting claims, errors, omissions and cultural mismatch; accepting or rejecting suggestions.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>In the mango case, catching the missing $4 transport cost.</dd>
+                <dt>If asked</dt><dd class="ask">"This is where judgment is easiest to see."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Analyze <span class="aka">stage 3</span></h4>
+              <p class="plain">Comparing alternatives, reasoning about causes, breaking down assumptions and justifying a choice under local constraints.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Explaining whether $25 is still a reasonable price. Safeguard: novel variants and locally authentic problems.</dd>
+                <dt>If asked</dt><dd class="ask">"Analyze shows the learner can weigh options, not just fix one error."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Understand &amp; Refine <span class="aka">stage 4</span></h4>
+              <p class="plain">Revising reasoning, explaining independently and transferring learning to a new task.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Pricing tomatoes without AI two weeks later. Links to P7 (temporality).</dd>
+                <dt>If asked</dt><dd class="ask">"It's the stage that tests whether learning lasts."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>20/80 emphasis</h4>
+              <p class="plain">Roughly 20% of effort on Create/Scaffold and 80% on Evaluate, Analyze and Understand &amp; Refine.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>An unvalidated design heuristic, not literature-derived or empirically optimized (charter ¶30, ms ¶42).</dd>
+                <dt>If asked</dt><dd class="ask">"It's a pedagogical bet, not a measured ratio."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Poor-fit criteria <span class="aka">predeclared</span></h4>
+              <p class="plain">Conditions, set before analysis, under which CEAU should be revised, restricted or rejected.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Seven, the same in both drafts: no incremental value, low reliability, workload, exclusion, unfairness, gaming, weak prediction.</dd>
+                <dt>If asked</dt><dd class="ask">"We wrote down in advance what would count against our own design."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Non-applicability <span class="aka">vs poor fit</span></h4>
+              <p class="plain">Settings where the full sequence doesn't apply, which is not the same as failing.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>AI-prohibited tasks, very young learners, memorization-only goals, settings without a human assessor (ms ¶93).</dd>
+                <dt>If asked</dt><dd class="ask">"Not applying somewhere isn't the same as failing there."</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="group" data-group="assess">
+            <h3>Assessment</h3>
+            <article class="term" data-cat="assess">
+              <h4>Authentic assessment</h4>
+              <p class="plain">Assessing learners on realistic tasks like the ones they'll face outside the course.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The paper's primary contribution area; localization sharpens the problem (charter ¶14).</dd>
+                <dt>If asked</dt><dd class="ask">"Our contribution is to authentic assessment, with localization as the hard case."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>AI Assessment Scale <span class="aka">AIAS · Perkins et al. 2024</span></h4>
+              <p class="plain">A framework of levels setting how much GenAI use an assessment permits.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>One of two comparison approaches; the manuscript notes the refined AIAS should be checked before submission (ms ¶87).</dd>
+                <dt>If asked</dt><dd class="ask">"AIAS sets permission; CEAU looks for judgment within a permitted level."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Two-lane approach <span class="aka">University of Sydney 2024</span></h4>
+              <p class="plain">Lane 1: secure assessments without outside aids. Lane 2: open assessments designed for responsible tool use.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The second comparison. Lane 1 may already give enough evidence, so CEAU must add value (ms table after ¶88).</dd>
+                <dt>If asked</dt><dd class="ask">"CEAU must not just duplicate Lane 1."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Incremental validity</h4>
+              <p class="plain">Whether a measure predicts an outcome better than the measures you already have.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>P6: does CEAU predict later unaided performance beyond the product score and an initial secure no-AI test?</dd>
+                <dt>If asked</dt><dd class="ask">"Predicting isn't enough; it has to predict more."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Predictive validity</h4>
+              <p class="plain">Whether a score predicts a later outcome it should relate to.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Poor-fit criterion 7: scores don't predict later unaided explanation or performance.</dd>
+                <dt>If asked</dt><dd class="ask">"Does today's CEAU score tell us about the learner two weeks from now?"</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Inter-rater agreement <span class="aka">reliability</span></h4>
+              <p class="plain">How consistently different assessors score the same work.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Paper 2 tests it with independent raters; poor-fit criterion 2.</dd>
+                <dt>If asked</dt><dd class="ask">"If two graders can't agree, the rubric measures the grader."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Blind scoring</h4>
+              <p class="plain">Scoring without seeing information that could bias the score, such as the learner's condition or later results.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Raters score CEAU evidence and products without seeing later outcomes (charter ¶99).</dd>
+                <dt>If asked</dt><dd class="ask">"Blinding keeps us from scoring what we hope to find."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Transfer</h4>
+              <p class="plain">Using what you learned on a new, different task.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Pricing tomatoes after learning on mangoes; central to P4, P7 and H2.</dd>
+                <dt>If asked</dt><dd class="ask">"Transfer is the strongest sign the learning is the learner's."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Gaming</h4>
+              <p class="plain">Scoring well without the intended competence, for example by inventing errors to 'catch' or outsourcing reflections to AI.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Poor-fit criterion 6. AI-written rationales can be polished too (ms ¶54).</dd>
+                <dt>If asked</dt><dd class="ask">"A typed reflection isn't automatically proof of judgment; we corroborate it."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Process evidence</h4>
+              <p class="plain">Traces of how work was done: critiques, reasons for accepting or rejecting advice, sources, revisions.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Should be pedagogically meaningful, not invasive surveillance or exhaustive logging (ms ¶36).</dd>
+                <dt>If asked</dt><dd class="ask">"We want the few traces that show judgment, not a record of everything."</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="group" data-group="method">
+            <h3>Method</h3>
+            <article class="term" data-cat="method">
+              <h4>Conceptual paper</h4>
+              <p class="plain">A paper that builds theory and testable claims from existing literature rather than new data.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Paper 1; it analyzes no participant data (ms ¶12).</dd>
+                <dt>If asked</dt><dd class="ask">"Our contribution is the framework and propositions; Paper 2 brings data."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Theory adaptation <span class="aka">Jaakkola 2020</span></h4>
+              <p class="plain">Using a theory from one field to rework understanding in another.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The primary design: sociomaterial scholarship applied to inferring learning (ms ¶19).</dd>
+                <dt>If asked</dt><dd class="ask">"We bring sociomateriality from organization studies into assessment."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Theory synthesis <span class="aka">Jaakkola 2020</span></h4>
+              <p class="plain">Integrating several literature streams into one new account.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Supports the adaptation by connecting seven streams.</dd>
+                <dt>If asked</dt><dd class="ask">"Synthesis supports; adaptation leads."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Concept-centric review</h4>
+              <p class="plain">A selective review organized around concepts, not a systematic search or meta-analysis.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>36 distinct candidate works; each assigned a role and an evidence type.</dd>
+                <dt>If asked</dt><dd class="ask">"It's selective by design, and we say so."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Source roles <span class="aka">anchor · mechanism/bridge · contrast · context</span></h4>
+              <p class="plain">Labels for what each source does in the argument.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Every source is assigned a primary argumentative role (ms ¶20).</dd>
+                <dt>If asked</dt><dd class="ask">"An anchor grounds the theory; a contrast shows where it might not hold."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Educational warrant</h4>
+              <p class="plain">The justification for using a workplace finding in an education argument: mechanism, comparable task, bearing on competence.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Required for every workplace source (ms ¶21).</dd>
+                <dt>If asked</dt><dd class="ask">"Productivity isn't learning; the warrant says why a workplace finding still matters."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Proposition</h4>
+              <p class="plain">A conceptual claim about how concepts relate, stated so it can later be tested.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>P1–P8, each with measures, supporting and disconfirming evidence, and a boundary.</dd>
+                <dt>If asked</dt><dd class="ask">"Each proposition names a result that would challenge it."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Disconfirming evidence</h4>
+              <p class="plain">A result that would count against a claim.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Built into every proposition and into the seven poor-fit criteria.</dd>
+                <dt>If asked</dt><dd class="ask">"We specify how we could be wrong."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="method">
+              <h4>Boundary condition</h4>
+              <p class="plain">The limits within which a claim is expected to hold.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Each proposition has one; P8 is about boundaries themselves.</dd>
+                <dt>If asked</dt><dd class="ask">"A boundary tells readers how far to take the result."</dd>
+              </dl>
+            </article>
+          </div>
+          <div class="group" data-group="study">
+            <h3>Paper 2 &amp; ethics</h3>
+            <article class="term" data-cat="study">
+              <h4>Mixed-method study</h4>
+              <p class="plain">A study combining quantitative measures (tests, scores) and qualitative ones (interviews, observations).</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Paper 2's proposed design (charter ¶47).</dd>
+                <dt>If asked</dt><dd class="ask">"Numbers estimate effects; interviews explain them."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Quasi-experimental comparison</h4>
+              <p class="plain">Comparing groups that weren't randomly assigned, adjusting for where they started.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>The fallback when randomizing isn't feasible or ethical (charter ¶53).</dd>
+                <dt>If asked</dt><dd class="ask">"We randomize where we can and adjust for baseline where we can't."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Baseline adjustment</h4>
+              <p class="plain">Accounting for what learners knew before the lesson, so gains aren't confused with head starts.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Used in comparisons of unaided performance (P1 measures, charter ¶69).</dd>
+                <dt>If asked</dt><dd class="ask">"We compare progress, not starting points."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Practice effect</h4>
+              <p class="plain">Scoring better on a later test partly because you've taken a similar test before.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Paper 2 must separate real transfer from practice effects (ms ¶65).</dd>
+                <dt>If asked</dt><dd class="ask">"A new transfer task guards against just remembering the old one."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Pre-registration</h4>
+              <p class="plain">Publicly recording outcomes and analyses before collecting data.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Planned for Paper 2 "where feasible" (charter ¶56).</dd>
+                <dt>If asked</dt><dd class="ask">"It stops us from moving the goalposts after we see the data."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>IRB / ethics determination</h4>
+              <p class="plain">Approval from an ethics board before involving people in research.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Required before Paper 2 recruits anyone or uses participant data (charter ¶56).</dd>
+                <dt>If asked</dt><dd class="ask">"Paper 1 uses no participant data; Paper 2 waits for IRB."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Indigenous data sovereignty</h4>
+              <p class="plain">The right of Indigenous peoples to govern data about their communities, knowledge and lands.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Listed among Paper 2 safeguards; dedicated literature remains a search priority (ms ¶59).</dd>
+                <dt>If asked</dt><dd class="ask">"Communities decide how their knowledge and data are used."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Co-design</h4>
+              <p class="plain">Designing the module together with the community, not for it.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Paper 2 co-designs and usability-tests a certificate module with a willing partner community (charter ¶53).</dd>
+                <dt>If asked</dt><dd class="ask">"Local partners set priorities and approve knowledge and language use."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="study">
+              <h4>Low-bandwidth delivery <span class="aka">SMS / voice</span></h4>
+              <p class="plain">Reaching learners on basic phones or weak networks, for example by text or voice.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>H4 and P5; Project Leo is a possible enabler, not an assumed service.</dd>
+                <dt>If asked</dt><dd class="ask">"Access gains don't prove learning parity; that needs separate evidence."</dd>
+              </dl>
+            </article>
+          </div>
+        </div>
+        <p class="nohits" id="nohits" hidden>No terms match. Try a shorter word, or choose "All".</p>
+      </section>
+
+      <!-- 6 numbers -->
+      <section id="numbers">
+        <div class="sec-head">
+          <span class="eyebrow">Section 6</span>
+          <h2>The structure, explained</h2>
+          <p>The paper has no results yet, so its "numbers" are its building blocks. Each table is followed by how to read it.</p>
+        </div>
+
+        <h3>Seven literature streams, one argument</h3>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>Stream</th><th>Job in the argument</th><th>RQ</th><th>Key sources</th></tr></thead>
+          <tbody>
+            <tr><td>1. Foundational sociomateriality</td><td>Sets the unit of analysis: knowing as enacted practice</td><td>RQ1</td><td>Orlikowski 2000, 2002, 2006, 2007, 2010; Orlikowski &amp; Scott 2008</td></tr>
+            <tr><td>2. AI as sociomaterial accomplishment</td><td>How AI redistributes creating, checking and interpreting</td><td>RQ1–2</td><td>Scott &amp; Orlikowski 2025; O'Hara et al. 2026</td></tr>
+            <tr><td>3. Judgment and human agency</td><td>When redistribution undermines judgment; trust, deskilling</td><td>RQ2–3</td><td>Mai et al. 2026; Makara &amp; Chhim 2026</td></tr>
+            <tr><td>4. Human–AI work practices</td><td>Orchestration as competence; limits of workplace analogies</td><td>RQ1, 3</td><td>Dutot &amp; Doargajudhur 2026; Schlauch 2026</td></tr>
+            <tr><td>5. Education and assessment</td><td>Observable learner judgment; the CEAU bridge</td><td>RQ3</td><td>Ma et al. 2026; Perkins et al. 2024; Sydney 2024</td></tr>
+            <tr><td>6. Technological frames</td><td>Language, culture, authority and devices shape interpretation</td><td>RQ1–2</td><td>Orlikowski &amp; Gash 1994; Cao et al. 2026</td></tr>
+            <tr><td>7. Temporality</td><td>Why one good output isn't enough: revision, delay, transfer</td><td>RQ2–3</td><td>Kaplan &amp; Orlikowski 2013; Patriotta &amp; Weick 2026; Orlikowski &amp; Scott 2023</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">How to read it: the order is an argument, not a causal chain (ms ¶23). Each stream states its contribution, its educational warrant and its limit. Several sources sit in two streams (Mai et al. and Schlauch).</p>
+
+        <h3>Eight propositions and how Paper 2 would test them</h3>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>P</th><th>Plain meaning</th><th>Mango example</th><th>What would challenge it</th></tr></thead>
+          <tbody>
+            <tr><td>P1 Relational configuration</td><td>The whole setup matters</td><td>One learner can ask a local educator about the price; another works alone</td><td>Little difference in verification or independent performance across setups</td></tr>
+            <tr><td>P2 Redistribution</td><td>Who did the thinking?</td><td>Same price: one calculated and used AI to check; one copied</td><td>Similar unaided performance whatever was delegated</td></tr>
+            <tr><td>P3 Learner agency</td><td>Can they question, revise or decline AI and seek help?</td><td>Learner checks with a peer and adds transport back</td><td>More perceived control, but no better justifications</td></tr>
+            <tr><td>P4 Contextual fidelity</td><td>Does the lesson reflect local practice?</td><td>Lesson C shows shared transport and seasonal prices</td><td>Feels more relevant, but no better comprehension or transfer</td></tr>
+            <tr><td>P5 Material access</td><td>Can people take part with their phone, network and budget?</td><td>Finishing by voice when the web lesson drops</td><td>Little gain in reach, or more burden</td></tr>
+            <tr><td>P6 CEAU judgment</td><td>Does watching the process predict later independent work?</td><td>Rubric credits the learner who caught the $4</td><td>Raters disagree, or negligible predictive gain</td></tr>
+            <tr><td>P7 Temporality</td><td>Does it stick and transfer?</td><td>Prices tomatoes without AI two weeks later</td><td>Gains fade, or appear only on a repeat of the same task</td></tr>
+            <tr><td>P8 Boundary conditions</td><td>What makes it stop working?</td><td>Fluent lesson wrongly says to leave out transport</td><td>Similar outcomes despite real variation in the constraint</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">How to read it: this follows the charter's appendix (¶64–113). Every proposition must name something observable in Paper 2 <em>and</em> a result that would count against it. That second column is what makes them testable rather than slogans. P8's wording differs between the drafts; see Section 7.</p>
+
+        <h3>Seven predeclared poor-fit criteria for CEAU</h3>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>Criterion</th><th>CEAU is a poor fit if…</th></tr></thead>
+          <tbody>
+            <tr><td>1. No incremental value</td><td>A supervised no-AI task predicts later performance just as well</td></tr>
+            <tr><td>2. Low reliability</td><td>Different assessors give materially different scores to the same work</td></tr>
+            <tr><td>3. Excessive workload</td><td>Scoring time doesn't fit ordinary teaching loads</td></tr>
+            <tr><td>4. Material exclusion</td><td>Voice/SMS or low-resource learners can't produce the required records, and there's no equivalent alternative</td></tr>
+            <tr><td>5. Cultural unfairness</td><td>Expecting direct criticism penalizes learners whose legitimate practices differ</td></tr>
+            <tr><td>6. Gaming</td><td>Learners can invent errors or outsource reflections and still score highly</td></tr>
+            <tr><td>7. Weak predictive validity</td><td>Scores don't predict later unaided explanation or performance</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">How to read it: "poor fit" is different from "doesn't apply". The full sequence may not suit AI-prohibited tasks (Lane 1, AIAS Level 1), very young learners, memorization-only goals, or settings without a human assessor (ms ¶93). Thresholds must be set before any data is collected.</p>
+
+        <h3>The size of the evidence base</h3>
+        <div class="hbars" id="srcBars"></div>
+        <p class="read">How to read it: Appendix B holds 41 numbered entries. After removing duplicates and held items, the manuscript retains 36 distinct candidate works, plus method and comparison sources tracked separately (ms ¶19, ¶109). The main reference list has 40 entries, including Jaakkola (2020), Perkins et al. (2024) and Sydney (2024). Many 2026 sources still need full-text checks.</p>
+        <div class="quiz" data-quiz="numbers"></div>
+      </section>
+
+      <!-- 7 review -->
+      <section id="review">
+        <div class="sec-head">
+          <span class="eyebrow">Section 7</span>
+          <h2>Reviewing Jim's drafts: where they don't match yet</h2>
+          <p>The charter (V5) and the manuscript (V2) were written as a pair, but they drift in places. These are the checks to make while reviewing. <span class="o">Blue</span> = charter, <span class="r">orange</span> = manuscript.</p>
+        </div>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>Topic</th><th><span class="o">Charter V5</span></th><th><span class="r">Manuscript V2</span></th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Which charter it cites</td><td>Is V5</td><td>Says "Research Charter V4" in its metadata (¶2), the stream table header and two figure/criteria notes (¶76, ¶91)</td><td>Update to V5, or drop internal version labels from a journal manuscript</td></tr>
+            <tr><td>P8 wording</td><td>Gains may shrink or reverse when a condition (accurate language, human support, access) breaks down</td><td>An arrangement shouldn't count as effective on one favorable dimension alone</td><td>Two different claims. Pick one, or split them</td></tr>
+            <tr><td>Paper 2's focus propositions</td><td>"particularly P4, P5 and P7" (¶47), but the measures section says P4, P7 and P6 (¶115)</td><td>Not stated</td><td>Make ¶47 and ¶115 agree</td></tr>
+            <tr><td>Figure 1 arrows</td><td>Solid arrows = P1–P8; dashed = P7</td><td>Text says solid = P1–P6 and P8 (¶73); figure note says P1–P8 (¶76)</td><td>One rule, used everywhere</td></tr>
+            <tr><td>Source count</td><td>"41 entries (36–38 distinct candidate sources)" (¶61)</td><td>36 distinct candidate works</td><td>Use 36 in both</td></tr>
+            <tr><td>20/80 framing</td><td>"proposed … unvalidated design heuristic"</td><td>"oft-suggested" (¶42), "often-proposed" (¶85)</td><td>"Oft-suggested" implies others suggest it. Say "proposed" or "the authors' heuristic"</td></tr>
+            <tr><td>Stage label</td><td>Create/Scaffold … Understand &amp; Refine</td><td>Mostly the same, but ¶85 says "Create versus Evaluate–Analyze–Understand"</td><td>Use the full labels</td></tr>
+            <tr><td>Illustrative regions</td><td>East Africa, Pacific Northwest tribal communities, First Nations in Canada, northern Australia</td><td>Same, minus First Nations in Canada (¶10)</td><td>Same list in both, all clearly "illustrative, not sites"</td></tr>
+            <tr><td>Taylor Black</td><td>Credited for the effectiveness construct (¶8)</td><td>Not cited; not in the reference list</td><td>Add a citable source, or drop the attribution</td></tr>
+            <tr><td>Reference tools</td><td>Zotero "(or .bib fallback)"</td><td>Zotero library and LibKey</td><td>Agree on the tooling</td></tr>
+            <tr><td>Reference list</td><td>—</td><td>Lists an unpublished Ngo &amp; O'Farrell working document</td><td>Internal documents usually don't belong in a journal reference list</td></tr>
+            <tr><td>Poor-fit criteria</td><td>Seven</td><td>The same seven</td><td>Aligned</td></tr>
+            <tr class="is-r"><td>Your insertion point</td><td>4 Dec: CEAU rubric, comparisons, Figure 1</td><td>§5 waits on the original four CEAU assignments, learning objectives, rubric and design evidence (¶94). The pre-submission list is in ¶105</td><td>This is Clark's part: the CEAU case material</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">Length check: from the Introduction to the Conclusion, the manuscript is about 7,000 words (my count, tables included), already at the top of the journal's 5,000–7,000 range before the CEAU case material goes into §5. Expect to cut elsewhere, or move the appendices out.</p>
+        <p class="note">These are reviewer's notes on working drafts, not errors in a published paper. Raise them with Jim as part of the 18 Dec integration and the 5–12 Jan revision.</p>
+        <div class="quiz" data-quiz="review"></div>
+      </section>
+
+      <!-- 8 questions -->
+      <section id="questions">
+        <div class="sec-head">
+          <span class="eyebrow">Section 8</span>
+          <h2>Tough questions</h2>
+          <p>Likely questions from reviewers, conference audiences or colleagues, with answers you can give in your own words. Each is tagged with what it's really probing.</p>
+        </div>
+        <div class="qa-tools">
+          <button class="chip" type="button" id="openAll">Open all</button>
+          <button class="chip" type="button" id="closeAll">Close all</button>
+        </div>
+        <div class="qa">
+          <details><summary><span>Isn't CEAU just Bloom's taxonomy with new labels?</span><span class="lvl">originality</span></summary>
+            <div class="ans">
+              <p>No. Bloom describes kinds of thinking. CEAU is an assessment design for AI-supported work: it asks where in the process a learner's judgment can be <em>observed</em> when AI has made the first draft cheap.</p>
+              <p>The paper keeps Bloom as "a useful reference for cognitive activities" and says it does not claim Bloom is obsolete (ms ¶85). CEAU's stages are "not asserted to mirror a universal cognitive hierarchy" (ms ¶52).</p>
+              <p class="sayline"><b>Say:</b> "Bloom names the thinking; CEAU is about where you can see it when AI is in the room."</p>
+            </div></details>
+          <details><summary><span>You designed CEAU. Isn't evaluating it self-confirmation?</span><span class="lvl">bias</span></summary>
+            <div class="ans">
+              <p>Yes, that risk is real, and the paper says so (ms ¶12). It answers in three ways: two outside comparison approaches (AIAS and Sydney's two-lane), seven poor-fit criteria declared before any case analysis, and explicit boundary conditions.</p>
+              <p>The charter also requires disclosing the authors' role in developing CEAU, and the comparison "must allow the alternatives to outperform it" (ms ¶91).</p>
+              <p class="sayline"><b>Say:</b> "We wrote down in advance what would make us drop or restrict our own design."</p>
+            </div></details>
+          <details><summary><span>Why sociomateriality and not actor-network theory or agential realism?</span><span class="lvl">theory choice</span></summary>
+            <div class="ans">
+              <p>Orlikowski's tradition was built for technology in organizational practice, which is close to AI in learning practice. The paper acknowledges related traditions but doesn't treat them as interchangeable (ms ¶31).</p>
+              <p>Scott &amp; Orlikowski (2025) is agential-realist-informed and is used as compatible, "without importing all of its ontological commitments". The grounding is called provisional in both drafts.</p>
+              <p class="sayline"><b>Say:</b> "We anchor in one tradition and borrow carefully, rather than mixing theories with different assumptions."</p>
+            </div></details>
+          <details><summary><span>Most of your sources study workplaces, not students. Why should they count?</span><span class="lvl">evidence</span></summary>
+            <div class="ans">
+              <p>They count as mechanisms, not as evidence of learning. Each must pass an educational warrant: name the mechanism, point to a comparable learning task, and explain why it bears on competence rather than productivity (ms ¶21).</p>
+              <p>The directly educational evidence is thinner: Ma et al. (2026) with 38 doctoral students is the closest, and the paper lists its limits.</p>
+              <p class="sayline"><b>Say:</b> "Workplace studies tell us how work gets redistributed; they don't tell us students learned."</p>
+            </div></details>
+          <details><summary><span>Where's the evidence for 20/80?</span><span class="lvl">claims</span></summary>
+            <div class="ans">
+              <p>There isn't empirical evidence, and the paper doesn't claim any. It is "an unvalidated design heuristic" (charter ¶30): a pedagogical argument that when AI makes creation cheap, the scarce skill is evaluation and refinement.</p>
+              <p>Testing whether the emphasis improves understanding needs separate validation, and alternative structures should be compared.</p>
+              <p class="sayline"><b>Say:</b> "It's a design bet we defend pedagogically, not a ratio we measured."</p>
+            </div></details>
+          <details><summary><span>Wouldn't a secure no-AI exam (Lane 1) be enough?</span><span class="lvl">necessity</span></summary>
+            <div class="ans">
+              <p>Maybe, and that is poor-fit criterion 1. If a supervised no-AI task predicts later performance just as well, CEAU adds nothing.</p>
+              <p>CEAU's bet is that judgment <em>while using</em> AI (catching the AI's error, deciding when to seek help) is part of the competence programs now need to certify, and a no-AI exam can't see it. P6 tests exactly this with incremental validity.</p>
+              <p class="sayline"><b>Say:</b> "That's the first test CEAU has to pass, and we've said so in advance."</p>
+            </div></details>
+          <details><summary><span>Can't students just use AI to fake the Evaluate stage?</span><span class="lvl">gaming</span></summary>
+            <div class="ans">
+              <p>They could. The paper names it: learners might invent errors or outsource reflections (poor-fit criterion 6), and AI-generated rationales can be polished too (ms ¶54).</p>
+              <p>The safeguards are corroboration: oral explanation where appropriate, practical demonstrations, controlled follow-up tasks and delayed transfer without AI. A typed reflection is never taken as proof on its own.</p>
+              <p class="sayline"><b>Say:</b> "We don't trust any single trace; we triangulate it with independent performance."</p>
+            </div></details>
+          <details><summary><span>If learning is relational, how can you grade an individual?</span><span class="lvl">theory</span></summary>
+            <div class="ans">
+              <p>By separating two things: the setup shapes what a learner <em>can show</em>, and the institution still judges what <em>this learner</em> can responsibly do.</p>
+              <p>The paper's answer is to document the arrangement and collect evidence of the learner's "enacted, accountable participation within it" (ms ¶69).</p>
+              <p class="sayline"><b>Say:</b> "Agency is relational; accountability stays individual."</p>
+            </div></details>
+          <details><summary><span>There's no data. What's the contribution?</span><span class="lvl">contribution</span></summary>
+            <div class="ans">
+              <p>A theory-to-assessment model: a four-layer framework, a five-dimension construct, eight propositions with disconfirming cases, and a candidate design with predeclared failure criteria.</p>
+              <p>Paper 1 is a theory-adaptation article (Jaakkola, 2020). The contribution is "a defensible conceptual basis for empirical inquiry", explicitly not a finding (ms ¶107).</p>
+              <p class="sayline"><b>Say:</b> "We contribute testable theory; Paper 2 tests it."</p>
+            </div></details>
+          <details><summary><span>Isn't localization just translation?</span><span class="lvl">concepts</span></summary>
+            <div class="ans">
+              <p>No. Contextualization covers language, local knowledge, occupations and practices, and the paper keeps it separate from AI assistance and device access (ms ¶11).</p>
+              <p>A lesson can be grammatically correct and still teach the wrong thing, like a fluent lesson that tells sellers to ignore transport costs (P8).</p>
+              <p class="sayline"><b>Say:</b> "Fluent isn't the same as faithful."</p>
+            </div></details>
+          <details><summary><span>Why not a systematic review?</span><span class="lvl">method</span></summary>
+            <div class="ans">
+              <p>Because the goal is to build theory, not to estimate an effect. The paper calls itself "a selective, concept-centric theory-building review, not a systematic review or meta-analysis" (ms ¶19).</p>
+              <p>It still records search dates, terms, inclusion decisions and source roles, so the selection is transparent.</p>
+              <p class="sayline"><b>Say:</b> "Selective by design, transparent in how we selected."</p>
+            </div></details>
+          <details><summary><span>Many sources are 2026 conference papers and preprints. Is that a risk?</span><span class="lvl">rigor</span></summary>
+            <div class="ans">
+              <p>Yes. Both drafts flag that full texts, metadata and claims for many 2026 works still need checking via LibKey and Zotero before submission, and some entries are held.</p>
+              <p>The paper limits what those sources are used for: leads and mechanisms, not proof of learning.</p>
+              <p class="sayline"><b>Say:</b> "We use recent work for mechanisms and verify every source before submission."</p>
+            </div></details>
+          <details><summary><span>Doesn't this just promote the GEI certificates?</span><span class="lvl">independence</span></summary>
+            <div class="ans">
+              <p>The charter requires keeping research "independent of program promotion or certification uptake" (¶57). GEI is a prospective application, not a confirmed site.</p>
+              <p>Regional settings are illustrative, and communities would be named only with partner agreement.</p>
+              <p class="sayline"><b>Say:</b> "GEI is a possible setting; the research question doesn't depend on it succeeding."</p>
+            </div></details>
+          <details><summary><span>Do you need IRB approval?</span><span class="lvl">ethics</span></summary>
+            <div class="ans">
+              <p>Not for Paper 1: it uses no participant data. Paper 2 must obtain an ethics/IRB determination before recruiting or using any participant data (charter ¶56).</p>
+              <p>Analyzing real student work or community feedback for the CEAU case also waits for an applicable ethics determination (ms ¶94).</p>
+              <p class="sayline"><b>Say:</b> "Paper 1 is conceptual; nothing with real participants happens before IRB."</p>
+            </div></details>
+          <details><summary><span>Beyond the paper: where else could CEAU-style evidence apply?</span><span class="lvl">beyond the paper</span></summary>
+            <div class="ans">
+              <p>Anywhere AI makes the product cheap but a person must still be certified: professional licensing, workplace training, coding bootcamps, clinical reasoning.</p>
+              <p>Honest caveats: it may not fit AI-prohibited tasks, very young learners, memorization-only goals, or settings with no human assessor. A controlled AI 410 cohort could be a first testbed, but it wouldn't show the approach generalizes to other contexts (charter ¶57).</p>
+              <p class="sayline"><b>Say:</b> "The idea travels wherever judgment with AI must be certified, but each setting needs its own evidence."</p>
+            </div></details>
+        </div>
+        <div class="quiz" data-quiz="questions"></div>
+      </section>
+
+      <!-- 9 words -->
+      <section id="words">
+        <div class="sec-head">
+          <span class="eyebrow">Section 9</span>
+          <h2>Say this, not that</h2>
+          <p>Small wording slips invite hard follow-up questions. These are the ones to watch.</p>
+        </div>
+        <div class="pairs">
+          <div class="pair"><div class="no">"CEAU improves learning."</div><div class="yes">"CEAU is a candidate way to elicit evidence of judgment; Paper 2 would test it."</div></div>
+          <div class="pair"><div class="no">"Our findings show…"</div><div class="yes">"We propose…" or "The framework predicts…" (Paper 1 has no participant data.)</div></div>
+          <div class="pair"><div class="no">"Bloom's taxonomy is obsolete."</div><div class="yes">"Bloom stays a useful reference; we ask how those activities happen in tool-mediated practice."</div></div>
+          <div class="pair"><div class="no">"The ideal split is 20/80."</div><div class="yes">"20/80 is our working design heuristic, not a measured optimum."</div></div>
+          <div class="pair"><div class="no">"Nobody has studied this."</div><div class="yes">"We integrate two streams that rarely meet: sociomateriality and assessment evidence."</div></div>
+          <div class="pair"><div class="no">"CEAU is better than the AI Assessment Scale."</div><div class="yes">"They answer different questions and may be complementary."</div></div>
+          <div class="pair"><div class="no">"We'll study communities in East Africa and Australia."</div><div class="yes">"Those are illustrative settings, not research sites; communities are named only with partner agreement."</div></div>
+          <div class="pair"><div class="no">"Localization means translating the course."</div><div class="yes">"Contextualization adapts language, knowledge, occupations and practices, and is separate from AI help and device access."</div></div>
+          <div class="pair"><div class="no">"AI does the thinking, so we grade the process."</div><div class="yes">"AI can redistribute the thinking; we look for the learner's accountable contribution."</div></div>
+          <div class="pair"><div class="no">"The AI 410 pilot will prove it generalizes."</div><div class="yes">"A controlled AI 410 cohort could be an initial testbed, not evidence across contexts."</div></div>
+        </div>
+        <div class="quiz" data-quiz="words"></div>
+      </section>
+
+      <!-- 10 sheet -->
+      <section id="formulas">
+        <div class="sec-head">
+          <span class="eyebrow">Section 10</span>
+          <h2>Framework sheet</h2>
+          <p>The whole argument on one page, in the order the paper builds it.</p>
+        </div>
+        <div class="formulas">
+          <div class="f"><div class="fname">The problem<small>¶8, charter ¶5</small></div><div class="fmath">A polished AI-assisted product doesn't establish what a learner understands, how they exercise judgment, or what they can do independently.</div></div>
+          <div class="f"><div class="fname">Lens<small>Orlikowski 2007, 2010</small></div><div class="fmath">Sociomateriality: learning is enacted in a configuration of learners, educators, community knowledge holders, AI, tasks, language, culture and infrastructure.</div></div>
+          <div class="f"><div class="fname">Method<small>Jaakkola 2020</small></div><div class="fmath">Theory adaptation, supported by synthesis of seven streams and model building. Hypothetical scenarios, not new data.</div></div>
+          <div class="f"><div class="fname">RQ1 · Explanation</div><div class="fmath">What does a sociomaterial view reveal about evidence of learning when AI is part of the arrangement?</div></div>
+          <div class="f"><div class="fname">RQ2 · Conditions</div><div class="fmath">When does AI-supported contextualization strengthen or undermine agency and authentic competence?</div></div>
+          <div class="f"><div class="fname">RQ3 · Assessment</div><div class="fmath">What observable performances warrant inferring judgment, and what is the case for and against CEAU?</div></div>
+          <div class="f"><div class="fname">Four layers<small>Figure 1</small></div><div class="fmath">Configuration → Enacted practices → Assessment evidence → Effectiveness conditions; governance across all; P7 feedback over time.</div></div>
+          <div class="f"><div class="fname">Five dimensions</div><div class="fmath">Verified learning · Retained agency · Contextual fidelity · Ethical legitimacy · Feasible access. Judged separately; may conflict.</div></div>
+          <div class="f"><div class="fname">Eight propositions</div><div class="fmath">P1 configuration · P2 redistribution · P3 agency · P4 fidelity · P5 access · P6 CEAU judgment · P7 temporality · P8 boundaries.</div></div>
+          <div class="f"><div class="fname">CEAU<small>authors' design</small></div><div class="fmath">Create/Scaffold → Evaluate → Analyze → Understand &amp; Refine. ~20/80 emphasis, an unvalidated heuristic.</div></div>
+          <div class="f"><div class="fname">Comparisons</div><div class="fmath">AIAS (how much AI is permitted) · Sydney two-lane (secure vs open) · CEAU (what shows judgment).</div></div>
+          <div class="f"><div class="fname">Seven poor-fit criteria</div><div class="fmath">No incremental value · Low reliability · Excessive workload · Material exclusion · Cultural unfairness · Gaming · Weak predictive validity.</div></div>
+          <div class="f"><div class="fname">Paper 2<small>contingent, 2027</small></div><div class="fmath">A generic vs B language-localized vs C language + cultural/occupational. H1 immediate, H2 delayed and transfer, H3 mechanisms, H4 low-bandwidth reach. IRB first.</div></div>
+          <div class="f"><div class="fname">Contribution<small>ms ¶107</small></div><div class="fmath">A theory-to-assessment model for scrutinizing AI-supported learning, not a finding that CEAU or localization improves learning.</div></div>
+        </div>
+        <div class="quiz" data-quiz="sheet"></div>
+      </section>
+
+      <!-- 11 sources -->
+      <section id="sources">
+        <div class="sec-head">
+          <span class="eyebrow">Section 11</span>
+          <h2>Who said what</h2>
+          <p>If someone asks "where does that come from?", this is the source to name. All of these are in the manuscript's working reference list.</p>
+        </div>
+        <div class="refs">
+          <div class="ref"><b>Orlikowski (2000)</b><span>Practice lens: technology is enacted in recurrent use, not fixed at installation.</span></div>
+          <div class="ref"><b>Orlikowski (2002)</b><span>Knowing in practice: knowledge as collective, distributed activity.</span></div>
+          <div class="ref"><b>Orlikowski (2006)</b><span>Material knowing: the material scaffolding of what people know.</span></div>
+          <div class="ref"><b>Orlikowski (2007)</b><span>Constitutive entanglement: social and material are inseparable.</span></div>
+          <div class="ref"><b>Orlikowski &amp; Scott (2008)</b><span>Name sociomateriality as a challenge to separating technology, work and organization.</span></div>
+          <div class="ref"><b>Orlikowski (2010)</b><span>Why an ontology of separateness can't describe organizational life.</span></div>
+          <div class="ref"><b>Orlikowski &amp; Gash (1994)</b><span>Technological frames: groups interpret the same system differently.</span></div>
+          <div class="ref"><b>Kaplan &amp; Orlikowski (2013)</b><span>Temporal work: five strategy projects negotiating past, present and future.</span></div>
+          <div class="ref"><b>Orlikowski &amp; Scott (2023)</b><span>Digital undertow: digitalization slowly displacing institutional values.</span></div>
+          <div class="ref"><b>Scott &amp; Orlikowski (2025)</b><span>Sociomaterial genealogies of AI: compare how particular enactments of AI come about.</span></div>
+          <div class="ref"><b>Jaakkola (2020)</b><span>Four designs for conceptual articles; ours is theory adaptation.</span></div>
+          <div class="ref"><b>Perkins et al. (2024)</b><span>The AI Assessment Scale: levels of permitted GenAI use.</span></div>
+          <div class="ref"><b>University of Sydney (2024)</b><span>Two-lane assessment: secure vs open.</span></div>
+          <div class="ref"><b>Ma, Cao &amp; Sun (2026)</b><span>38 STEM doctoral students: structured AI use beat spontaneous use for critical reading. The closest educational evidence.</span></div>
+          <div class="ref"><b>Schlauch (2026)</b><span>Sociomaterial account of literacy; three design orientations, not yet validated empirically.</span></div>
+          <div class="ref"><b>Mai et al. (2026)</b><span>Moral deskilling in vocational education: AI that supports judgment vs AI that displaces it.</span></div>
+          <div class="ref"><b>O'Hara, Massimi &amp; Khan (2026)</b><span>An embedded enterprise LLM: coordination and accountability as situated accomplishments.</span></div>
+          <div class="ref"><b>Dutot &amp; Doargajudhur (2026)</b><span>46 interviews with UK project professionals: work shifts toward reviewing and adapting AI output.</span></div>
+          <div class="ref"><b>Makara &amp; Chhim (2026)</b><span>Developers use AI coding assistants more but trust them less. Background for "calibrated trust".</span></div>
+          <div class="ref"><b>Cao et al. (2026)</b><span>The convergence paradox: confidence in AI-assisted work alongside weaker authorship.</span></div>
+          <div class="ref"><b>Uğraş &amp; Uğraş (2026)</b><span>Teachers lose sight of AI's ecological costs under workload pressure.</span></div>
+          <div class="ref"><b>Patriotta &amp; Weick (2026)</b><span>"Heavy time": sensemaking and the experience of time.</span></div>
+          <div class="ref"><b>Muñoz-Cristóbal et al. (2015)</b><span>Pre-GenAI teacher orchestration across learning environments.</span></div>
+        </div>
+        <p class="note">Mentioned in the drafts but not yet in the reference list: Taylor Black (charter ¶8), Bloom's taxonomy, and the ICMJE and CRediT authorship standards. Add citations before submission if they stay in the text. Several 2026 entries are marked for full-text or metadata checks.</p>
+        <div class="quiz" data-quiz="sources"></div>
+      </section>
+
+      <!-- 12 drill -->
+      <section id="drill">
+        <div class="sec-head">
+          <span class="eyebrow">Section 12</span>
+          <h2>Flashcard drill</h2>
+          <p>Say the plain meaning out loud before you reveal it. Cards come from the glossary above, filtered by the same topic chips.</p>
+        </div>
+        <div class="card-q" id="card">
+          <span class="eyebrow" id="cardCat"></span>
+          <div class="front" id="cardFront"></div>
+          <div class="back" id="cardBack" hidden></div>
+          <div class="card-actions">
+            <button class="btn" type="button" id="reveal">Reveal</button>
+            <button class="btn ghost" type="button" id="gotIt" hidden>I knew it</button>
+            <button class="btn ghost" type="button" id="next">Next card</button>
+          </div>
+          <span class="score" id="score"></span>
+        </div>
+      </section>
+
+      <!-- 13 exam -->
+      <section id="exam-sec">
+        <div class="sec-head">
+          <span class="eyebrow">Section 13</span>
+          <h2>Final exam</h2>
+          <p>Fifteen questions drawn at random from every mini quiz on this page. Aim for 12 or more before reviewing with Jim. Hit "New exam" for a fresh draw.</p>
+        </div>
+        <div class="quiz" id="exam"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<button id="toTop" type="button" aria-label="Back to top">↑ Top</button>
+
+<script>
+(function () {
+  // ---------- Feel the framework: the charter's mango-pricing example ----------
+  var on = [false, false, false, false];
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#stageSwitches .sw-card"));
+  var setting = document.getElementById("setting");
+  var PRE = { copy: [0, 0, 0, 0], "catch": [1, 1, 0, 0], full: [1, 1, 1, 1] };
+  var CH = {
+    laptop: "Evidence channel: a chat log, an annotated AI response and written reasoning. Watch for gaming: a typed reflection can itself be polished by AI (poor-fit criterion 6), so corroborate it.",
+    phone: "Evidence channel: a short voice explanation and a locally completed task. A rubric that demands a written chat record would exclude this learner (P5, poor-fit criterion 4).",
+    elder: "Evidence channel: how the community knowledge holder's advice changed the price, and why the final choice is legitimate. Deferring respectfully can show judgment as well as a direct critique (P3, poor-fit criterion 5)."
+  };
+  function render() {
+    cards.forEach(function (c, i) { c.setAttribute("aria-pressed", on[i] ? "true" : "false"); c.querySelector(".toggle").classList.toggle("on", on[i]); });
+    var n = on.filter(Boolean).length, profit = on[1] ? 1 : 5;
+    document.getElementById("bProfit").style.width = (profit / 5 * 100) + "%";
+    document.getElementById("vProfit").textContent = "$" + profit;
+    document.getElementById("bProd").style.width = "100%";
+    document.getElementById("vProd").textContent = "same";
+    document.getElementById("bCeau").style.width = (n / 4 * 100) + "%";
+    document.getElementById("vCeau").textContent = n + " / 4";
+    var m;
+    if (n === 0) m = "Copied the AI. The submitted $25 looks exactly like everyone else's, and the learner believes they made $5. Nothing here supports an inference of judgment: the AI did the reasoning (P2).";
+    else if (!on[1] && on[3]) m = "Mixed picture. The learner priced a new product later, but never noticed the missing $4 in this task. Check whether the later task even involved transport before crediting transfer (P7, P8).";
+    else if (!on[1]) m = "Some process evidence, but the missing $4 went unnoticed, so the learner still claims $5. Setting up the task is the cheapest stage when AI is involved (the \u201c20\u201d of 20/80).";
+    else if (!on[3]) m = "Caught the missing transport cost: real evidence of judgment in the moment (Evaluate)" + (on[2] ? ", backed by a justified price comparison (Analyze)" : "") + ". Still no sign the judgment lasts or transfers (P7).";
+    else m = "The strongest case: the learner caught the error, " + (on[2] ? "justified the price, " : "") + "and two weeks later priced tomatoes without AI, explaining the transport effect. That is evidence the judgment is theirs and lasts (P6, P7).";
+    document.getElementById("readout").textContent = m + " Product-only grading can't tell any of these learners apart.";
+    document.getElementById("channel").textContent = CH[setting.value];
+  }
+  cards.forEach(function (c, i) { c.addEventListener("click", function () { on[i] = !on[i]; render(); }); });
+  setting.addEventListener("change", render);
+  document.querySelectorAll(".presets .chip").forEach(function (b) {
+    b.addEventListener("click", function () { on = PRE[b.dataset.preset].map(Boolean); render(); });
+  });
+  render();
+  // ---------- Glossary search + topic filter ----------
+  var terms = Array.prototype.slice.call(document.querySelectorAll(".term"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".group"));
+  var q = document.getElementById("q"), cat = "all";
+  var catNames = {"theory": "Theory", "construct": "Effectiveness", "ceau": "CEAU", "assess": "Assessment", "method": "Method", "study": "Paper 2 & ethics"};
+  terms.forEach(function (t) { t.dataset.text = t.textContent.toLowerCase(); });
+  function filter() {
+    var s = q.value.trim().toLowerCase(), n = 0;
+    terms.forEach(function (t) {
+      var show = (cat === "all" || t.dataset.cat === cat) && (!s || t.dataset.text.indexOf(s) !== -1);
+      t.hidden = !show; if (show) n++;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector(".term:not([hidden])"); });
+    document.getElementById("count").textContent = n + " of " + terms.length + " terms";
+    document.getElementById("nohits").hidden = n > 0;
+  }
+  q.addEventListener("input", filter);
+  document.querySelectorAll(".cats .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cat = b.dataset.cat;
+      document.querySelectorAll(".cats .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      filter(); deal();
+    });
+  });
+  filter();
+
+  // ---------- Q&A open/close ----------
+  document.getElementById("openAll").addEventListener("click", function () { document.querySelectorAll(".qa details").forEach(function (d) { d.open = true; }); });
+  document.getElementById("closeAll").addEventListener("click", function () { document.querySelectorAll(".qa details").forEach(function (d) { d.open = false; }); });
+
+  // ---------- Flashcards ----------
+  var known = 0, seen = 0, current = null, last = null;
+  var front = document.getElementById("cardFront"), back = document.getElementById("cardBack");
+  var reveal = document.getElementById("reveal"), gotIt = document.getElementById("gotIt");
+  function pool() { return terms.filter(function (t) { return cat === "all" || t.dataset.cat === cat; }); }
+  function deal() {
+    var p = pool(); if (!p.length) return;
+    do { current = p[Math.floor(Math.random() * p.length)]; } while (p.length > 1 && current === last);
+    last = current;
+    var h = current.querySelector("h4").cloneNode(true);
+    var aka = h.querySelector(".aka"); if (aka) aka.remove();
+    front.textContent = h.textContent.trim();
+    document.getElementById("cardCat").textContent = catNames[current.dataset.cat];
+    back.innerHTML = "";
+    var plain = current.querySelector(".plain").cloneNode(true); back.appendChild(plain);
+    var dts = current.querySelectorAll(".facets dt");
+    dts.forEach(function (dt) {
+      if (dt.textContent === "In our paper") {
+        var pp = document.createElement("p");
+        pp.innerHTML = "<strong>In our paper:</strong> " + dt.nextElementSibling.innerHTML;
+        back.appendChild(pp);
+      }
+    });
+    back.hidden = true; reveal.hidden = false; gotIt.hidden = true;
+  }
+  reveal.addEventListener("click", function () {
+    back.hidden = false; reveal.hidden = true; gotIt.hidden = false; seen++;
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([back]).catch(function () {});
+    score();
+  });
+  gotIt.addEventListener("click", function () { known++; score(); deal(); });
+  document.getElementById("next").addEventListener("click", deal);
+  function score() { document.getElementById("score").textContent = seen ? ("Knew " + known + " of " + seen + " revealed") : ""; }
+  deal();
+})();
+</script>
+<script>
+(function () {
+  // ---------- Mini-quiz bank: a = index of the right option ----------
+  var Q = {
+ "pitch": [
+  {
+   "q": "What is the paper's central problem?",
+   "o": [
+    "AI makes students cheat more",
+    "A polished AI-assisted product doesn't establish what the learner understands or can do independently",
+    "AI tutors are too expensive",
+    "Bloom's taxonomy is outdated"
+   ],
+   "a": 1,
+   "w": "It's a problem of inference, even when AI use is permitted."
+  },
+  {
+   "q": "What is Paper 1?",
+   "o": [
+    "A field experiment",
+    "A conceptual paper: a framework and eight propositions, no participant data",
+    "A meta-analysis",
+    "A survey of teachers"
+   ],
+   "a": 1,
+   "w": "Paper 2 is the empirical study."
+  },
+  {
+   "q": "Which theorist anchors the lens?",
+   "o": [
+    "Bloom",
+    "Orlikowski",
+    "Vygotsky",
+    "Perkins"
+   ],
+   "a": 1,
+   "w": "Wanda Orlikowski's constitutive-entanglement tradition."
+  },
+  {
+   "q": "How is CEAU presented?",
+   "o": [
+    "As a proven method",
+    "As one candidate the authors designed, compared with alternatives and given poor-fit criteria",
+    "As a replacement for AIAS",
+    "As Jim's design"
+   ],
+   "a": 1,
+   "w": "Candidate, not champion."
+  }
+ ],
+ "ideas": [
+  {
+   "q": "Two learners submit the same $25 price. What can product-only grading tell you?",
+   "o": [
+    "Who caught the AI's error",
+    "Nothing about who did the thinking",
+    "Who will do better later",
+    "Which learner used AI"
+   ],
+   "a": 1,
+   "w": "That's the inference problem in one line."
+  },
+  {
+   "q": "What's the unit of analysis?",
+   "o": [
+    "The AI model",
+    "The learning-and-assessment practice",
+    "The final grade",
+    "The classroom"
+   ],
+   "a": 1,
+   "w": "A traceable sequence of encountering, using or declining AI, consulting, acting and revising."
+  },
+  {
+   "q": "How should the five dimensions be combined?",
+   "o": [
+    "Averaged into one score",
+    "Judged separately; a strong one can't compensate for a weak one",
+    "Only verified learning counts",
+    "Weighted 20/80"
+   ],
+   "a": 1,
+   "w": "Report the profile, including conflicts."
+  },
+  {
+   "q": "How does the paper handle the authors' bias toward CEAU?",
+   "o": [
+    "Ignores it",
+    "Comparisons with two outside approaches plus seven predeclared poor-fit criteria",
+    "Lets students vote",
+    "Uses AI scoring"
+   ],
+   "a": 1,
+   "w": "Disclosed and designed against."
+  },
+  {
+   "q": "Which of these alone qualifies a lesson as 'effective'?",
+   "o": [
+    "High completion",
+    "High satisfaction",
+    "Fluent translation",
+    "None of them"
+   ],
+   "a": 3,
+   "w": "Contextual measures, not substitutes for verified learning."
+  }
+ ],
+ "feel": [
+  {
+   "q": "In the mango example, what profit does the AI report?",
+   "o": [
+    "$1",
+    "$4",
+    "$5",
+    "$25"
+   ],
+   "a": 2,
+   "w": "$25 − $20 = $5, but it missed $4 of transport."
+  },
+  {
+   "q": "What's the real profit once transport is counted?",
+   "o": [
+    "$5",
+    "$1",
+    "$21",
+    "$0"
+   ],
+   "a": 1,
+   "w": "$5 − $4 = $1."
+  },
+  {
+   "q": "Which CEAU stage is catching the missing transport cost?",
+   "o": [
+    "Create/Scaffold",
+    "Evaluate",
+    "Analyze",
+    "Understand & Refine"
+   ],
+   "a": 1,
+   "w": "Checking the AI's answer."
+  },
+  {
+   "q": "Pricing tomatoes without AI two weeks later is evidence for…",
+   "o": [
+    "Create/Scaffold",
+    "Evaluate",
+    "Understand & Refine (and P7)",
+    "P5 access"
+   ],
+   "a": 2,
+   "w": "Durable, transferable learning."
+  },
+  {
+   "q": "A learner on a basic phone explains the price by voice. Which proposition is that?",
+   "o": [
+    "P2",
+    "P5 Material access",
+    "P6",
+    "P8"
+   ],
+   "a": 1,
+   "w": "The channel changes what evidence is feasible."
+  }
+ ],
+ "vocab": [
+  {
+   "q": "How do you say 'Orlikowski'?",
+   "o": [
+    "or-LIK-oh-ski",
+    "or-lih-KOV-skee",
+    "OR-lee-kow-ski",
+    "or-lee-KOH-ski"
+   ],
+   "a": 1,
+   "w": "or-lih-KOV-skee."
+  },
+  {
+   "q": "How do you say 'Jaakkola'?",
+   "o": [
+    "jah-KOH-lah",
+    "YAH-koh-lah",
+    "JACK-oh-la",
+    "yay-KOH-la"
+   ],
+   "a": 1,
+   "w": "Finnish 'J' sounds like 'Y'."
+  },
+  {
+   "q": "Which of Jaakkola's designs is the paper's primary one?",
+   "o": [
+    "Typology",
+    "Theory adaptation",
+    "Meta-analysis",
+    "Case study"
+   ],
+   "a": 1,
+   "w": "Supported by theory synthesis and model building."
+  },
+  {
+   "q": "What does 'constitutive entanglement' mean?",
+   "o": [
+    "People and technology make each other up and can't be cleanly separated",
+    "AI is tangled code",
+    "Students work in groups",
+    "Technology causes learning"
+   ],
+   "a": 0,
+   "w": "So you can't add up separate contributions."
+  },
+  {
+   "q": "What does an educational warrant justify?",
+   "o": [
+    "Grading without rubrics",
+    "Using a workplace finding in an education argument",
+    "Skipping IRB",
+    "Using AI in class"
+   ],
+   "a": 1,
+   "w": "Mechanism, comparable task, bearing on competence."
+  },
+  {
+   "q": "Incremental validity asks…",
+   "o": [
+    "Does CEAU predict anything?",
+    "Does CEAU predict later independent performance better than the product score and a no-AI test already do?",
+    "Do raters agree?",
+    "Do students like it?"
+   ],
+   "a": 1,
+   "w": "The higher bar."
+  },
+  {
+   "q": "Inter-rater agreement checks…",
+   "o": [
+    "Whether students agree with grades",
+    "Whether different assessors score the same work consistently",
+    "Whether AI agrees with teachers",
+    "Whether the test is long enough"
+   ],
+   "a": 1,
+   "w": "Poor-fit criterion 2."
+  },
+  {
+   "q": "A proposition differs from a hypothesis because it…",
+   "o": [
+    "Is always true",
+    "Links concepts and is later turned into testable hypotheses",
+    "Has no boundary",
+    "Needs data"
+   ],
+   "a": 1,
+   "w": "P1–P8 in Paper 1; H1–H4 in Paper 2."
+  },
+  {
+   "q": "Contextual fidelity is mainly about…",
+   "o": [
+    "Fluent translation",
+    "Preserving meaning and locally legitimate knowledge",
+    "Faster delivery",
+    "Lower cost"
+   ],
+   "a": 1,
+   "w": "Grammatically correct can still be wrong."
+  },
+  {
+   "q": "'P2-RQ1' refers to…",
+   "o": [
+    "Proposition 2, question 1",
+    "Paper 2's first research question",
+    "Paragraph 2",
+    "Phase 2"
+   ],
+   "a": 1,
+   "w": "Don't confuse it with Proposition P2."
+  }
+ ],
+ "c1": [
+  {
+   "q": "What does 'the same observable artifact is consistent with different learning pathways' mean?",
+   "o": [
+    "Artifacts are all the same",
+    "One good product could come from real understanding or from copying",
+    "AI always helps",
+    "Pathways don't matter"
+   ],
+   "a": 1,
+   "w": "So the product alone can't tell you."
+  },
+  {
+   "q": "Which is process evidence?",
+   "o": [
+    "The final price",
+    "The learner's reason for rejecting AI advice",
+    "The course completion rate",
+    "Satisfaction survey"
+   ],
+   "a": 1,
+   "w": "Traces of action and explanation."
+  },
+  {
+   "q": "What does the paper say about logging everything?",
+   "o": [
+    "It's required",
+    "Assessment needs meaningful traces, not invasive surveillance or exhaustive logging",
+    "Only AI logs count",
+    "Logs replace exams"
+   ],
+   "a": 1,
+   "w": "ms ¶36."
+  }
+ ],
+ "c2": [
+  {
+   "q": "Which question matches Create/Scaffold?",
+   "o": [
+    "Did the learner catch the missing cost?",
+    "Did the learner set up the problem and give the AI the relevant information?",
+    "Did they price tomatoes later?",
+    "Did they compare options?"
+   ],
+   "a": 1,
+   "w": "Framing the task."
+  },
+  {
+   "q": "Which question matches Analyze?",
+   "o": [
+    "Did they explain whether $25 is still a reasonable price?",
+    "Did they type the prompt?",
+    "Did they finish on time?",
+    "Did they use a laptop?"
+   ],
+   "a": 0,
+   "w": "Comparing and justifying."
+  },
+  {
+   "q": "Why is the mango example acceptable in a conceptual paper?",
+   "o": [
+    "It's real student data",
+    "It's a hypothetical scenario that clarifies the model without collecting learner data",
+    "IRB approved it",
+    "It's from a published study"
+   ],
+   "a": 1,
+   "w": "No participant data in Paper 1."
+  }
+ ],
+ "c3": [
+  {
+   "q": "Which layer holds rubric scores, independent explanation and delayed transfer?",
+   "o": [
+    "Configuration",
+    "Enacted practices",
+    "Assessment evidence",
+    "Effectiveness conditions"
+   ],
+   "a": 2,
+   "w": "What can be seen and scored."
+  },
+  {
+   "q": "What do the dashed arrows show?",
+   "o": [
+    "Causal effects",
+    "Feedback over time (P7)",
+    "Governance",
+    "Weak links"
+   ],
+   "a": 1,
+   "w": "Temporal feedback."
+  },
+  {
+   "q": "What cuts across all four layers?",
+   "o": [
+    "CEAU",
+    "Governance: policy, ethics review, consent, data sovereignty",
+    "AI models",
+    "Bloom"
+   ],
+   "a": 1,
+   "w": "It spans the whole framework."
+  },
+  {
+   "q": "Are the arrows causal estimates?",
+   "o": [
+    "Yes",
+    "No, analytical relations to examine",
+    "Only the solid ones",
+    "Only in Paper 2"
+   ],
+   "a": 1,
+   "w": "Both drafts say so."
+  }
+ ],
+ "c4": [
+  {
+   "q": "Which is NOT one of the five dimensions?",
+   "o": [
+    "Verified learning",
+    "Learner satisfaction",
+    "Ethical legitimacy",
+    "Feasible access"
+   ],
+   "a": 1,
+   "w": "Satisfaction is contextual, not a dimension."
+  },
+  {
+   "q": "A module boosts reach but not independent understanding. It…",
+   "o": [
+    "Is effective",
+    "Passes access but fails verified learning",
+    "Fails access",
+    "Can't be judged"
+   ],
+   "a": 1,
+   "w": "Report the profile."
+  },
+  {
+   "q": "Who is credited for informing the construct in the charter?",
+   "o": [
+    "Taylor Black",
+    "Bloom",
+    "Perkins",
+    "Weick"
+   ],
+   "a": 0,
+   "w": "Charter ¶8; not yet in the manuscript's references."
+  }
+ ],
+ "c5": [
+  {
+   "q": "What is the 20 in 20/80?",
+   "o": [
+    "Evaluate",
+    "Create/Scaffold",
+    "Understand & Refine",
+    "Testing time"
+   ],
+   "a": 1,
+   "w": "About 20% on creating, 80% on the rest."
+  },
+  {
+   "q": "How should 20/80 be described?",
+   "o": [
+    "An empirically optimized ratio",
+    "An unvalidated design heuristic",
+    "A finding from Bloom",
+    "A journal requirement"
+   ],
+   "a": 1,
+   "w": "Charter ¶30."
+  },
+  {
+   "q": "Why is 'oft-suggested' a risky word for 20/80?",
+   "o": [
+    "It's too long",
+    "It implies others propose it, but it's the authors' own heuristic",
+    "It's British spelling",
+    "It's a typo"
+   ],
+   "a": 1,
+   "w": "Say 'proposed' instead."
+  }
+ ],
+ "c6": [
+  {
+   "q": "What does AIAS mainly specify?",
+   "o": [
+    "How to grade judgment",
+    "The permitted level of AI use for an assessment",
+    "Secure exams only",
+    "Cultural fairness"
+   ],
+   "a": 1,
+   "w": "Perkins et al. (2024)."
+  },
+  {
+   "q": "What is Sydney's Lane 1?",
+   "o": [
+    "Open AI use",
+    "Secure assessment without outside aids",
+    "Group work",
+    "Oral exams only"
+   ],
+   "a": 1,
+   "w": "Lane 2 is open, tool-enabled."
+  },
+  {
+   "q": "What question does CEAU answer that the others don't?",
+   "o": [
+    "How much AI is allowed",
+    "Which performances inside an arrangement show judgment",
+    "Whether to ban AI",
+    "How to detect AI text"
+   ],
+   "a": 1,
+   "w": "They may be complementary."
+  }
+ ],
+ "c7": [
+  {
+   "q": "Comparing B with A isolates the effect of…",
+   "o": [
+    "Cultural adaptation",
+    "Language localization",
+    "AI assistance",
+    "Device access"
+   ],
+   "a": 1,
+   "w": "B adds language only."
+  },
+  {
+   "q": "Comparing C with B isolates…",
+   "o": [
+    "Language",
+    "Cultural/occupational adaptation",
+    "Teacher quality",
+    "Bandwidth"
+   ],
+   "a": 1,
+   "w": "C adds context on top of language."
+  },
+  {
+   "q": "Why must AI assistance be held equal across A, B and C?",
+   "o": [
+    "To save money",
+    "Otherwise a difference might come from unequal AI help, not localization",
+    "IRB requires it",
+    "It isn't necessary"
+   ],
+   "a": 1,
+   "w": "Separate the three factors."
+  },
+  {
+   "q": "If randomizing isn't feasible or ethical, Paper 2 uses…",
+   "o": [
+    "No comparison",
+    "A quasi-experimental comparison with baseline adjustment",
+    "Only interviews",
+    "AI scoring"
+   ],
+   "a": 1,
+   "w": "Charter ¶53."
+  }
+ ],
+ "numbers": [
+  {
+   "q": "How many literature streams?",
+   "o": [
+    "Five",
+    "Seven",
+    "Eight",
+    "Four"
+   ],
+   "a": 1,
+   "w": "From foundational sociomateriality to temporality."
+  },
+  {
+   "q": "How many distinct candidate works does the manuscript retain?",
+   "o": [
+    "41",
+    "36",
+    "40",
+    "38"
+   ],
+   "a": 1,
+   "w": "41 numbered entries in Appendix B; 36 distinct works."
+  },
+  {
+   "q": "Which stream supplies the closest educational evidence?",
+   "o": [
+    "Technological frames",
+    "Education and assessment (Ma et al., 2026)",
+    "Temporality",
+    "Foundational sociomateriality"
+   ],
+   "a": 1,
+   "w": "38 STEM doctoral students."
+  },
+  {
+   "q": "Which poor-fit criterion covers voice/SMS learners who can't produce process records?",
+   "o": [
+    "Gaming",
+    "Material exclusion",
+    "Low reliability",
+    "Cultural unfairness"
+   ],
+   "a": 1,
+   "w": "Unless there's an equivalent alternative."
+  },
+  {
+   "q": "CEAU doesn't suit very young learners. That's…",
+   "o": [
+    "Poor fit",
+    "Non-applicability",
+    "Gaming",
+    "Low reliability"
+   ],
+   "a": 1,
+   "w": "Not applying isn't failing."
+  },
+  {
+   "q": "What would challenge P4?",
+   "o": [
+    "Learners find it more relevant but don't comprehend or transfer better",
+    "Learners like it",
+    "Completion rises",
+    "AI is cheaper"
+   ],
+   "a": 0,
+   "w": "Relevance alone isn't learning."
+  }
+ ],
+ "review": [
+  {
+   "q": "Which charter version does the manuscript still cite?",
+   "o": [
+    "V3",
+    "V4",
+    "V5",
+    "None"
+   ],
+   "a": 1,
+   "w": "Update to V5 or drop internal labels."
+  },
+  {
+   "q": "The two drafts' P8 statements…",
+   "o": [
+    "Are identical",
+    "Make two different claims",
+    "Are both missing",
+    "Only differ in punctuation"
+   ],
+   "a": 1,
+   "w": "Breakdown of conditions vs one-dimension effectiveness."
+  },
+  {
+   "q": "Charter ¶47 says Paper 2 focuses on P4, P5 and P7. ¶115 says…",
+   "o": [
+    "P1, P2, P3",
+    "P4, P7 and P6",
+    "P8 only",
+    "The same"
+   ],
+   "a": 1,
+   "w": "Make them agree."
+  },
+  {
+   "q": "Which source count should both drafts use?",
+   "o": [
+    "41",
+    "36–38",
+    "36",
+    "40"
+   ],
+   "a": 2,
+   "w": "The agreed count is 36."
+  },
+  {
+   "q": "Which item in the review table is already aligned?",
+   "o": [
+    "Figure arrows",
+    "The seven poor-fit criteria",
+    "Regions",
+    "Taylor Black"
+   ],
+   "a": 1,
+   "w": "Same seven in both."
+  },
+  {
+   "q": "What is Clark's part in manuscript §5?",
+   "o": [
+    "Literature review",
+    "The CEAU case: four assignments, objectives, rubric and design evidence",
+    "Journal submission",
+    "Abstract only"
+   ],
+   "a": 1,
+   "w": "ms ¶94."
+  }
+ ],
+ "questions": [
+  {
+   "q": "Best answer to 'Isn't CEAU just Bloom?'",
+   "o": [
+    "Yes",
+    "Bloom names kinds of thinking; CEAU is about where judgment can be observed when AI is involved",
+    "Bloom is wrong",
+    "CEAU replaces Bloom"
+   ],
+   "a": 1,
+   "w": "Bloom stays a reference."
+  },
+  {
+   "q": "Best answer to 'Where's the evidence for 20/80?'",
+   "o": [
+    "Our pilot",
+    "There is none yet; it's a pedagogical heuristic",
+    "Bloom proved it",
+    "Meta-analysis"
+   ],
+   "a": 1,
+   "w": "Never defend it statistically."
+  },
+  {
+   "q": "Best answer to 'Isn't Lane 1 enough?'",
+   "o": [
+    "Yes",
+    "Maybe, and that's poor-fit criterion 1, tested in P6",
+    "Lane 1 is banned",
+    "Lane 1 is the same as CEAU"
+   ],
+   "a": 1,
+   "w": "Incremental validity."
+  },
+  {
+   "q": "Best answer to 'Do you need IRB?'",
+   "o": [
+    "Never",
+    "Not for Paper 1; yes before Paper 2 recruits anyone",
+    "Only for surveys",
+    "Already approved"
+   ],
+   "a": 1,
+   "w": "No participant data in Paper 1."
+  },
+  {
+   "q": "Best answer to 'Can students fake Evaluate with AI?'",
+   "o": [
+    "Impossible",
+    "Yes, so we corroborate with oral explanation, follow-up and delayed tasks",
+    "We ban AI",
+    "We detect AI text"
+   ],
+   "a": 1,
+   "w": "Triangulate."
+  }
+ ],
+ "words": [
+  {
+   "q": "Which is safe to say?",
+   "o": [
+    "CEAU improves learning",
+    "CEAU is a candidate way to elicit evidence of judgment",
+    "CEAU is proven",
+    "CEAU beats AIAS"
+   ],
+   "a": 1,
+   "w": "Paper 2 would test it."
+  },
+  {
+   "q": "How should the regions be described?",
+   "o": [
+    "Our research sites",
+    "Illustrative settings, not sites",
+    "Partner communities",
+    "Pilot locations"
+   ],
+   "a": 1,
+   "w": "Named only with partner agreement."
+  },
+  {
+   "q": "What's wrong with 'Our findings show…'?",
+   "o": [
+    "Nothing",
+    "Paper 1 has no participant data, so there are no findings",
+    "It's too formal",
+    "It's passive"
+   ],
+   "a": 1,
+   "w": "Say 'we propose'."
+  },
+  {
+   "q": "Is the AI 410 cohort evidence of generalizability?",
+   "o": [
+    "Yes",
+    "No, at most an initial testbed",
+    "Only if large",
+    "Only with IRB"
+   ],
+   "a": 1,
+   "w": "Charter ¶57."
+  }
+ ],
+ "sheet": [
+  {
+   "q": "Which RQ is about conditions?",
+   "o": [
+    "RQ1",
+    "RQ2",
+    "RQ3",
+    "P2-RQ2"
+   ],
+   "a": 1,
+   "w": "Strengthen or undermine agency and competence."
+  },
+  {
+   "q": "Which RQ asks about CEAU?",
+   "o": [
+    "RQ1",
+    "RQ2",
+    "RQ3",
+    "H3"
+   ],
+   "a": 2,
+   "w": "Assessment."
+  },
+  {
+   "q": "Which hypothesis is about low-bandwidth access?",
+   "o": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ],
+   "a": 3,
+   "w": "With learning parity an open question."
+  },
+  {
+   "q": "What is the stated contribution?",
+   "o": [
+    "Proof CEAU works",
+    "A theory-to-assessment model for scrutinizing AI-supported learning",
+    "A new AI tutor",
+    "A national survey"
+   ],
+   "a": 1,
+   "w": "ms ¶107."
+  },
+  {
+   "q": "Which order is right for CEAU?",
+   "o": [
+    "Evaluate, Create, Analyze, Refine",
+    "Create/Scaffold, Evaluate, Analyze, Understand & Refine",
+    "Analyze, Evaluate, Create, Understand",
+    "Understand, Analyze, Evaluate, Create"
+   ],
+   "a": 1,
+   "w": "C-E-A-U."
+  }
+ ],
+ "sources": [
+  {
+   "q": "Who wrote about constitutive entanglement (2007)?",
+   "o": [
+    "Scott",
+    "Orlikowski",
+    "Weick",
+    "Jaakkola"
+   ],
+   "a": 1,
+   "w": "Sociomaterial practices."
+  },
+  {
+   "q": "Who proposed the AI Assessment Scale?",
+   "o": [
+    "University of Sydney",
+    "Perkins et al. (2024)",
+    "Ma et al. (2026)",
+    "Schlauch (2026)"
+   ],
+   "a": 1,
+   "w": "Levels of permitted AI use."
+  },
+  {
+   "q": "Which study had 38 STEM doctoral students?",
+   "o": [
+    "Dutot & Doargajudhur",
+    "Ma, Cao & Sun (2026)",
+    "O'Hara et al.",
+    "Mai et al."
+   ],
+   "a": 1,
+   "w": "Structured vs spontaneous AI use in critical reading."
+  },
+  {
+   "q": "Technological frames come from…",
+   "o": [
+    "Orlikowski & Gash (1994)",
+    "Kaplan & Orlikowski (2013)",
+    "Cao et al. (2026)",
+    "Perkins (2024)"
+   ],
+   "a": 0,
+   "w": "Groupware study."
+  },
+  {
+   "q": "Who wrote about moral deskilling in vocational education?",
+   "o": [
+    "Mai et al. (2026)",
+    "Uğraş & Uğraş (2026)",
+    "Farrukh (2026)",
+    "Yang (2026)"
+   ],
+   "a": 0,
+   "w": "Support vs displacement of judgment."
+  },
+  {
+   "q": "Which attribution in the charter has no reference yet?",
+   "o": [
+    "Orlikowski",
+    "Taylor Black",
+    "Perkins",
+    "Jaakkola"
+   ],
+   "a": 1,
+   "w": "Add a source or drop it."
+  }
+ ]
+};
+  var total = 0, right = 0, answered = 0;
+  Object.keys(Q).forEach(function (k) { total += Q[k].length; });
+  function tally() {
+    var t = document.getElementById("quizTally");
+    if (t) t.textContent = answered ? right + " / " + answered + " right · " + total + " questions on this page" : total + " questions on this page";
+  }
+
+  function renderQuiz(box, items, title, isExam) {
+    box.innerHTML = "";
+    var head = document.createElement("div"); head.className = "quiz-head";
+    head.innerHTML = '<span class="eyebrow">' + title + '</span><span class="quiz-score"></span>';
+    box.appendChild(head);
+    var got = 0, done = 0, scoreEl = head.querySelector(".quiz-score");
+    items.forEach(function (it, n) {
+      var card = document.createElement("div"); card.className = "qz";
+      var p = document.createElement("p"); p.className = "qz-q";
+      p.textContent = (items.length > 1 ? (n + 1) + ". " : "") + it.q; card.appendChild(p);
+      var opts = document.createElement("div"); opts.className = "qz-opts"; card.appendChild(opts);
+      var why = document.createElement("p"); why.className = "qz-why"; why.hidden = true; card.appendChild(why);
+      var order = it.o.map(function (_, i) { return i; });
+      for (var s = order.length - 1; s > 0; s--) { var r = Math.floor(Math.random() * (s + 1)), tmp = order[s]; order[s] = order[r]; order[r] = tmp; }
+      order.forEach(function (i) {
+        var txt = it.o[i];
+        var b = document.createElement("button"); b.type = "button"; b.className = "qz-opt"; b.textContent = txt; b.dataset.i = i;
+        b.addEventListener("click", function () {
+          if (card.dataset.done) return;
+          card.dataset.done = "1"; done++; answered++;
+          var ok = i === it.a; if (ok) { got++; right++; }
+          opts.querySelectorAll("button").forEach(function (x) {
+            var j = +x.dataset.i; x.disabled = true;
+            if (j === it.a) x.classList.add("ok"); else if (j === i) x.classList.add("bad");
+          });
+          why.innerHTML = (ok ? '<b class="g">Right.</b> ' : '<b class="x">Not quite.</b> ') + it.w;
+          why.hidden = false;
+          scoreEl.textContent = got + " / " + done;
+          if (isExam && done === items.length) scoreEl.textContent = "Final: " + got + " / " + items.length + (got === items.length ? " · perfect" : got >= items.length * 0.8 ? " · ready to defend" : " · review the sections you missed");
+          tally();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(card);
+    });
+    var again = document.createElement("button"); again.type = "button"; again.className = "chip qz-reset"; again.textContent = isExam ? "New exam" : "Try again";
+    again.addEventListener("click", function () { if (isExam) newExam(); else renderQuiz(box, items, title, false); });
+    box.appendChild(again);
+    if (box._addEnd) box._addEnd();
+  }
+
+  document.querySelectorAll(".quiz[data-quiz]").forEach(function (box) {
+    var items = Q[box.dataset.quiz]; if (!items) return;
+    renderQuiz(box, items, "Mini quiz · " + items.length + " question" + (items.length > 1 ? "s" : ""), false);
+  });
+
+  function newExam() {
+    var all = [];
+    Object.keys(Q).forEach(function (k) { Q[k].forEach(function (it) { all.push(it); }); });
+    for (var i = all.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = all[i]; all[i] = all[j]; all[j] = t; }
+    renderQuiz(document.getElementById("exam"), all.slice(0, 15), "Final exam · 15 random questions", true);
+  }
+  if (document.getElementById("exam")) newExam();
+  tally();
+
+  function hbars(id, rows, max, ref, refLabel) {
+    var box = document.getElementById(id); if (!box) return;
+    rows.forEach(function (r) {
+      var d = document.createElement("div"); d.className = "hrow";
+      d.innerHTML = '<span class="hlab">' + r[0] + '</span><div class="htrack">' + (ref ? '<i class="href" style="left:' + (ref / max * 100) + '%"></i>' : "") +
+        '<i class="hfill ' + r[2] + '" style="width:' + (r[1] / max * 100) + '%"></i></div><span class="hval">' + r[3] + '</span>';
+      box.appendChild(d);
+    });
+    if (refLabel) { var n = document.createElement("p"); n.className = "hnote"; n.textContent = refLabel; box.appendChild(n); }
+  }
+  hbars("ratioBars", [["Create/Scaffold", 20, "o", "~20%"], ["Evaluate · Analyze · Understand & Refine", 80, "r", "~80%"]], 100, 0, "The drafts' proposed emphasis. A heuristic, not a measurement.");
+  hbars("srcBars", [["Numbered entries (Appendix B)", 41, "mut", "41"], ["Main reference list entries", 40, "o", "40"], ["Distinct candidate works retained", 36, "r", "36"]], 45);
+})();
+</script>
+<script>
+(function () {
+  // ---------- Collapsible cards and quizzes (collapsed by default, state remembered) ----------
+  var KEY = "ceau-guide-open-v1", open = {};
+  try { open = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(open)); } catch (e) {} }
+  function setup(box, id) {
+    box.dataset.fold = id;
+    box._set = function (isOpen, remember) {
+      box.classList.toggle("closed", !isOpen); box.classList.toggle("open", isOpen);
+      if (remember) { if (isOpen) open[id] = 1; else delete open[id]; save(); }
+      if (isOpen && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(function () {});
+    };
+    box._set(!!open[id], false);
+    // A "− Collapse" button at the end of the card, so you don't have to scroll back up.
+    box._addEnd = function () {
+      if (box.classList.contains("term") || box.querySelector(":scope > .fold-end")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "fold-end";
+      b.innerHTML = "<b>−</b> Collapse"; b.setAttribute("aria-label", "Collapse this card");
+      b.addEventListener("click", function () {
+        box._set(false, true);
+        var r = box.getBoundingClientRect(); if (r.top < 0) window.scrollBy(0, r.top - 12);
+      });
+      box.appendChild(b);
+    };
+    box._addEnd();
+  }
+  var HEAD = "[data-fold] > .pc-head, [data-fold] > .quiz-head, [data-fold] > h4";
+  document.addEventListener("click", function (ev) {
+    var head = ev.target.closest(HEAD); if (!head || ev.target.closest("button, a")) return;
+    var box = head.parentElement; box._set(box.classList.contains("closed"), true);
+  });
+  document.addEventListener("keydown", function (ev) {
+    var head = ev.target.closest && ev.target.closest(HEAD);
+    if (head && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); var box = head.parentElement; box._set(box.classList.contains("closed"), true); }
+  });
+  document.querySelectorAll(".plain-card").forEach(function (card, i) {
+    var head = card.querySelector(".pc-head"); if (!head) return;
+    head.setAttribute("tabindex", "0"); head.setAttribute("role", "button");
+    setup(card, "card:" + (card.id || i));
+  });
+  var sym = document.getElementById("symbols"); if (sym) setup(sym, "card:symbols");
+  document.querySelectorAll(".term").forEach(function (t, i) {
+    var h4 = t.querySelector("h4"); if (!h4) return;
+    h4.setAttribute("tabindex", "0"); h4.setAttribute("role", "button");
+    setup(t, "term:" + i);
+  });
+  function terms(isOpen) { document.querySelectorAll(".term").forEach(function (t) { if (t._set) t._set(isOpen, true); }); }
+  var et = document.getElementById("expandTerms"), ct = document.getElementById("collapseTerms");
+  if (et) et.addEventListener("click", function () { terms(true); });
+  if (ct) ct.addEventListener("click", function () { terms(false); });
+  document.querySelectorAll(".quiz[data-quiz]").forEach(function (q) {
+    setup(q, "quiz:" + q.dataset.quiz);
+  });
+  function all(isOpen) {
+    document.querySelectorAll("#plain .plain-card, #plain .quiz, #symbols").forEach(function (b) { if (b._set) b._set(isOpen, true); });
+  }
+  var ex = document.getElementById("expandCards"), co = document.getElementById("collapseCards");
+  if (ex) ex.addEventListener("click", function () { all(true); });
+  if (co) co.addEventListener("click", function () { all(false); });
+  // A link to something inside a collapsed card opens it.
+  function reveal() {
+    var t = location.hash && document.getElementById(location.hash.slice(1)); if (!t) return;
+    var box = t.closest(".closed"); if (box && box._set) { box._set(true, true); t.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", reveal); reveal();
+  // Back to top
+  var top = document.getElementById("toTop");
+  window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 900); }, { passive: true });
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
+</body>
+</html>

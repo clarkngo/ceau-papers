@@ -1,0 +1,15 @@
+# OneDrive is the master for Word/Excel/PDF documents: never commit them here
+*.docx
+*.xlsx
+*.pdf
+!downloads/*.pdf
+*.pptx
+backups/
+review/src/
+# Paper 2: raw participant data never goes in git
+data/raw/
+data/identifiable/
+*.sav
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 930" width="1360" height="930" role="img" aria-label="Figure 1: CEAU as a sociomaterial approach to assessing judgment in human–AI work. Four stages, Create/Scaffold, Evaluate, Analyze, and Understand and Refine, show AI participation falling and human judgment rising, the evidence and judgment assessed at each stage, a 20 percent engagement and 80 percent skills weighting, four draft assessment principles, Bloom's revised taxonomy as a reference point, and agentic AI as a boundary extension.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <style>
+      text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .lbl { font-size: 13px; font-weight: 700; fill: #475569; text-anchor: end; }
+      .stage { font-size: 16px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .act { font-size: 14px; font-style: italic; fill: #334155; text-anchor: middle; }
+      .ev { font-size: 13px; text-anchor: middle; }
+      .jd { font-size: 13.5px; font-weight: 600; text-anchor: middle; }
+      .small { font-size: 12px; fill: #475569; }
+      .h { font-size: 15px; font-weight: 700; }
+      .p { font-size: 13.5px; }
+    </style>
+  </defs>
+  <rect width="1360" height="930" fill="#ffffff"/>
+
+  <!-- Figure title, APA style -->
+  <text x="30" y="34" style="font-size:16px;font-weight:700">Figure 1</text>
+  <text x="30" y="60" style="font-size:16px;font-style:italic">CEAU as a Sociomaterial Approach to Assessing Judgment in Human–AI Work</text>
+
+  <g transform="translate(0,40)">
+  <!-- Row labels -->
+  <text class="lbl" x="240" y="85">CEAU stage</text>
+  <text class="lbl" x="240" y="122">Cognitive activity</text>
+  <text class="lbl" x="240" y="200">Who leads the work</text>
+  <text class="lbl" x="240" y="218" style="font-weight:400">(agency is relational)</text>
+  <text class="lbl" x="240" y="360">Evidence in the trace</text>
+  <text class="lbl" x="240" y="438">Judgment assessed</text>
+  <text class="lbl" x="240" y="497">Weight per HOS</text>
+
+  <!-- Stage headers -->
+  <rect x="260" y="62" width="250" height="36" rx="8" fill="#0f766e"/>
+  <rect x="530" y="62" width="250" height="36" rx="8" fill="#1e3a8a"/>
+  <rect x="800" y="62" width="250" height="36" rx="8" fill="#1e3a8a"/>
+  <rect x="1070" y="62" width="250" height="36" rx="8" fill="#1e3a8a"/>
+  <text class="stage" x="385" y="86">1 · Create / Scaffold</text>
+  <text class="stage" x="655" y="86">2 · Evaluate</text>
+  <text class="stage" x="925" y="86">3 · Analyze</text>
+  <text class="stage" x="1195" y="86">4 · Understand &amp; Refine</text>
+  <line x1="512" y1="80" x2="527" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="782" y1="80" x2="797" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1052" y1="80" x2="1067" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <text class="act" x="385" y="122">creating (AI-assisted)</text>
+  <text class="act" x="655" y="122">evaluating</text>
+  <text class="act" x="925" y="122">analyzing</text>
+  <text class="act" x="1195" y="122">understanding (by hand)</text>
+
+  <!-- Agency panel -->
+  <rect x="260" y="136" width="1060" height="150" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <line x1="520" y1="140" x2="520" y2="282" stroke="#e2e8f0"/>
+  <line x1="790" y1="140" x2="790" y2="282" stroke="#e2e8f0"/>
+  <line x1="1060" y1="140" x2="1060" y2="282" stroke="#e2e8f0"/>
+  <path d="M385,158 C470,160 570,192 655,198 S840,238 925,246 S1110,268 1195,272" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <path d="M385,264 C470,262 570,236 655,230 S840,186 925,178 S1110,160 1195,156" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+  <circle cx="385" cy="158" r="5" fill="#0f766e"/><circle cx="655" cy="198" r="5" fill="#0f766e"/><circle cx="925" cy="246" r="5" fill="#0f766e"/><circle cx="1195" cy="272" r="5" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="385" cy="264" r="5" fill="#1e3a8a"/><circle cx="655" cy="230" r="5" fill="#1e3a8a"/><circle cx="925" cy="178" r="5" fill="#1e3a8a"/><circle cx="1195" cy="156" r="5" fill="#1e3a8a"/>
+  <text class="small" x="398" y="154" style="fill:#0f766e;font-weight:600">AI generates the scaffold</text>
+  <text class="small" x="398" y="280" style="fill:#1e3a8a;font-weight:600">student directs and iterates</text>
+  <text class="small" x="1180" y="152" text-anchor="end" style="fill:#1e3a8a;font-weight:600">student acts alone</text>
+  <text class="small" x="1176" y="282" text-anchor="end" style="fill:#0f766e;font-weight:600">no AI assistance</text>
+  <text class="small" x="790" y="274" text-anchor="middle" style="font-style:italic">the entanglement is reconfigured</text>
+  <!-- legend -->
+  <line x1="262" y1="304" x2="302" y2="304" stroke="#0f766e" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text class="small" x="310" y="308">Material participation (AI)</text>
+  <line x1="500" y1="304" x2="540" y2="304" stroke="#1e3a8a" stroke-width="3.5"/>
+  <text class="small" x="548" y="308">Human judgment (student)</text>
+  <text class="small" x="740" y="308" style="font-style:italic">Lines show who leads each stage, not who holds agency on their own.</text>
+
+  <!-- Evidence row -->
+  <g>
+    <rect x="260" y="322" width="250" height="78" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <rect x="530" y="322" width="250" height="78" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <rect x="800" y="322" width="250" height="78" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <rect x="1070" y="322" width="250" height="78" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text class="ev" x="385" y="347">The prompt given to the AI</text>
+    <text class="ev" x="385" y="365">and a screenshot of the</text>
+    <text class="ev" x="385" y="383">scaffold running</text>
+    <text class="ev" x="655" y="347">A deliberate test log, with</text>
+    <text class="ev" x="655" y="365">failure cases and at least one</text>
+    <text class="ev" x="655" y="383">AI error found, with evidence</text>
+    <text class="ev" x="925" y="347">An own-words walkthrough of</text>
+    <text class="ev" x="925" y="365">one mechanism and the</text>
+    <text class="ev" x="925" y="383">failure it prevents</text>
+    <text class="ev" x="1195" y="347">An extension written by hand,</text>
+    <text class="ev" x="1195" y="365">in its own commits; the student</text>
+    <text class="ev" x="1195" y="383">can explain any line of it</text>
+  </g>
+
+  <!-- Judgment row -->
+  <text class="jd" x="385" y="438">Engagement: directing the tool</text>
+  <text class="jd" x="655" y="438">Verification: is it correct?</text>
+  <text class="jd" x="925" y="438">Explanation: why it works</text>
+  <text class="jd" x="1195" y="438">Competence: extend it unaided</text>
+
+  <!-- Weight bar -->
+  <rect x="260" y="472" width="250" height="40" rx="6" fill="#ccfbf1" stroke="#0f766e"/>
+  <text x="385" y="497" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#0f766e">Engagement · 20%</text>
+  <rect x="530" y="472" width="790" height="40" rx="6" fill="#dbeafe" stroke="#1e3a8a"/>
+  <text x="925" y="497" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1e3a8a">Skills · 80%  (Evaluate · Analyze · Apply · Understand, 20% each)</text>
+
+  <!-- Cycle arrow -->
+  <path d="M1195,514 V540 H385 V518" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text class="small" x="790" y="558" text-anchor="middle">Next cycle: the next HOS begins again at Create, building on the student's own extension.</text>
+
+  <!-- Bottom: Bloom reference -->
+  <rect x="30" y="582" width="210" height="262" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="h" x="135" y="606" text-anchor="middle">Reference point</text>
+  <text class="small" x="135" y="624" text-anchor="middle">Revised Bloom's taxonomy</text>
+  <g>
+    <polygon points="135,636 222,786 48,786" fill="#e2e8f0" stroke="#94a3b8"/>
+    <line x1="111.8" y1="676" x2="158.2" y2="676" stroke="#94a3b8"/>
+    <line x1="96.1" y1="703" x2="173.9" y2="703" stroke="#94a3b8"/>
+    <line x1="80.5" y1="730" x2="189.5" y2="730" stroke="#94a3b8"/>
+    <line x1="64.8" y1="757" x2="205.2" y2="757" stroke="#94a3b8"/>
+    <text x="135" y="673" text-anchor="middle" style="font-size:9.5px;font-weight:700">Create</text>
+    <text x="135" y="694" text-anchor="middle" style="font-size:11px">Evaluate</text>
+    <text x="135" y="721" text-anchor="middle" style="font-size:11px">Analyze</text>
+    <text x="135" y="748" text-anchor="middle" style="font-size:11px">Apply</text>
+    <text x="135" y="776" text-anchor="middle" style="font-size:11px">Understand · Remember</text>
+  </g>
+  <text class="small" x="135" y="806" text-anchor="middle">Create sits at the summit. In</text>
+  <text class="small" x="135" y="821" text-anchor="middle">human–AI work it comes first and</text>
+  <text class="small" x="135" y="836" text-anchor="middle">cheap; judging it is the scarce work.</text>
+
+  <!-- Bottom: principles -->
+  <rect x="260" y="582" width="790" height="262" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text class="h" x="282" y="610">Sociomaterial assessment principles (draft)</text>
+  <text class="p" x="282" y="645"><tspan font-weight="700">P1  Assess judgment, not the artifact.</tspan> The AI-assisted product earns at most 20% of the grade.</text>
+  <text class="p" x="282" y="685"><tspan font-weight="700">P2  Make the entanglement visible.</tspan> Grade from the trace (prompts, tests, commits), not the output alone.</text>
+  <text class="p" x="282" y="725"><tspan font-weight="700">P3  Reconfigure agency on purpose.</tspan> End every cycle with a human-only mastery check.</text>
+  <text class="p" x="282" y="765"><tspan font-weight="700">P4  Weight the scarce human work.</tspan> Evaluating, analyzing, and refining carry 80%.</text>
+  <text class="small" x="282" y="826" style="font-style:italic">Proposed for the paper; to be derived from the sociomaterial argument and tested against a contrasting case (AIAS).</text>
+
+  <!-- Bottom: agentic boundary -->
+  <rect x="1070" y="582" width="250" height="262" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="h" x="1090" y="610">Boundary: agentic AI</text>
+  <text class="p" x="1090" y="642">When AI acts with delegated</text>
+  <text class="p" x="1090" y="661">autonomy, it may test and edit</text>
+  <text class="p" x="1090" y="680">across stages, not only scaffold.</text>
+  <text class="p" x="1090" y="712">The trace must then record the</text>
+  <text class="p" x="1090" y="731">agent's actions, and the human-</text>
+  <text class="p" x="1090" y="750">only check carries more weight.</text>
+  <text class="small" x="1090" y="790" style="font-style:italic">Scoped as a boundary condition,</text>
+  <text class="small" x="1090" y="806" style="font-style:italic">not a separate framework.</text>
+  </g>
+
+  <text class="small" x="30" y="912"><tspan font-style="italic">Note.</tspan> Stages, evidence, and weights are from the AI 410 hands-on skill (HOS) design: a five-criterion rubric, 20 points each. The figure describes the design and makes no claim about learning outcomes.</text>
+</svg>
