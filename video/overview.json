@@ -1,0 +1,67 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.45,
+ "slide_tail": 0.6,
+ "say": [
+  ["CEAU", "[CEAU](/sˌiˌiˌAjˈu/)"],
+  ["Vygotsky", "[Vygotsky](/vɪɡˈɑtski/)"],
+  ["sociomateriality", "socio-materiality"],
+  ["AI 410", "AI four ten"],
+  ["GPT-4", "G P T four"],
+  ["CS50", "C S fifty"],
+  ["ICAP", "eye-cap"]
+ ],
+ "title": "From pyramid to process: how we came to CEAU",
+ "slides": [
+  {"id": "s1", "lines": [
+   "From pyramid to process: how we came to CEAU. A short history of learning taxonomies, from Bloom's 1956 pyramid to a new design for the age of generative AI."
+  ]},
+  {"id": "s2", "lines": [
+   "In 1956, a committee led by Benjamin Bloom sorted thinking into six levels, from knowledge at the base to evaluation at the top.",
+   "Each level assumes the ones below it. You remember before you understand, and understand before you apply.",
+   "In 2001, Anderson and Krathwohl revised it. The levels became verbs, and Create moved to the very top: the hardest, final thing a learner does."
+  ]},
+  {"id": "s3", "lines": [
+   "Alongside the pyramid, other ideas were taking shape.",
+   "Jerome Bruner argued that learners understand more when they discover ideas themselves, and that a curriculum should spiral back to big ideas at greater depth.",
+   "Lev Vygotsky described the zone of proximal development: what a learner can do with help, but not yet alone.",
+   "And in 1976, Wood, Bruner and Ross named the support that makes that possible: scaffolding, which fades as skill grows."
+  ]},
+  {"id": "s4", "lines": [
+   "Later work pushed in different directions.",
+   "Cognitive load theory warned that novices need guidance, not just open discovery.",
+   "Dee Fink described six kinds of significant learning that interact rather than stack.",
+   "And Wanda Orlikowski's sociomateriality showed that people and technology are entangled in practice. You study the whole arrangement, not the tool or the person alone. That idea anchors our paper."
+  ]},
+  {"id": "s5", "lines": [
+   "Then, in 2012, a teacher named Shelley Wright suggested turning the pyramid upside down.",
+   "Start with creating, Wright argued, and find the knowledge you need along the way. It was the clearest precedent for putting Create first, a decade before generative AI."
+  ]},
+  {"id": "s6", "lines": [
+   "In November 2022, ChatGPT made a polished first draft free and instant. A finished product stopped being good evidence of understanding.",
+   "Tutors with guardrails followed, like Khanmigo and Harvard's CS50 Duck, which ask questions instead of handing out answers.",
+   "Universities set rules for how much AI an assessment allows, such as the AI Assessment Scale and Sydney's two-lane approach.",
+   "And in 2025, a randomized trial found that unrestricted GPT-4 raised practice scores, but lowered later exam scores taken without it."
+  ]},
+  {"id": "s7", "lines": [
+   "That's the pressure CEAU responds to.",
+   "Create and Scaffold: the learner uses AI to get a working first version fast. It's the starting point, not the deliverable.",
+   "Evaluate: is the AI's result actually correct? What's missing, wrong or fragile?",
+   "Analyze: why does it work? The learner dissects one piece and explains it in their own words.",
+   "Understand and Refine: the learner changes or extends it by hand, without AI. That's the mastery check.",
+   "Roughly twenty percent of the effort goes to creating, and eighty to judgment. That split is a design heuristic we still have to test, not a finding."
+  ]},
+  {"id": "s8", "lines": [
+   "These theories aren't just academic.",
+   "Khan Academy and Carnegie Learning build on mastery learning. Duolingo builds on spaced retrieval practice.",
+   "The University of Hong Kong organizes teaching around constructive alignment. Minerva University runs every class as active learning, and Arizona State hosts a center built on the ICAP framework.",
+   "OpenAI's study mode, Claude's learning mode and Google's LearnLM all say they draw on learning science. The evidence that such tools improve learning is still mixed."
+  ]},
+  {"id": "s9", "lines": [
+   "CEAU began in 2026 as the structure of AI 410, AI Engineering, a course in City University of Seattle's upcoming Bachelor of Science in AI.",
+   "Jim O'Farrell and Clark Ngo are writing it up as a conceptual paper. A second, empirical study is planned to test whether CEAU evidence predicts what learners can later do on their own.",
+   "Explore the timeline and the theory map on the CEAU papers site."
+  ]}
+ ]
+}
