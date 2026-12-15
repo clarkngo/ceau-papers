@@ -111,6 +111,23 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
   [hidden]{display:none!important}
+  section.medium{margin:2.6rem 0 1rem}
+  .medium h2{font-family:var(--serif);color:var(--navy);text-align:center;font-size:1.6rem;margin:0}
+  .medium .sub{text-align:center;color:var(--muted);font-size:.92rem;margin:.25rem auto 1rem;max-width:46rem}
+  .mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;counter-reset:m}
+  @media (max-width:1100px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:620px){.mgrid{grid-template-columns:1fr}}
+  .mcard{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:.8rem .9rem;font-size:.86rem;position:relative}
+  .mcard .when{font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+  .mcard h3{font-family:var(--serif);font-size:1.12rem;margin:.1rem 0 .45rem;color:var(--ink);line-height:1.2}
+  .mcard dl{margin:0} .mcard dt{font:700 .68rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:.45rem}
+  .mcard dd{margin:.05rem 0 0}
+  .mcard .ev{border-top:1px dashed var(--line);margin-top:.6rem;padding-top:.5rem;font-size:.8rem;color:var(--muted)}
+  .str{display:inline-block;font:700 .62rem var(--sans);letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:.05rem .45rem;margin-right:.3rem;border:1.5px solid currentColor}
+  .str.solid{color:#2e8a5f} .str.mixed{color:#b0841a} .str.early{color:#c0504d}
+  @media (prefers-color-scheme: dark){.str.solid{color:#6fd3a0}.str.mixed{color:#e0b552}.str.early{color:#f08a86}}
+  .mcard.ceau{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--paper)),var(--paper))}
+  .mtake{max-width:46rem;margin:1rem auto 0;font-size:.92rem;border-left:4px solid var(--accent);padding:.5rem .9rem;background:var(--paper);border-radius:0 8px 8px 0}
   section.sources{border-top:1px solid var(--line);padding:1.5rem 0 3rem;font-size:.86rem;color:var(--muted)}
   section.sources h2{font-family:var(--serif);color:var(--navy);font-size:1.3rem}
   section.sources ul{columns:2 22rem;padding-left:1.1rem} section.sources li{margin-bottom:.35rem;break-inside:avoid}
@@ -151,6 +168,43 @@
   <p class="ghint" aria-hidden="true">Scroll sideways for more →</p>
 </section>
 
+<section class="medium" id="medium" aria-labelledby="medium-h">
+  <h2 id="medium-h">The medium thread</h2>
+  <p class="sub">Every new medium took one mental job off our hands, and changed which skills get practised. The brain learns the same way; what changes is the work left for it. Generative AI is the first tool that can take the work that <i>produces</i> learning: generating, explaining and judging.</p>
+  <div class="mgrid">
+    <article class="mcard" style="--c:#2e9e7a"><div class="when">Writing &amp; print · books, libraries</div><h3>Storage leaves the head</h3>
+      <dl><dt>Handed off</dt><dd>Remembering: the page holds it</dd>
+      <dt>Practised</dt><dd>Sustained, linear, deep reading; slow search, then synthesis</dd>
+      <dt>Weakens</dt><dd>Memorising long texts</dd>
+      <dt>Illusion</dt><dd>Few: finding things was slow, so effort was built in</dd></dl>
+      <p class="ev"><span class="str solid">Solid</span>Paper still beats screens for comprehension of informational text, more so under time pressure (Delgado et al., 2018). Socrates worried writing would weaken memory (Plato, <i>Phaedrus</i>).</p></article>
+    <article class="mcard" style="--c:#d9a93a"><div class="when">PC &amp; search · 1990s–2000s</div><h3>Finding leaves the head</h3>
+      <dl><dt>Handed off</dt><dd>Retrieval: the search engine finds it</dd>
+      <dt>Practised</dt><dd>Knowing <i>where</i> things are; scanning and skimming</dd>
+      <dt>Weakens</dt><dd>Remembering what you expect to look up again</dd>
+      <dt>Illusion</dt><dd>“I know it” when you only know where it is</dd></dl>
+      <p class="ev"><span class="str solid">Solid</span>Searching inflates people’s sense of their own knowledge (Fisher et al., 2015). <span class="str mixed">Mixed</span>“Google effects on memory” (Sparrow et al., 2011) failed later replications. Heavy GPS use goes with worse spatial memory (Dahmani &amp; Bohbot, 2020).</p></article>
+    <article class="mcard" style="--c:#d6455d"><div class="when">Social media &amp; feeds · 2010s</div><h3>Attention leaves our control</h3>
+      <dl><dt>Handed off</dt><dd>Choosing what to attend to: the algorithm picks</dd>
+      <dt>Practised</dt><dd>Fast switching; triage of short items</dd>
+      <dt>Weakens</dt><dd>Sustained attention, perhaps working memory</dd>
+      <dt>Illusion</dt><dd>Feeling informed without having worked anything out</dd></dl>
+      <p class="ev"><span class="str solid">Solid</span>On-screen attention now shifts every 40–50 seconds on average (Mark, 2023). <span class="str mixed">Mixed</span>Multitasking costs (Ophir et al., 2009) are inconsistent; the phone “brain drain” (Ward et al., 2017) failed a direct replication. Lasting harm is contested.</p></article>
+    <article class="mcard" style="--c:#4a82d6"><div class="when">Generative AI · 2022–</div><h3>Producing leaves the head</h3>
+      <dl><dt>Handed off</dt><dd>Generating, explaining, synthesising</dd>
+      <dt>Practised</dt><dd>Asking and steering; judging, only if required</dd>
+      <dt>Weakens</dt><dd>Drafting and explaining yourself, which is where learning happens (the generation effect)</dd>
+      <dt>Illusion</dt><dd>“I understand it” because the explanation was fluent</dd></dl>
+      <p class="ev"><span class="str solid">Solid</span>Unrestricted GPT-4 raised practice scores 48% but cut later no-AI exam scores 17%; a guarded tutor did not (Bastani et al., 2025). <span class="str early">Early</span>Less effort, shallower reasoning than with search (Stadler et al., 2024); more trust, less critical thinking (Lee et al., 2025); weaker recall of one’s own AI-assisted essay (Kosmyna et al., 2025, preprint).</p></article>
+    <article class="mcard ceau" style="--c:var(--accent)"><div class="when">The teaching response · 2026</div><h3>Assess what stays in the head</h3>
+      <dl><dt>Pattern</dt><dd>Each time, teaching asked for what the tool couldn’t do: synthesis once libraries held the facts, source judgment once search found them</dd>
+      <dt>Now</dt><dd>AI produces convincing work, so the evidence left is judgment: Evaluate, Analyze, Refine by hand</dd>
+      <dt>For novices</dt><dd>Experts offload the producing and keep the judging; novices offload both. Hence the novice track: predict first, knowledge before Evaluate, fading support</dd></dl>
+      <p class="ev"><span class="str early">Proposed</span>CEAU is a design, untested so far. Its claim is “the tool changes what gets practised”, not “AI damages brains”.</p></article>
+  </div>
+  <p class="mtake"><b>Why it’s different this time.</b> Books took storage and search took finding, but you still did the thinking. Generative AI can do the generating and explaining that make learning stick, and do it fluently enough to feel like understanding. Learning science says effort during practice is what lasts (Bjork’s desirable difficulties), so a tool that removes the effort needs a design that puts the right effort back.</p>
+</section>
+
 <div class="controls" role="region" aria-label="Filter the timeline">
   <div class="chips" id="chips"></div>
 </div>
@@ -172,6 +226,17 @@
     <li>Kirschner, Sweller &amp; Clark (2006). <a href="https://doi.org/10.1207/s15326985ep4102_1">Why minimal guidance does not work</a>.</li>
     <li>Chi &amp; Wylie (2014). <a href="https://doi.org/10.1080/00461520.2014.965823">The ICAP framework</a>.</li>
     <li>Risko &amp; Gilbert (2016). <a href="https://doi.org/10.1016/j.tics.2016.07.002">Cognitive offloading</a>.</li>
+    <li>Plato, <i>Phaedrus</i> 274c–277a (the myth of Theuth: writing and memory).</li>
+    <li>Delgado, Vargas, Ackerman &amp; Salmerón (2018). <a href="https://doi.org/10.1016/j.edurev.2018.09.003">Don’t throw away your printed books</a>. <i>Educational Research Review 25</i>.</li>
+    <li>Sparrow, Liu &amp; Wegner (2011). <a href="https://doi.org/10.1126/science.1207745">Google effects on memory</a>. <i>Science 333</i>. Failed replication in Camerer et al. (2018), <i>Nature Human Behaviour 2</i>.</li>
+    <li>Fisher, Goddu &amp; Keil (2015). <a href="https://doi.org/10.1037/xge0000070">Searching for explanations</a>. <i>J. Experimental Psychology: General 144</i>(3).</li>
+    <li>Dahmani &amp; Bohbot (2020). <a href="https://doi.org/10.1038/s41598-020-62877-0">Habitual use of GPS negatively impacts spatial memory</a>. <i>Scientific Reports 10</i>.</li>
+    <li>Ophir, Nass &amp; Wagner (2009). <a href="https://doi.org/10.1073/pnas.0903620106">Cognitive control in media multitaskers</a>. <i>PNAS 106</i>(37).</li>
+    <li>Ward, Duke, Gneezy &amp; Bos (2017). <a href="https://doi.org/10.1086/691462">Brain drain</a>. <i>J. Assoc. Consumer Research 2</i>(2). Direct replication failed: <a href="https://pubmed.ncbi.nlm.nih.gov/36007374/">Ruiz Pardo &amp; Minda (2022)</a>.</li>
+    <li>Mark, G. (2023). <i>Attention span</i>. Hanover Square Press.</li>
+    <li>Stadler, Bannert &amp; Sailer (2024). <a href="https://doi.org/10.1016/j.chb.2024.108386">Cognitive ease at a cost</a>. <i>Computers in Human Behavior 160</i>.</li>
+    <li>Lee et al. (2025). The impact of generative AI on critical thinking. <i>CHI ’25</i>, Microsoft Research &amp; Carnegie Mellon.</li>
+    <li>Kosmyna et al. (2025). <a href="https://arxiv.org/abs/2506.08872">Your brain on ChatGPT</a>. MIT Media Lab preprint, n = 54.</li>
     <li>Oregon State Ecampus (2024). <a href="https://ecampus.oregonstate.edu/faculty/artificial-intelligence-tools/blooms-taxonomy-revisited/">Bloom’s Taxonomy Revisited v2.0</a>.</li>
     <li>Perkins, Furze, Roe &amp; MacVaugh (2024). <a href="https://arxiv.org/abs/2312.07086">The AI Assessment Scale</a>.</li>
     <li>University of Sydney (2024). <a href="https://educational-innovation.sydney.edu.au/teaching@sydney/?p=21264">The two-lane approach</a>.</li>
@@ -185,7 +250,7 @@
 <footer>Jim O’Farrell &amp; Clark Ngo · City University of Seattle · <a href="./">CEAU papers home</a> · <a href="theory-map.html">Explore the theory map →</a></footer>
 </div>
 
-<script src="assets/theories.js"></script>
+<script src="assets/theories.js?v=2026-12-15"></script>
 <script>
 (function(){
   const D = window.CEAU_DATA;
