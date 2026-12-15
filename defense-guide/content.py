@@ -9,6 +9,8 @@ GLOSS = {
   ("Technological frames", "Orlikowski & Gash 1994", "The assumptions, expectations and knowledge a group brings to a technology, which shape how they use and interpret it.", "A mechanism for why language, culture and authority change how AI instruction is understood (ms ¶57).", "\"Frames explain divergent interpretations; they don't prove translation improves learning.\""),
   ("Temporality", "", "Paying attention to how practices and understanding change over time.", "Stream 7 and P7: one good output isn't enough; look for revision, delayed retention and transfer.", "\"A learning claim has to survive time and a new task.\""),
   ("Sociomaterial genealogy", "Scott & Orlikowski 2025", "Tracing how a particular enactment of AI came to be, its history and what it includes or excludes.", "Used as a conceptual mechanism for comparing enactments of the same task under different supports (ms ¶33).", "\"It's a theory-based warrant for comparing setups, not a causal estimate.\""),
+  ("Significant learning", "Fink 2003; rev. ed. 2013", "L. Dee Fink's taxonomy of six interacting kinds of learning: foundational knowledge, application, integration, human dimension, caring, and learning how to learn. Not a hierarchy.", "Complementary to CEAU: Fink names the learning goals, CEAU names where judgment can be seen in AI-assisted work. Caring is the dimension CEAU doesn't cover.", "\"Fink says what to aim for; CEAU says where to look for the evidence.\""),
+  ("Educative assessment", "Fink", "Assessment that improves learning as well as grading it: forward-looking tasks, clear criteria and standards, self-assessment, and frequent, immediate, discriminating and supportive feedback.", "A published basis for the novice track's self-assessment, confidence check and side-by-side product and judgment scores.", "\"The two scores aren't our invention; they're educative assessment applied to AI work.\""),
  ]),
  "construct": ("Effectiveness", [
   ("Effective AI-supported instruction", "the proposed construct", "Judging an instructional arrangement, not the AI model, by five separately observable dimensions that may conflict.", "Proposed by the authors, informed by Taylor Black's discussion of contextual, efficient and explainable AI (charter ¶8).", "\"Effectiveness is a profile of five checks, not a single score.\""),
@@ -136,6 +138,10 @@ QA = [
   ["They aren't dropped, they're absorbed. Remembering is a prerequisite of the Evaluate gate: you can't spot what an AI answer gets wrong without knowing what right looks like. So it's checked outside the cycle (in AI 410, through weekly knowledge checks) rather than performed as a step.",
    "Apply happens twice: with AI in Create/Scaffold, and by hand, without AI, in Understand &amp; Refine. Saying this protects CEAU from the cognitive-load objection (Kirschner, Sweller &amp; Clark, 2006): CEAU depends on prior knowledge rather than replacing it."],
   "Remember is the entry ticket to Evaluate, and Apply shows up twice; neither is skipped."),
+ ("Why not just use Fink's taxonomy instead of CEAU?", "alternatives",
+  ["Because they answer different questions. Fink's six kinds of learning say what a course should aim for; CEAU says where a learner's judgment can be observed once AI does the producing. Both reject a strict ladder, so they fit together.",
+   "Five of Fink's six map onto CEAU or the novice track (foundational knowledge onto the knowledge check before Evaluate, learning how to learn onto predict-first and self-assessment). The sixth, caring, isn't something CEAU targets, and we say so rather than stretch the claim. Fink's educative assessment also gives a published basis for reporting product and judgment scores side by side."],
+  "Fink frames the goals; CEAU frames the evidence. We use both and say where CEAU stops."),
  ("Beyond the paper: where else could CEAU-style evidence apply?", "beyond the paper",
   ["Anywhere AI makes the product cheap but a person must still be certified: professional licensing, workplace training, coding bootcamps, clinical reasoning.",
    "Honest caveats: it may not fit AI-prohibited tasks, very young learners, memorization-only goals, or settings with no human assessor. A controlled AI 410 cohort could be a first testbed, but it wouldn't show the approach generalizes to other contexts (charter ¶57)."],
@@ -254,6 +260,12 @@ Q = {
   ("Why do the novice scaffolds fade?", ["To save time", "Expertise reversal: support that helps novices gets in experts' way", "Students ask for it", "Rubrics require it"], 1, "Kalyuga et al. (2003)."),
   ("What would challenge proposed P9?", ["Novices like the scaffolds", "Scaffolded novices still miss errors as often as unscaffolded ones", "Experts score higher", "Products look polished"], 1, "Then the scaffolds don't work: a poor-fit signal."),
   ("Where does Remember live in CEAU?", ["Stage 1", "Nowhere; it's obsolete", "As a prerequisite of Evaluate, checked outside the cycle", "In Analyze"], 2, "Absorbed, not dropped."),
+ ],
+ "fink": [
+  ("How does Fink's taxonomy differ from Bloom's?", ["It's a stricter ladder", "Its six kinds of learning interact rather than stack", "It drops knowledge", "It's only for online courses"], 1, "Non-hierarchical, like CEAU's cycle."),
+  ("Which of Fink's dimensions does CEAU not cover?", ["Foundational knowledge", "Integration", "Caring", "Learning how to learn"], 2, "Name the gap; don't stretch the claim."),
+  ("Fink's foundational knowledge lives in CEAU as…", ["Stage 1", "The knowledge check before Evaluate", "The Post Mortem", "Nothing"], 1, "Remember is a prerequisite of Evaluate."),
+  ("What does Fink's educative assessment support in the novice track?", ["Banning AI", "Self-assessment and side-by-side product and judgment scores", "Longer exams", "Peer grading only"], 1, "Forward-looking tasks, criteria, self-assessment, feedback."),
  ],
  "sources": [
   ("Who wrote about constitutive entanglement (2007)?", ["Scott", "Orlikowski", "Weick", "Jaakkola"], 1, "Sociomaterial practices."),

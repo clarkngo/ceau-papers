@@ -58,6 +58,15 @@
   .legend .dot{width:.65rem;height:.65rem;border-radius:50%}
   .legend .ln{display:inline-flex;align-items:center;gap:.3rem}
   .legend svg{width:26px;height:8px}
+  .peek{position:absolute;left:12px;right:12px;bottom:58px;z-index:3;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:.75rem 2.4rem .75rem .95rem;box-shadow:0 14px 34px -14px rgba(0,0,0,.45);max-height:46%;overflow:auto}
+  .peek .fam{font:700 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+  .peek h3{font-family:var(--serif);font-size:1.2rem;margin:.1rem 0 .05rem;line-height:1.2}
+  .peek .ppl{font-style:italic;color:var(--muted);font-size:.85rem;margin:0 0 .4rem}
+  .peek p{margin:0 0 .4rem;font-size:.9rem}
+  .peek .why{font-size:.86rem;color:var(--muted)}
+  .peek .x{position:absolute;top:.35rem;right:.45rem;border:0;background:transparent;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;padding:.2rem .4rem}
+  .peek .more{font:600 .82rem var(--sans)}
+  @media (min-width:901px){.peek{left:auto;width:min(380px,60%)}}
   /* panel */
   aside.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.1rem 1rem;align-self:start;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
   @media (max-width:900px){aside.panel{position:static;max-height:none}}
@@ -123,6 +132,7 @@
       <span class="hint">Drag to move · click to explore</span>
     </div>
     <svg id="g" aria-label="Network graph of learning theories. Each circle is a theory; use Tab to move between them and Enter to open details. The same information is in the list below the graph." role="group"></svg>
+    <div class="peek" id="peek" hidden role="dialog" aria-label="Selected theory"></div>
     <div class="legend" id="legend"></div>
   </div>
   <aside class="panel" id="panel" aria-live="polite" tabindex="-1"></aside>
@@ -192,7 +202,6 @@
     const t=el('text',{y:n.r+13,'text-anchor':'middle'},g); t.textContent=n.label; n.lw=n.label.length*6.3;
     if(n.id==='ceau'){ t.setAttribute('y',5); t.style.fill=cv('--bg'); t.style.stroke='none'; t.textContent='CEAU'; n.lw=n.r*2; }
     n.g=g;
-    g.addEventListener('click',()=>{ if(!n._dragged) select(n.id,true); });
     g.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id,true);} });
     g.addEventListener('mouseenter',()=>highlight(n.id)); g.addEventListener('mouseleave',()=>highlight(selected));
     g.addEventListener('focus',()=>highlight(n.id)); g.addEventListener('blur',()=>highlight(selected));
@@ -258,14 +267,20 @@
 
   /* ---------- drag ---------- */
   let drag=null;
-  svg.addEventListener('pointerdown',ev=>{ const g=ev.target.closest('.node'); if(!g) return; const n=nodes.find(m=>m.g===g);
-    drag={n,sx:ev.clientX,sy:ev.clientY,moved:false}; n._dragged=false; svg.setPointerCapture(ev.pointerId); svg.style.cursor='grabbing'; });
+  let bg=null;
+  svg.addEventListener('pointerdown',ev=>{ const g=ev.target.closest('.node');
+    if(!g){ bg={x:ev.clientX,y:ev.clientY}; return; }
+    const n=nodes.find(m=>m.g===g);
+    drag={n,sx:ev.clientX,sy:ev.clientY,moved:false}; svg.setPointerCapture(ev.pointerId); svg.style.cursor='grabbing'; });
   svg.addEventListener('pointermove',ev=>{ if(!drag) return; const r=svg.getBoundingClientRect(); const sc=W/r.width;
-    if(Math.abs(ev.clientX-drag.sx)+Math.abs(ev.clientY-drag.sy)>4){ drag.moved=true; drag.n._dragged=true; drag.n.fixed=true; }
+    if(Math.abs(ev.clientX-drag.sx)+Math.abs(ev.clientY-drag.sy)>4){ drag.moved=true; drag.n.fixed=true; }
     if(drag.moved){ drag.n.x=(ev.clientX-r.left)*sc; drag.n.y=(ev.clientY-r.top)*sc; kick(0.25); draw(); } });
-  const end=()=>{ if(!drag) return; const n=drag.n; setTimeout(()=>{n._dragged=false;},0); n.fixed=false; drag=null; svg.style.cursor=''; };
-  svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end);
-  svg.addEventListener('click',ev=>{ if(!ev.target.closest('.node')) select(null); });
+  // Select on pointerup: pointer capture makes 'click' land on the svg, not the node.
+  svg.addEventListener('pointerup',ev=>{
+    if(drag){ const n=drag.n, tap=!drag.moved; n.fixed=false; drag=null; svg.style.cursor=''; if(tap) select(n.id); }
+    else if(bg){ if(Math.abs(ev.clientX-bg.x)+Math.abs(ev.clientY-bg.y)<5) select(null); }
+    bg=null; });
+  svg.addEventListener('pointercancel',()=>{ if(drag){ drag.n.fixed=false; drag=null; svg.style.cursor=''; } bg=null; });
 
   /* ---------- highlight & select ---------- */
   function highlight(id){
@@ -275,12 +290,20 @@
     neighbours[id].forEach(x=>N[x.id].g.classList.add('hl'));
     edges.forEach(e=>{ if(e.s===id||e.t===id) e.el.classList.add('hl'); });
   }
-  const panel=document.getElementById('panel');
+  const panel=document.getElementById('panel'), peek=document.getElementById('peek');
   const adoptersOf=id=>D.adopters.filter(a=>a.theories.includes(id));
   function select(id, fromGraph){
     selected=id; nodes.forEach(n=>n.g.classList.toggle('sel',n.id===id)); highlight(id);
-    if(!id){ intro(); history.replaceState(null,'',location.pathname); return; }
+    if(!id){ intro(); peek.hidden=true; history.replaceState(null,'',location.pathname); return; }
     const n=byId[id], fc=famColor(n.family);
+    peek.style.setProperty('--c',fc);
+    peek.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="fam">${esc(D.families[n.family].label)} · ${n.year}</div>
+      <h3>${esc(n.label)}</h3><p class="ppl">${esc(n.people)}</p><p>${esc(n.summary)}</p>
+      <p class="why"><b>For CEAU:</b> ${esc(n.ceau)}</p>
+      <button class="linkbtn more" type="button">Connections and who uses it ${matchMedia('(max-width:900px)').matches?'↓':'→'}</button>`;
+    peek.hidden=false;
+    peek.querySelector('.x').onclick=()=>select(null);
+    peek.querySelector('.more').onclick=()=>{ panel.scrollIntoView({behavior:'smooth',block:'start'}); panel.focus({preventScroll:true}); };
     const out=neighbours[id];
     const relText=(x)=>{ const k=x.k; if(k==='informs') return x.dir==='out'?'informs':'draws on';
       if(k==='lineage') return x.dir==='out'?'led to':'builds on'; if(k==='revises') return x.dir==='out'?'revised by':'revises';
@@ -355,6 +378,7 @@
   mt.innerHTML=`<caption class="sr">Which organizations use which theories</caption><thead><tr><th scope="col" style="writing-mode:horizontal-tb;transform:none;height:auto">Organization</th>${used.map(n=>`<th scope="col" style="color:${famColor(n.family)}">${esc(n.label)}</th>`).join('')}</tr></thead>
     <tbody>${[...D.adopters].sort((a,b)=>(a.year||9999)-(b.year||9999)).map(a=>`<tr><th scope="row">${esc(a.name)}</th>${used.map(n=>a.theories.includes(n.id)?`<td class="y" style="color:${famColor(n.family)}"><span aria-hidden="true">●</span><span class="sr">yes</span></td>`:'<td></td>').join('')}</tr>`).join('')}</tbody>`;
 
+  addEventListener('keydown',ev=>{ if(ev.key==='Escape' && selected) select(null); });
   /* ---------- go ---------- */
   size(); seed(); intro(); renderCards();
   for(let i=0;i<260;i++) step();   // settle before first paint
