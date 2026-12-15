@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:12.550
+From pyramid to process: how we came to CEAU. A short history of learning taxonomies, from Bloom's 1956 pyramid to a new design for the age of generative AI.
+
+2
+00:00:13.950 --> 00:00:23.425
+In 1956, a committee led by Benjamin Bloom sorted thinking into six levels, from knowledge at the base to evaluation at the top.
+
+3
+00:00:23.875 --> 00:00:30.825
+Each level assumes the ones below it. You remember before you understand, and understand before you apply.
+
+4
+00:00:31.275 --> 00:00:41.550
+In 2001, Anderson and Krathwohl revised it. The levels became verbs, and Create moved to the very top: the hardest, final thing a learner does.
+
+5
+00:00:42.950 --> 00:00:46.725
+Alongside the pyramid, other ideas were taking shape.
+
+6
+00:00:47.175 --> 00:00:56.975
+Jerome Bruner argued that learners understand more when they discover ideas themselves, and that a curriculum should spiral back to big ideas at greater depth.
+
+7
+00:00:57.425 --> 00:01:04.475
+Lev Vygotsky described the zone of proximal development: what a learner can do with help, but not yet alone.
+
+8
+00:01:04.925 --> 00:01:13.625
+And in 1976, Wood, Bruner and Ross named the support that makes that possible: scaffolding, which fades as skill grows.
+
+9
+00:01:15.025 --> 00:01:17.925
+Later work pushed in different directions.
+
+10
+00:01:18.375 --> 00:01:24.200
+Cognitive load theory warned that novices need guidance, not just open discovery.
+
+11
+00:01:24.650 --> 00:01:30.275
+Dee Fink described six kinds of significant learning that interact rather than stack.
+
+12
+00:01:30.725 --> 00:01:44.100
+And Wanda Orlikowski's sociomateriality showed that people and technology are entangled in practice. You study the whole arrangement, not the tool or the person alone. That idea anchors our paper.
+
+13
+00:01:45.500 --> 00:01:51.850
+Then, in 2012, a teacher named Shelley Wright suggested turning the pyramid upside down.
+
+14
+00:01:52.300 --> 00:02:03.250
+Start with creating, Wright argued, and find the knowledge you need along the way. It was the clearest precedent for putting Create first, a decade before generative AI.
+
+15
+00:02:04.650 --> 00:02:14.650
+In November 2022, ChatGPT made a polished first draft free and instant. A finished product stopped being good evidence of understanding.
+
+16
+00:02:15.100 --> 00:02:23.500
+Tutors with guardrails followed, like Khanmigo and Harvard's CS50 Duck, which ask questions instead of handing out answers.
+
+17
+00:02:23.950 --> 00:02:32.275
+Universities set rules for how much AI an assessment allows, such as the AI Assessment Scale and Sydney's two-lane approach.
+
+18
+00:02:32.725 --> 00:02:43.325
+And in 2025, a randomized trial found that unrestricted GPT-4 raised practice scores, but lowered later exam scores taken without it.
+
+19
+00:02:44.725 --> 00:02:47.600
+That's the pressure CEAU responds to.
+
+20
+00:02:48.050 --> 00:02:56.300
+Create and Scaffold: the learner uses AI to get a working first version fast. It's the starting point, not the deliverable.
+
+21
+00:02:56.750 --> 00:03:02.475
+Evaluate: is the AI's result actually correct? What's missing, wrong or fragile?
+
+22
+00:03:02.925 --> 00:03:08.675
+Analyze: why does it work? The learner dissects one piece and explains it in their own words.
+
+23
+00:03:09.125 --> 00:03:16.400
+Understand and Refine: the learner changes or extends it by hand, without AI. That's the mastery check.
+
+24
+00:03:16.850 --> 00:03:26.450
+Roughly twenty percent of the effort goes to creating, and eighty to judgment. That split is a design heuristic we still have to test, not a finding.
+
+25
+00:03:27.850 --> 00:03:30.375
+These theories aren't just academic.
+
+26
+00:03:30.825 --> 00:03:38.125
+Khan Academy and Carnegie Learning build on mastery learning. Duolingo builds on spaced retrieval practice.
+
+27
+00:03:38.575 --> 00:03:51.700
+The University of Hong Kong organizes teaching around constructive alignment. Minerva University runs every class as active learning, and Arizona State hosts a center built on the ICAP framework.
+
+28
+00:03:52.150 --> 00:04:03.100
+OpenAI's study mode, Claude's learning mode and Google's LearnLM all say they draw on learning science. The evidence that such tools improve learning is still mixed.
+
+29
+00:04:04.500 --> 00:04:16.425
+CEAU began in 2026 as the structure of AI 410, AI Engineering, a course in City University of Seattle's upcoming Bachelor of Science in AI.
+
+30
+00:04:16.875 --> 00:04:29.375
+Jim O'Farrell and Clark Ngo are writing it up as a conceptual paper. A second, empirical study is planned to test whether CEAU evidence predicts what learners can later do on their own.
+
+31
+00:04:29.825 --> 00:04:34.425
+Explore the timeline and the theory map on the CEAU papers site.

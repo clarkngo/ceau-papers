@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CEAU video overview slides</title>
+<style>
+  :root{--bg:#f6f4ef;--paper:#fffdf8;--ink:#1b2430;--muted:#5a6573;--line:#e2ddd2;--navy:#0f2a4a;--gold:#b0841a;
+    --red:#d6455d;--blue:#4a82d6;--dblue:#26507f;--green:#2e9e7a;--amber:#d9a93a;--orange:#ee9a4d;--brown:#8a5a2b;--pink:#b8325f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",system-ui,-apple-system,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  .slide{display:none;position:absolute;inset:0;padding:110px 150px 0}
+  .slide.on{display:block}
+  [data-step]{opacity:0;transform:translateY(14px)}
+  [data-step].shown{opacity:1;transform:none}
+  .bars{display:flex;gap:10px;margin-bottom:34px}.bars i{width:64px;height:12px;border-radius:6px}
+  .eyebrow{font:800 26px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  h1{font:600 118px/1.04 var(--serif);color:var(--navy);margin:0 0 34px}
+  h2{font:600 80px/1.08 var(--serif);color:var(--navy);margin:0 0 54px}
+  .lede{font-size:38px;line-height:1.45;color:var(--muted);max-width:1300px;margin:0}
+  .foot{position:absolute;left:150px;right:150px;bottom:56px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);border-top:2px solid var(--line);padding-top:22px}
+  .foot b{color:var(--ink)}
+  /* pyramids */
+  .pyrs{display:flex;gap:90px;align-items:flex-end}
+  .pyr{flex:1}.pyr svg{width:100%;height:auto;display:block}
+  .pyr .cap{font:700 34px var(--serif);color:var(--navy);margin-top:22px;text-align:center}
+  .pyr .cap span{display:block;font:500 26px var(--sans);color:var(--muted);margin-top:6px}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .card{background:var(--paper);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:22px;padding:40px 40px 44px}
+  .card .yr{font:800 28px var(--sans);color:var(--c);letter-spacing:.06em}
+  .card h3{font:600 48px/1.15 var(--serif);margin:10px 0 8px}
+  .card .who{font:italic 27px var(--sans);color:var(--muted);margin-bottom:20px}
+  .card p{font-size:31px;line-height:1.42;margin:0}
+  .intro{font-size:36px;color:var(--muted);margin:-24px 0 46px}
+  /* flipped */
+  .flip{display:grid;grid-template-columns:760px 1fr;gap:110px;align-items:center}
+  .quote{font:500 52px/1.3 var(--serif);color:var(--navy);border-left:10px solid var(--pink);padding-left:44px}
+  .quote small{display:block;font:500 30px var(--sans);color:var(--muted);margin-top:28px}
+  /* AI shock rows */
+  .rows{display:flex;flex-direction:column;gap:26px}
+  .row{display:grid;grid-template-columns:170px 1fr;gap:36px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:26px 36px}
+  .row .y{font:800 46px var(--sans);color:var(--c)}
+  .row h4{font:700 36px var(--sans);margin:0 0 4px;color:var(--ink)}
+  .row p{font-size:29px;color:var(--muted);margin:0;line-height:1.35}
+  /* CEAU */
+  .ceau{display:grid;grid-template-columns:1.3fr 1.2fr 1.2fr 1.2fr 1.2fr;gap:0;align-items:stretch;margin-top:-10px}
+  .stage{position:relative;padding:36px 30px 34px;border-radius:22px;margin-right:22px;color:#fff;background:var(--navy)}
+  .stage.create{background:transparent;color:var(--ink);border:4px dashed var(--gold)}
+  .stage .n{font:800 26px var(--sans);opacity:.8}
+  .stage h3{font:700 40px/1.12 var(--sans);margin:8px 0 14px}
+  .stage p{font-size:27px;line-height:1.38;margin:0;opacity:.92}
+  .stage.lead{background:transparent;color:var(--navy);padding:36px 30px 34px 0}
+  .stage.lead p{font:600 36px/1.3 var(--serif);opacity:1}
+  .split{display:grid;grid-template-columns:1fr 4fr;gap:22px;margin:42px 0 0 0}
+  .split div{border-top:12px solid var(--c);padding-top:16px;font:800 34px var(--sans);color:var(--c)}
+  .split span{font:500 28px var(--sans);color:var(--muted);margin-left:12px}
+  .caveat{font-size:28px;color:var(--muted);margin-top:26px;border-left:6px solid var(--gold);padding-left:22px}
+  /* adopters */
+  .adopt{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .ad{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:30px 34px}
+  .ad .k{font:800 22px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .ad h4{font:600 38px/1.15 var(--serif);margin:8px 0 16px}
+  .tag{display:inline-block;font:700 24px var(--sans);border:2.5px solid var(--c);color:var(--c);border-radius:999px;padding:4px 18px;margin:0 10px 8px 0}
+  .warn{margin-top:34px;font-size:30px;color:var(--muted);border-left:8px solid var(--gold);padding-left:24px}
+  /* next */
+  .next{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:10px}
+  .nx{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:38px}
+  .nx .d{font:800 28px var(--sans);color:var(--gold);letter-spacing:.06em}
+  .nx h3{font:600 46px/1.15 var(--serif);color:var(--navy);margin:10px 0 14px}
+  .nx p{font-size:29px;line-height:1.4;margin:0;color:var(--muted)}
+  .url{margin-top:56px;font:700 40px var(--sans);color:var(--blue)}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1">
+  <div class="bars"><i style="background:var(--green)"></i><i style="background:var(--amber)"></i><i style="background:var(--red)"></i><i style="background:var(--blue)"></i></div>
+  <div class="eyebrow">A short history of learning taxonomies</div>
+  <h1>From pyramid<br>to process</h1>
+  <p class="lede">How we came to CEAU: from Bloom’s 1956 pyramid to a new design for the age of generative AI.</p>
+  <div class="foot"><span><b>Jim O’Farrell &amp; Clark Ngo</b> · City University of Seattle</span><span>Narrated with a synthetic voice · captions available</span></div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="eyebrow">1956 – 2001</div>
+  <h2>The pyramid</h2>
+  <div class="pyrs">
+    <div class="pyr"><svg viewBox="0 0 700 420" id="p1"></svg><div class="cap">Bloom et al., 1956<span>Knowledge first, Evaluation last</span></div></div>
+    <div class="pyr" data-step="3"><svg viewBox="0 0 700 420" id="p2"></svg><div class="cap">Anderson &amp; Krathwohl, 2001<span>Verbs, with Create on top</span></div></div>
+  </div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="eyebrow">1960s – 1970s</div>
+  <h2>Building blocks</h2>
+  <div class="cards">
+    <div class="card" data-step="2" style="--c:var(--brown)"><div class="yr">1960 · 1961</div><h3>Discovery &amp; the spiral</h3><div class="who">Jerome Bruner</div><p>Learners grasp what they find themselves. Revisit big ideas at greater depth.</p></div>
+    <div class="card" data-step="3" style="--c:var(--orange)"><div class="yr">1930s · 1978</div><h3>Zone of proximal development</h3><div class="who">Lev Vygotsky</div><p>What a learner can do with help, but not yet alone.</p></div>
+    <div class="card" data-step="4" style="--c:var(--green)"><div class="yr">1976</div><h3>Scaffolding</h3><div class="who">Wood, Bruner &amp; Ross</div><p>Temporary support that fades as skill grows.</p></div>
+  </div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="eyebrow">1988 – 2007</div>
+  <h2>Beyond the ladder</h2>
+  <div class="cards">
+    <div class="card" data-step="2" style="--c:var(--green)"><div class="yr">1988</div><h3>Cognitive load</h3><div class="who">John Sweller</div><p>Working memory is limited. Novices need guidance and worked examples.</p></div>
+    <div class="card" data-step="3" style="--c:var(--blue)"><div class="yr">2003</div><h3>Significant learning</h3><div class="who">L. Dee Fink</div><p>Six kinds of learning that interact rather than stack.</p></div>
+    <div class="card" data-step="4" style="--c:var(--navy)"><div class="yr">2007</div><h3>Sociomateriality</h3><div class="who">Wanda Orlikowski</div><p>People and technology are entangled. Study the whole arrangement. <b>Our paper’s anchor.</b></p></div>
+  </div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="eyebrow">2012</div>
+  <h2>Flip it</h2>
+  <div class="flip">
+    <svg viewBox="0 0 700 420" id="p3"></svg>
+    <div class="quote" data-step="2">Start with creating, and find the knowledge you need along the way.<small>Shelley Wright’s idea (paraphrased), “Flipping Bloom’s Taxonomy”, 2012</small></div>
+  </div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="eyebrow">2022 – 2025</div>
+  <h2 style="margin-bottom:40px">The generative AI shock</h2>
+  <div class="rows">
+    <div class="row" style="--c:var(--pink)"><div class="y">2022</div><div><h4>ChatGPT</h4><p>A polished first draft becomes free and instant. Output stops proving understanding.</p></div></div>
+    <div class="row" data-step="2" style="--c:var(--blue)"><div class="y">2023</div><div><h4>Tutors with guardrails</h4><p>Khanmigo and Harvard’s CS50 Duck ask questions instead of giving answers.</p></div></div>
+    <div class="row" data-step="3" style="--c:var(--amber)"><div class="y">2024</div><div><h4>Rules for AI in assessment</h4><p>The AI Assessment Scale; the University of Sydney’s two lanes.</p></div></div>
+    <div class="row" data-step="4" style="--c:var(--red)"><div class="y">2025</div><div><h4>Evidence: AI can harm learning</h4><p>Unrestricted GPT-4 raised practice scores 48% but lowered later no-AI exam scores 17% (Bastani et al., PNAS).</p></div></div>
+  </div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="eyebrow">2026</div>
+  <h2>CEAU: a process, not a pyramid</h2>
+  <div class="ceau">
+    <div class="stage lead"><p>When AI makes creating cheap, the evidence moves to judgment.</p></div>
+    <div class="stage create" data-step="2"><div class="n">1</div><h3>Create / Scaffold</h3><p>Use AI to get a working first version fast. The start, not the deliverable.</p></div>
+    <div class="stage" data-step="3"><div class="n">2</div><h3>Evaluate</h3><p>Is it correct? What’s missing, wrong or fragile?</p></div>
+    <div class="stage" data-step="4"><div class="n">3</div><h3>Analyze</h3><p>Why does it work? Dissect one piece in your own words.</p></div>
+    <div class="stage" data-step="5"><div class="n">4</div><h3>Understand &amp; Refine</h3><p>Change or extend it by hand, without AI.</p></div>
+  </div>
+  <div data-step="6">
+    <div class="split"><div style="--c:var(--gold)">~20%<span>create</span></div><div style="--c:var(--navy)">~80%<span>judgment</span></div></div>
+    <div class="caveat">The 20/80 split is a design heuristic to be tested, not a finding.</div>
+  </div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="eyebrow">Who uses what</div>
+  <h2 style="margin-bottom:44px">Theories in practice</h2>
+  <div class="adopt">
+    <div class="ad" data-step="2"><div class="k">Platforms</div><h4>Khan Academy · Carnegie Learning</h4><span class="tag" style="--c:var(--green)">Mastery learning</span><span class="tag" style="--c:var(--orange)">Scaffolding</span></div>
+    <div class="ad" data-step="2"><div class="k">Platform</div><h4>Duolingo</h4><span class="tag" style="--c:var(--green)">Retrieval practice</span><span class="tag" style="--c:var(--green)">Spacing</span></div>
+    <div class="ad" data-step="3"><div class="k">University</div><h4>University of Hong Kong</h4><span class="tag" style="--c:var(--amber)">Constructive alignment</span><span class="tag" style="--c:var(--blue)">SOLO</span></div>
+    <div class="ad" data-step="3"><div class="k">Universities</div><h4>Minerva · Arizona State</h4><span class="tag" style="--c:var(--green)">Active learning</span><span class="tag" style="--c:var(--green)">ICAP</span></div>
+    <div class="ad" data-step="4"><div class="k">AI platforms</div><h4>ChatGPT study mode · Claude learning mode</h4><span class="tag" style="--c:var(--orange)">Scaffolding</span><span class="tag" style="--c:var(--green)">Metacognition</span></div>
+    <div class="ad" data-step="4"><div class="k">AI platform</div><h4>Google LearnLM</h4><span class="tag" style="--c:var(--green)">Cognitive load</span><span class="tag" style="--c:var(--green)">Active learning</span></div>
+  </div>
+  <div class="warn" data-step="4">Use isn’t proof: evidence that these tools improve learning is still mixed.</div>
+  <div class="foot"><span><b>From pyramid to process</b></span><span>How we came to CEAU</span></div>
+</section>
+
+<section class="slide" id="s9">
+  <div class="eyebrow">What’s next</div>
+  <h2>From a course to two papers</h2>
+  <div class="next">
+    <div class="nx"><div class="d">2026</div><h3>AI 410: AI Engineering</h3><p>CEAU structures the course, part of CityU’s upcoming BS in AI. No learner data yet.</p></div>
+    <div class="nx" data-step="2"><div class="d">2027</div><h3>Paper 1: conceptual</h3><p>A sociomaterial account of learning when AI does the producing.</p></div>
+    <div class="nx" data-step="2"><div class="d">Planned</div><h3>Paper 2: empirical</h3><p>Does CEAU evidence predict what learners can later do alone?</p></div>
+  </div>
+  <div class="url" data-step="3">clarkngo.github.io/ceau-papers</div>
+  <div class="foot"><span><b>Jim O’Farrell &amp; Clark Ngo</b> · City University of Seattle</span><span>Narrated with a synthetic voice</span></div>
+</section>
+
+<script>
+var NS='http://www.w3.org/2000/svg';
+function pyramid(id, labels, color, inverted, hi){
+  var s=document.getElementById(id), n=labels.length, H=400, W=660, x0=20, top=10;
+  labels.forEach(function(lab,i){
+    var row=inverted?i:n-1-i, y=top+row*(H/n), y2=y+H/n-4, f=function(k){return W*(0.3+0.7*k/n);};
+    var wT=inverted?f(n-row):f(row), wB=inverted?f(n-row-1):f(row+1), cx=x0+W/2;
+    var p=document.createElementNS(NS,'polygon');
+    p.setAttribute('points',[[cx-wT/2,y],[cx+wT/2,y],[cx+wB/2,y2],[cx-wB/2,y2]].map(function(q){return q.join(',');}).join(' '));
+    p.setAttribute('fill',color); p.setAttribute('fill-opacity', i===hi?1:0.18+0.5*i/(n-1)); s.appendChild(p);
+    var t=document.createElementNS(NS,'text'); t.setAttribute('x',cx); t.setAttribute('y',(y+y2)/2+10); t.setAttribute('text-anchor','middle');
+    t.setAttribute('font-size',28); t.setAttribute('font-family','Helvetica Neue, sans-serif'); t.setAttribute('font-weight', i===hi?800:600);
+    t.setAttribute('fill', i===hi?'#fff':'#1b2430'); t.textContent=lab; s.appendChild(t);
+  });
+}
+pyramid('p1',['Knowledge','Comprehension','Application','Analysis','Synthesis','Evaluation'],'#8a5a2b',false,5);
+pyramid('p2',['Remember','Understand','Apply','Analyze','Evaluate','Create'],'#2f6db5',false,5);
+pyramid('p3',['Create','Evaluate','Analyze','Apply','Understand','Remember'],'#b8325f',true,0);
+function show(){
+  var m=(location.hash||'#s1-1').slice(1).split('-'), id=m[0], step=+m[1]||1;
+  document.querySelectorAll('.slide').forEach(function(s){ s.classList.toggle('on', s.id===id); });
+  document.querySelectorAll('#'+id+' [data-step]').forEach(function(e){ e.classList.toggle('shown', +e.dataset.step<=step); });
+}
+addEventListener('hashchange',show); show();
+</script>
+</body>
+</html>
