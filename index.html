@@ -13,7 +13,10 @@
   }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Calibri,sans-serif; }
-  .wrap { max-width:960px; margin:0 auto; padding:2.2rem 1.2rem 3rem; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 1.2rem 3rem; }
+  nav.top { display:flex; gap:1rem; flex-wrap:wrap; font-size:.88rem; padding:1rem 0 1.4rem; color:var(--muted); }
+  nav.top a { color:var(--muted); text-decoration:none; } nav.top a:hover { color:var(--ink); text-decoration:underline; }
+  nav.top a[aria-current] { color:var(--ink); font-weight:600; }
   header p.eyebrow { margin:0; text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; color:var(--muted); font-weight:600; }
   h1 { margin:.2rem 0 .4rem; font-size:2rem; color:var(--navy); line-height:1.2; }
   .lede { color:var(--muted); max-width:62ch; margin:0; }
@@ -43,6 +46,9 @@
 </head>
 <body>
 <div class="wrap">
+<nav class="top" aria-label="Site">
+  <a href="./" aria-current="page">CEAU papers</a><a href="#video">Video</a><a href="timeline.html">Timeline</a><a href="theory-map.html">Theory map</a><a href="theory-map.html#adopters">Who uses what</a><a href="defense-guide.html">Defense guide</a>
+</nav>
 <header>
   <p class="eyebrow">City University of Seattle · School of Technology and Computing</p>
   <h1>CEAU papers</h1>

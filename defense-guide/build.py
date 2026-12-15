@@ -3,17 +3,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import GLOSS, QA, Q
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EX = os.path.expanduser('~/.claude/skills/defense-guide/reference/example-garch-defense-guide.html')
-OUT = '/Users/clark/stc-transformation/ceau-paper-defense-guide.html'
-L = open(EX).read().split('\n')
-def lines(a, b): return '\n'.join(L[a-1:b])
+OUT = os.path.join(os.path.dirname(HERE), 'defense-guide.html')  # the CEAU papers site copy
+# Template = the last built page. Its CSS and scripts were cut from the defense-guide skill's GARCH example,
+# whose line numbers have since moved, so we keep them from the built page and regenerate only the content.
+T = open(OUT).read()
 e = lambda s: html.escape(s, quote=False)
-
-css = lines(15, 360)  # inside <style>, without the tags
-assert L[13].strip() == '<style>' and L[360].strip() == '</style>'
-css = css.replace("/* Layout: a study binder. Sticky contents rail on the left (desktop), one reading column;\n     original model = blue, revised model = orange, a breach/loss = red. */",
- "/* Layout: a study binder. Sticky contents rail on the left (desktop), one reading column;\n     Research Charter = blue, master draft manuscript = orange, a failure/missing cost = red. */")
-css += """
+css = T[T.index('<style>\n') + 8 : T.index('\n</style>')]
+EXTRA = """
   /* CEAU guide additions */
   .sw-card { font: inherit; color: var(--ink); background: var(--paper); text-align: left; cursor: pointer; }
   .sw-card[aria-pressed="true"] { border-color: var(--rev); box-shadow: inset 3px 0 0 var(--rev); background: var(--card); }
@@ -29,7 +25,14 @@ css += """
   .viz .ah2 { fill: var(--ink); }
   .ans .sayline { font-family: var(--display); font-size: 1.02rem; }
   .tbl table.map td, .tbl table.map th { white-space: normal; text-align: left; vertical-align: top; }
+  h3.sub { font: 600 1.15rem var(--display); margin: 28px 0 10px; }
+  blockquote.draft { margin: 8px 0 14px; padding: 14px 18px; border-left: 4px solid var(--rev); background: var(--tint); border-radius: 0 8px 8px 0; font-size: 0.97rem; line-height: 1.6; max-width: 76ch; }
+  #novices .recipe { margin: 6px 0 10px; } #novices .recipe > div { font-family: var(--body); font-weight: 700; }
+  #novices .tbl { margin: 8px 0 10px; }
 """
+for rule in EXTRA.strip('\n').split('\n'):
+    if rule.strip() and rule not in css:
+        css += '\n' + rule
 
 body = open(os.path.join(HERE, 'body.html')).read().replace('class="ah"/>', 'class="ah2"/>')
 
@@ -72,68 +75,11 @@ for k in Q:
 for k in [x.split('"')[0] for x in body.split('data-quiz="')[1:]]:
     assert k in Q, k
 
-script1 = """<script>
-(function () {
-  // ---------- Feel the framework: the charter's mango-pricing example ----------
-  var on = [false, false, false, false];
-  var cards = Array.prototype.slice.call(document.querySelectorAll("#stageSwitches .sw-card"));
-  var setting = document.getElementById("setting");
-  var PRE = { copy: [0, 0, 0, 0], "catch": [1, 1, 0, 0], full: [1, 1, 1, 1] };
-  var CH = {
-    laptop: "Evidence channel: a chat log, an annotated AI response and written reasoning. Watch for gaming: a typed reflection can itself be polished by AI (poor-fit criterion 6), so corroborate it.",
-    phone: "Evidence channel: a short voice explanation and a locally completed task. A rubric that demands a written chat record would exclude this learner (P5, poor-fit criterion 4).",
-    elder: "Evidence channel: how the community knowledge holder's advice changed the price, and why the final choice is legitimate. Deferring respectfully can show judgment as well as a direct critique (P3, poor-fit criterion 5)."
-  };
-  function render() {
-    cards.forEach(function (c, i) { c.setAttribute("aria-pressed", on[i] ? "true" : "false"); c.querySelector(".toggle").classList.toggle("on", on[i]); });
-    var n = on.filter(Boolean).length, profit = on[1] ? 1 : 5;
-    document.getElementById("bProfit").style.width = (profit / 5 * 100) + "%";
-    document.getElementById("vProfit").textContent = "$" + profit;
-    document.getElementById("bProd").style.width = "100%";
-    document.getElementById("vProd").textContent = "same";
-    document.getElementById("bCeau").style.width = (n / 4 * 100) + "%";
-    document.getElementById("vCeau").textContent = n + " / 4";
-    var m;
-    if (n === 0) m = "Copied the AI. The submitted $25 looks exactly like everyone else's, and the learner believes they made $5. Nothing here supports an inference of judgment: the AI did the reasoning (P2).";
-    else if (!on[1] && on[3]) m = "Mixed picture. The learner priced a new product later, but never noticed the missing $4 in this task. Check whether the later task even involved transport before crediting transfer (P7, P8).";
-    else if (!on[1]) m = "Some process evidence, but the missing $4 went unnoticed, so the learner still claims $5. Setting up the task is the cheapest stage when AI is involved (the \\u201c20\\u201d of 20/80).";
-    else if (!on[3]) m = "Caught the missing transport cost: real evidence of judgment in the moment (Evaluate)" + (on[2] ? ", backed by a justified price comparison (Analyze)" : "") + ". Still no sign the judgment lasts or transfers (P7).";
-    else m = "The strongest case: the learner caught the error, " + (on[2] ? "justified the price, " : "") + "and two weeks later priced tomatoes without AI, explaining the transport effect. That is evidence the judgment is theirs and lasts (P6, P7).";
-    document.getElementById("readout").textContent = m + " Product-only grading can't tell any of these learners apart.";
-    document.getElementById("channel").textContent = CH[setting.value];
-  }
-  cards.forEach(function (c, i) { c.addEventListener("click", function () { on[i] = !on[i]; render(); }); });
-  setting.addEventListener("change", render);
-  document.querySelectorAll(".presets .chip").forEach(function (b) {
-    b.addEventListener("click", function () { on = PRE[b.dataset.preset].map(Boolean); render(); });
-  });
-  render();
-""" + lines(2092, 2156).replace(
-    'var catNames = { data: "Data & returns", risk: "Risk & volatility", dist: "Distributions", model: "The models", fit: "Fitting", test: "Testing" };',
-    'var catNames = ' + json.dumps({k: v[0] for k, v in GLOSS.items()}, ensure_ascii=False) + ';') + "\n</script>"
-assert 'catNames = {"theory"' in script1 and script1.rstrip().endswith('})();\n</script>')
-
-quiz = ("<script>\n(function () {\n  // ---------- Mini-quiz bank: a = index of the right option ----------\n  var Q = " + qjs + ";\n" +
-        lines(2318, 2378) + """
-
-  function hbars(id, rows, max, ref, refLabel) {
-    var box = document.getElementById(id); if (!box) return;
-    rows.forEach(function (r) {
-      var d = document.createElement("div"); d.className = "hrow";
-      d.innerHTML = '<span class="hlab">' + r[0] + '</span><div class="htrack">' + (ref ? '<i class="href" style="left:' + (ref / max * 100) + '%"></i>' : "") +
-        '<i class="hfill ' + r[2] + '" style="width:' + (r[1] / max * 100) + '%"></i></div><span class="hval">' + r[3] + '</span>';
-      box.appendChild(d);
-    });
-    if (refLabel) { var n = document.createElement("p"); n.className = "hnote"; n.textContent = refLabel; box.appendChild(n); }
-  }
-  hbars("ratioBars", [["Create/Scaffold", 20, "o", "~20%"], ["Evaluate · Analyze · Understand & Refine", 80, "r", "~80%"]], 100, 0, "The drafts' proposed emphasis. A heuristic, not a measurement.");
-  hbars("srcBars", [["Numbered entries (Appendix B)", 41, "mut", "41"], ["Main reference list entries", 40, "o", "40"], ["Distinct candidate works retained", 36, "r", "36"]], 45);
-})();
-</script>""")
-assert 'tally();' in quiz
-
-fold = lines(2549, 2620).replace('var KEY = "guide-open-v1"', 'var KEY = "ceau-guide-open-v1"')
-assert 'ceau-guide-open-v1' in fold and fold.strip().startswith('<script>') and fold.strip().endswith('</script>')
+# Scripts: kept from the template page; only the quiz bank (var Q = {...};) is regenerated.
+scripts = T[T.index('<script>\n(function () {\n  // ---------- Feel the framework'):T.rindex('</body>')].rstrip('\n')
+qa_i = scripts.index('  var Q = {'); qa_j = scripts.index('};\n', qa_i) + 3
+scripts = scripts[:qa_i] + '  var Q = ' + qjs + ';\n' + scripts[qa_j:]
+assert 'tally();' in scripts and 'ceau-guide-open-v1' in scripts
 
 head = """<!doctype html>
 <html lang="en">
@@ -148,5 +94,7 @@ head = """<!doctype html>
 <style>
 """ + css + "\n</style>\n</head>\n<body>\n"
 
-open(OUT, 'w').write(head + body + "\n" + script1 + "\n" + quiz + "\n" + fold + "\n</body>\n</html>\n")
+body = body.replace('<a href="index.html">STC hub</a> · <a href="jim-paper-clark-workpack.html">Clark\'s work pack</a> · <a href="jim-ofarrell-collaboration.html">Collaboration</a>',
+  '<a href="./">CEAU papers home</a> · <a href="https://clarkngo.github.io/stc-transformation/">STC hub</a> · <a href="https://clarkngo.github.io/stc-transformation/jim-paper-clark-workpack.html">Clark\'s work pack</a> · <a href="https://clarkngo.github.io/stc-transformation/jim-ofarrell-collaboration.html">Collaboration</a>')
+open(OUT, 'w').write(head + body + "\n" + scripts + "\n</body>\n</html>\n")
 print('wrote', OUT, sum(len(v) for v in Q.values()), 'quiz items,', sum(len(v[1]) for v in GLOSS.values()), 'terms,', len(QA), 'Q&A')

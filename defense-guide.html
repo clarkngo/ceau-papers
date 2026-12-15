@@ -371,6 +371,10 @@
   .ans .sayline { font-family: var(--display); font-size: 1.02rem; }
   .tbl table.map td, .tbl table.map th { white-space: normal; text-align: left; vertical-align: top; }
 
+  h3.sub { font: 600 1.15rem var(--display); margin: 28px 0 10px; }
+  blockquote.draft { margin: 8px 0 14px; padding: 14px 18px; border-left: 4px solid var(--rev); background: var(--tint); border-radius: 0 8px 8px 0; font-size: 0.97rem; line-height: 1.6; max-width: 76ch; }
+  #novices .recipe { margin: 6px 0 10px; } #novices .recipe > div { font-family: var(--body); font-weight: 700; }
+  #novices .tbl { margin: 8px 0 10px; }
 </style>
 </head>
 <body>
@@ -412,6 +416,7 @@
         <li><a href="#glossary">Glossary</a></li>
         <li><a href="#numbers">The structure, explained</a></li>
         <li><a href="#review">Reviewing Jim's drafts</a></li>
+        <li><a href="#novices">Proposed: novices</a></li>
         <li><a href="#questions">Tough questions</a></li>
         <li><a href="#words">Say this, not that</a></li>
         <li><a href="#formulas">Framework sheet</a></li>
@@ -1037,6 +1042,30 @@
               </dl>
             </article>
             <article class="term" data-cat="ceau">
+              <h4>Novice track <span class="aka">proposed, 15 Dec</span></h4>
+              <p class="plain">An extension of CEAU for learners with little domain knowledge: predict first, a knowledge check before Evaluate, judgment scaffolds that fade, and two scores.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Not in Charter V5 or Manuscript V2 yet. Proposed in the guide's 'Proposed addition' section for discussion with Jim.</dd>
+                <dt>If asked</dt><dd class="ask">"CEAU doesn't remove the novice gap; it moves the support from producing to judging."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Predict first <span class="aka">novice track</span></h4>
+              <p class="plain">Before prompting the AI, the learner commits to a quick plan or estimate, so they have something of their own to judge the output against.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>In the mango case: list the costs and guess the profit before asking. If the list includes transport, the AI's omission stands out.</dd>
+                <dt>If asked</dt><dd class="ask">"You can't evaluate an answer if you never had an expectation."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
+              <h4>Inflated product <span class="aka">judgment gap</span></h4>
+              <p class="plain">An AI-assisted product that looks better than the learner's own judgment would support.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Shown by reporting a product score and a judgment score side by side; a large gap flags inflation (proposed P9).</dd>
+                <dt>If asked</dt><dd class="ask">"For novices, AI narrows the visible gap and widens the hidden one."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="ceau">
               <h4>Non-applicability <span class="aka">vs poor fit</span></h4>
               <p class="plain">Settings where the full sequence doesn't apply, which is not the same as failing.</p>
               <dl class="facets">
@@ -1047,6 +1076,22 @@
           </div>
           <div class="group" data-group="assess">
             <h3>Assessment</h3>
+            <article class="term" data-cat="assess">
+              <h4>Expertise reversal effect <span class="aka">Kalyuga et al. 2003</span></h4>
+              <p class="plain">Guidance that helps novices becomes redundant, even harmful, for experts. Support should fade as expertise grows.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Why the novice track's scaffolds fade across Guided, Coached and Independent levels.</dd>
+                <dt>If asked</dt><dd class="ask">"The right support depends on what the learner already knows."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="assess">
+              <h4>Jagged frontier <span class="aka">Dell'Acqua et al. 2023</span></h4>
+              <p class="plain">AI is strong on some tasks and weak on others that look similar; users often can't tell which side a task is on.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Consultants using AI did worse on a task just outside the frontier. Novices are least able to see the edge.</dd>
+                <dt>If asked</dt><dd class="ask">"The danger isn't where AI is bad; it's where it's bad and looks good."</dd>
+              </dl>
+            </article>
             <article class="term" data-cat="assess">
               <h4>Authentic assessment</h4>
               <p class="plain">Assessing learners on realistic tasks like the ones they'll face outside the course.</p>
@@ -1372,6 +1417,74 @@
         <div class="quiz" data-quiz="review"></div>
       </section>
 
+      <!-- proposed addition: novices -->
+      <section id="novices">
+        <div class="sec-head">
+          <span class="eyebrow">Proposed addition · 15 Dec 2026</span>
+          <h2>Novices and the judgment gap</h2>
+          <p>The objection: AI augments people who already know the domain, but novices can't judge what it produces, so they'll struggle with Evaluate, Analyze and Understand &amp; Refine. Below are a draft boundary condition, a proposed proposition and a proposed extension of CEAU for novices. <b>None of this is in Charter V5 or Manuscript V2 yet.</b> It's for discussion with Jim.</p>
+        </div>
+
+        <h3 class="sub">What the evidence says</h3>
+        <div class="recipe">
+          <div>Output</div><p>AI lifts novices' output the most: in customer support, the least experienced agents gained about 34% (Brynjolfsson, Li &amp; Raymond, 2023).</p>
+          <div>Judgment</div><p>On a task just outside what AI does well, consultants using AI were about 19 points less likely to be right. They couldn't tell when it was wrong (Dell'Acqua et al., 2023).</p>
+          <div>Learning</div><p>Unrestricted GPT-4 raised practice scores but lowered later exam scores taken without it (Bastani et al., 2025).</p>
+          <div>Self-assessment</div><p>The less people know, the more they overestimate their own performance (Kruger &amp; Dunning, 1999).</p>
+        </div>
+        <p class="read">Put together: for novices, AI narrows the visible gap in products and widens the hidden gap in judgment. Products are inflated and evaluation is weak.</p>
+
+        <h3 class="sub">Draft paragraph for the manuscript</h3>
+        <blockquote class="draft">CEAU assumes the learner can judge what the AI produces, and that assumption is weakest for novices. Field evidence suggests generative AI raises the output of less experienced workers most (Brynjolfsson, Li &amp; Raymond, 2023) while reducing accuracy on tasks just beyond what the AI handles well, where users cannot tell when it is wrong (Dell'Acqua et al., 2023). In education, unrestricted AI access raised practice performance but lowered later unaided performance (Bastani et al., 2025). For novices, AI may therefore narrow the visible gap in products while widening the hidden gap in judgment. CEAU does not remove this gap; it relocates where support is needed. Scaffolding shifts from production to judgment: novices commit to a prediction before prompting, evaluate against supplied criteria, tests or contrasting cases (Schwartz &amp; Bransford, 1998), study worked examples of expert evaluation before attempting it (Renkl &amp; Atkinson, 2003), analyze a bounded part of the output, and refine through small, specified changes made without AI. This support fades as expertise grows (Kalyuga et al., 2003). Prior knowledge is treated as a prerequisite of the Evaluate stage, assessed outside the cycle, not as optional. We therefore expect CEAU's evidential value to depend on prior knowledge, and we state this as a boundary condition rather than assume it away.</blockquote>
+
+        <h3 class="sub">Proposed proposition</h3>
+        <div class="tbl"><table class="map">
+          <tbody>
+            <tr><th>P9 (proposed)</th><td>The evidential value of CEAU depends on learners' prior domain knowledge. Without judgment-focused scaffolds, novices will produce AI-assisted products comparable to those of more knowledgeable peers, but show weaker Evaluate, Analyze and Understand &amp; Refine evidence and weaker delayed unaided transfer. With such scaffolds, the gap should narrow.</td></tr>
+            <tr><th>Measures</th><td>A prior-knowledge pretest; the rate of catching planted errors (Evaluate); explanation quality scored with SOLO levels (Analyze); a delayed no-AI transfer task (Understand &amp; Refine); product score and judgment score reported separately.</td></tr>
+            <tr><th>Supporting evidence</th><td>The gap between product and judgment scores is larger for low-prior-knowledge learners, and narrows with scaffolds.</td></tr>
+            <tr><th>Disconfirming evidence</th><td>Scaffolded novices still miss errors about as often as unscaffolded novices (the scaffolds don't work), or prior knowledge doesn't moderate anything (the boundary isn't needed).</td></tr>
+            <tr><th>Boundary</th><td>Domains where correctness can be checked against criteria (pricing, code, calculations). Less clear for open-ended creative work.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">Alternative: fold this into P6's boundary instead of adding a ninth proposition. Either way, consider adding "scaffolded novices still can't evaluate" as an eighth poor-fit criterion, since it would restrict CEAU in introductory courses.</p>
+
+        <h3 class="sub">Proposed extension: the CEAU novice track</h3>
+        <p>Same four stages, same order. Four additions, shown with the mango example ($25 price, AI forgets $4 of transport).</p>
+        <div class="recipe">
+          <div>1 · Predict first</div><p>Before prompting the AI, the learner lists the costs and guesses the profit. If their list includes transport, the AI's omission stands out. If it doesn't, that's diagnostic too. This is the plan the learner will judge the AI's output against.</p>
+          <div>2 · Knowledge check</div><p>A short check before Evaluate ("Which costs must a seller count?"). This is where Remember lives. A learner who fails is taught first, rather than sent to evaluate blind.</p>
+          <div>3 · Fading scaffolds</div><p>Each judgment stage starts guided and fades as the learner shows they can do it (table below).</p>
+          <div>4 · Two scores</div><p>Report a product score and a judgment score side by side, plus how confident the learner was in the AI's answer before checking it. A polished $25 with no caught error is an inflated product, and the gap makes it visible to both learner and grader.</p>
+        </div>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>Stage</th><th>Guided</th><th>Coached</th><th>Independent</th></tr></thead>
+          <tbody>
+            <tr><td><b>Create / Scaffold</b></td><td>Predict first with a template (list costs, estimate profit)</td><td>Predict first, no template</td><td>Frame the task and prompt freely</td></tr>
+            <tr><td><b>Evaluate</b></td><td>Check against a supplied checklist that includes transport; or compare two AI answers, one flawed</td><td>"One cost is missing. Find it."</td><td>No hint that anything is wrong</td></tr>
+            <tr><td><b>Analyze</b></td><td>Study an expert's worked explanation, then complete its missing step</td><td>Explain one choice, with question prompts</td><td>Justify the price unprompted</td></tr>
+            <tr><td><b>Understand &amp; Refine</b></td><td>A specified change by hand: redo the price with transport at $6</td><td>A new product with the same cost structure, checklist allowed</td><td>Price tomatoes two weeks later, no AI, no checklist</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">Moving up a level: for example, after catching planted errors in two tasks in a row. That rule is a suggestion to be tested, not a finding. The track also bends the 20/80 heuristic: novices likely need more up-front instruction, so the split shouldn't be treated as fixed.</p>
+        <p class="note">Why extend CEAU rather than build a new framework: the stages already name where judgment shows; what novices lack is support, not different stages. A separate framework would split the paper's argument, and CEAU is already used in AI 410, this guide and the site. The cost to name honestly: writing checklists, planted errors and worked examples is extra work for instructors, which is poor-fit criterion 3 (workload).</p>
+
+        <h3 class="sub">Where the six Bloom levels go</h3>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>Revised Bloom (2001)</th><th>Where it lives in CEAU</th></tr></thead>
+          <tbody>
+            <tr><td>Create</td><td>Stage 1, Create / Scaffold (with AI)</td></tr>
+            <tr><td>Evaluate</td><td>Stage 2, the critical gate</td></tr>
+            <tr><td>Analyze</td><td>Stage 3</td></tr>
+            <tr><td>Understand</td><td>Stage 4, Understand &amp; Refine</td></tr>
+            <tr><td>Apply</td><td>Twice: with AI in Stage 1, and by hand, without AI, in Refine</td></tr>
+            <tr><td>Remember</td><td>A prerequisite of Evaluate, checked outside the cycle (the novice track's knowledge check)</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">References to add if adopted: Brynjolfsson, E., Li, D., &amp; Raymond, L. (2023). Generative AI at work (NBER Working Paper 31161). · Dell'Acqua, F., et al. (2023). Navigating the jagged technological frontier (HBS Working Paper 24-013). · Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003). The expertise reversal effect. <i>Educational Psychologist, 38</i>(1). · Kruger, J., &amp; Dunning, D. (1999). Unskilled and unaware of it. <i>JPSP, 77</i>(6). · Renkl, A., &amp; Atkinson, R. K. (2003). Structuring the transition from example study to problem solving. <i>Educational Psychologist, 38</i>(1). · Schwartz, D. L., &amp; Bransford, J. D. (1998). A time for telling. <i>Cognition and Instruction, 16</i>(4). Check each with LibKey before citing.</p>
+        <div class="quiz" data-quiz="additions"></div>
+      </section>
+
       <!-- 8 questions -->
       <section id="questions">
         <div class="sec-head">
@@ -1467,6 +1580,18 @@
               <p>Not for Paper 1: it uses no participant data. Paper 2 must obtain an ethics/IRB determination before recruiting or using any participant data (charter ¶56).</p>
               <p>Analyzing real student work or community feedback for the CEAU case also waits for an applicable ethics determination (ms ¶94).</p>
               <p class="sayline"><b>Say:</b> "Paper 1 is conceptual; nothing with real participants happens before IRB."</p>
+            </div></details>
+          <details><summary><span>Doesn't CEAU only work for people who already know the domain?</span><span class="lvl">novices</span></summary>
+            <div class="ans">
+              <p>It's the strongest objection, and the honest answer is that CEAU depends on prior knowledge. AI lifts novices' <em>output</em> most (Brynjolfsson, Li &amp; Raymond, 2023), but they're the least able to tell when it's wrong (Dell'Acqua et al., 2023), and unrestricted AI can lower later unaided performance (Bastani et al., 2025). So novices are likely to show inflated products and weak evaluation.</p>
+              <p>CEAU doesn't remove that gap; it relocates the support. The proposed novice track adds predict-first, a knowledge check before Evaluate, judgment scaffolds that fade (Kalyuga et al., 2003), and separate product and judgment scores. We'd state the dependence as a boundary condition and a testable proposition (proposed P9), with prior knowledge measured as a moderator in Paper 2. Not yet in the drafts.</p>
+              <p class="sayline"><b>Say:</b> "For novices, CEAU moves the scaffolding from producing to judging, and we test whether that's enough."</p>
+            </div></details>
+          <details><summary><span>Why aren't Remember and Apply stages in CEAU?</span><span class="lvl">design</span></summary>
+            <div class="ans">
+              <p>They aren't dropped, they're absorbed. Remembering is a prerequisite of the Evaluate gate: you can't spot what an AI answer gets wrong without knowing what right looks like. So it's checked outside the cycle (in AI 410, through weekly knowledge checks) rather than performed as a step.</p>
+              <p>Apply happens twice: with AI in Create/Scaffold, and by hand, without AI, in Understand &amp; Refine. Saying this protects CEAU from the cognitive-load objection (Kirschner, Sweller &amp; Clark, 2006): CEAU depends on prior knowledge rather than replacing it.</p>
+              <p class="sayline"><b>Say:</b> "Remember is the entry ticket to Evaluate, and Apply shows up twice; neither is skipped."</p>
             </div></details>
           <details><summary><span>Beyond the paper: where else could CEAU-style evidence apply?</span><span class="lvl">beyond the paper</span></summary>
             <div class="ans">
@@ -2535,6 +2660,63 @@
    ],
    "a": 1,
    "w": "C-E-A-U."
+  }
+ ],
+ "additions": [
+  {
+   "q": "Why are novices the hard case for CEAU?",
+   "o": [
+    "They don't use AI",
+    "AI lifts their output most while they're least able to judge it",
+    "They score higher on everything",
+    "They can't use Create"
+   ],
+   "a": 1,
+   "w": "Inflated product, weak evaluation."
+  },
+  {
+   "q": "What does 'predict first' give a novice?",
+   "o": [
+    "A faster answer",
+    "Something of their own to judge the AI's output against",
+    "A higher product score",
+    "Permission to skip Evaluate"
+   ],
+   "a": 1,
+   "w": "No expectation, no evaluation."
+  },
+  {
+   "q": "Why do the novice scaffolds fade?",
+   "o": [
+    "To save time",
+    "Expertise reversal: support that helps novices gets in experts' way",
+    "Students ask for it",
+    "Rubrics require it"
+   ],
+   "a": 1,
+   "w": "Kalyuga et al. (2003)."
+  },
+  {
+   "q": "What would challenge proposed P9?",
+   "o": [
+    "Novices like the scaffolds",
+    "Scaffolded novices still miss errors as often as unscaffolded ones",
+    "Experts score higher",
+    "Products look polished"
+   ],
+   "a": 1,
+   "w": "Then the scaffolds don't work: a poor-fit signal."
+  },
+  {
+   "q": "Where does Remember live in CEAU?",
+   "o": [
+    "Stage 1",
+    "Nowhere; it's obsolete",
+    "As a prerequisite of Evaluate, checked outside the cycle",
+    "In Analyze"
+   ],
+   "a": 2,
+   "w": "Absorbed, not dropped."
   }
  ],
  "sources": [
