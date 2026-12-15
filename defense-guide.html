@@ -417,6 +417,7 @@
         <li><a href="#numbers">The structure, explained</a></li>
         <li><a href="#review">Reviewing Jim's drafts</a></li>
         <li><a href="#novices">Proposed: novices</a></li>
+        <li><a href="#medium">Proposed: the medium thread</a></li>
         <li><a href="#fink">Proposed: Fink</a></li>
         <li><a href="#questions">Tough questions</a></li>
         <li><a href="#words">Say this, not that</a></li>
@@ -914,6 +915,30 @@
               <dl class="facets">
                 <dt>In our paper</dt><dd>Used as a conceptual mechanism for comparing enactments of the same task under different supports (ms ¶33).</dd>
                 <dt>If asked</dt><dd class="ask">"It's a theory-based warrant for comparing setups, not a causal estimate."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Generation effect <span class="aka">Slamecka &amp; Graf 1978</span></h4>
+              <p class="plain">You remember what you produce yourself better than what you only read.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Why AI that drafts and explains for the learner can cut learning: it takes over the producing that makes memory stick.</dd>
+                <dt>If asked</dt><dd class="ask">"Reading the AI's explanation isn't the same as writing your own."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Illusion of explanatory depth <span class="aka">Rozenblit &amp; Keil 2002</span></h4>
+              <p class="plain">People think they understand how things work far better than they can actually explain.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Fluent AI explanations make the illusion stronger. Analyze and the Post Mortem ask learners to explain in their own words, which exposes it.</dd>
+                <dt>If asked</dt><dd class="ask">"It felt clear until I had to explain it."</dd>
+              </dl>
+            </article>
+            <article class="term" data-cat="theory">
+              <h4>Google effects on memory <span class="aka">Sparrow, Liu &amp; Wegner 2011</span></h4>
+              <p class="plain">The claim that people remember where to find information rather than the information itself when they expect to look it up later. Failed later replications.</p>
+              <dl class="facets">
+                <dt>In our paper</dt><dd>Cite with care. The sturdier finding is Fisher et al. (2015): searching makes people overrate what they know.</dd>
+                <dt>If asked</dt><dd class="ask">"The search finding that holds is the overconfidence one."</dd>
               </dl>
             </article>
             <article class="term" data-cat="theory">
@@ -1502,6 +1527,46 @@
         <div class="quiz" data-quiz="additions"></div>
       </section>
 
+      <!-- proposed addition: the medium thread -->
+      <section id="medium">
+        <div class="sec-head">
+          <span class="eyebrow">Proposed addition · 15 Dec 2026</span>
+          <h2>The medium thread: why AI is a different kind of change</h2>
+          <p>A possible motivation section for the paper, and a defence against "isn't this just another moral panic?". <b>Not in Charter V5 or Manuscript V2 yet.</b> For discussion with Jim. The visual version is on the <a href="timeline.html#medium">timeline</a>.</p>
+        </div>
+        <div class="recipe">
+          <div>Claim</div><p>The brain learns the same way it always has. Each new medium takes over one mental job, and that changes which skills get practised.</p>
+          <div>The break</div><p>Books took storage and search took finding, but learners still did the thinking. Generative AI can do the generating and explaining that produce learning (the generation effect), fluently enough to feel like understanding (the illusion of explanatory depth).</p>
+          <div>So</div><p>Teaching has always responded by asking for what the tool can't do. With AI, that's judgment: Evaluate, Analyze, Refine by hand. That is CEAU.</p>
+        </div>
+
+        <h3 class="sub">What each medium handed off</h3>
+        <div class="tbl"><table class="map">
+          <thead><tr><th>Medium</th><th>Handed off</th><th>Weakens</th><th>Evidence, and how strong</th></tr></thead>
+          <tbody>
+            <tr><td><b>Writing &amp; print</b></td><td>Storage</td><td>Memorising long texts</td><td>Paper beats screens for informational text (Delgado et al., 2018). <b>Solid</b></td></tr>
+            <tr><td><b>Search</b></td><td>Finding</td><td>Remembering what you can look up; judging your own knowledge</td><td>Searching inflates felt knowledge (Fisher et al., 2015). <b>Solid</b>. Google effects on memory (Sparrow et al., 2011). <b>Failed replication</b></td></tr>
+            <tr><td><b>Feeds</b></td><td>Choosing what to attend to</td><td>Sustained attention</td><td>Attention shifts every 40–50 s on screens (Mark, 2023). Phone "brain drain" (Ward et al., 2017). <b>Failed direct replication</b></td></tr>
+            <tr><td><b>Generative AI</b></td><td>Generating, explaining, synthesising</td><td>Producing your own drafts and explanations</td><td>Practice up 48%, no-AI exam down 17% with unrestricted GPT-4; a guarded tutor avoided it (Bastani et al., 2025). <b>Causal</b>. Less effort, shallower reasoning than search (Stadler et al., 2024); others correlational or preprint</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 class="sub">Draft paragraph for the manuscript</h3>
+        <blockquote class="draft">Each new information technology has moved one cognitive task outside the learner: writing moved storage, search engines moved retrieval, and algorithmic feeds moved the selection of what to attend to. Generative AI differs in kind because it can perform the generative and explanatory work through which learning is consolidated (Slamecka &amp; Graf, 1978), and it does so fluently enough to produce an illusion of understanding (Rozenblit &amp; Keil, 2002). Recent experimental evidence suggests that unrestricted access raises performance during practice while lowering later unassisted performance, and that guardrails can prevent this (Bastani et al., 2025). We therefore treat the design of the learning task, not the presence of AI, as the variable that matters, and propose CEAU as a design that requires evidence of the judgment that AI cannot supply on the learner's behalf.</blockquote>
+
+        <h3 class="sub">Guard rails for the argument</h3>
+        <div class="tbl"><table class="map">
+          <tbody>
+            <tr><th>Do</th><td>Say "the tool changes what gets practised". Cite causal evidence first (Bastani), and label correlational or preprint work as such.</td></tr>
+            <tr><th>Do</th><td>Acknowledge the history of media panics, from Socrates on writing onwards, and the failed replications.</td></tr>
+            <tr><th>Don't</th><td>Claim AI "damages brains" or lean on the MIT EEG preprint (n = 54) as proof.</td></tr>
+            <tr><th>Don't</th><td>Cite Google effects on memory or the phone brain drain without saying they failed to replicate.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="read">Key references: Bastani et al. (2025), <i>PNAS</i>; Fisher, Goddu &amp; Keil (2015), <i>JEP: General</i>; Stadler, Bannert &amp; Sailer (2024), <i>Computers in Human Behavior</i>; Slamecka &amp; Graf (1978); Rozenblit &amp; Keil (2002); Bjork (1994). The full list is in the timeline's sources. Check each with LibKey.</p>
+        <div class="quiz" data-quiz="medium"></div>
+      </section>
+
       <!-- proposed addition: Fink -->
       <section id="fink">
         <div class="sec-head">
@@ -1657,6 +1722,12 @@
               <p>They aren't dropped, they're absorbed. Remembering is a prerequisite of the Evaluate gate: you can't spot what an AI answer gets wrong without knowing what right looks like. So it's checked outside the cycle (in AI 410, through weekly knowledge checks) rather than performed as a step.</p>
               <p>Apply happens twice: with AI in Create/Scaffold, and by hand, without AI, in Understand &amp; Refine. Saying this protects CEAU from the cognitive-load objection (Kirschner, Sweller &amp; Clark, 2006): CEAU depends on prior knowledge rather than replacing it.</p>
               <p class="sayline"><b>Say:</b> "Remember is the entry ticket to Evaluate, and Apply shows up twice; neither is skipped."</p>
+            </div></details>
+          <details><summary><span>People panicked about writing, calculators and Google too. Isn't this just another moral panic?</span><span class="lvl">alternatives</span></summary>
+            <div class="ans">
+              <p>Partly, and the paper should say so. Socrates worried that writing would weaken memory, and several famous findings about search and phones (Google effects on memory, the smartphone "brain drain") failed to replicate. CEAU doesn't claim AI damages brains.</p>
+              <p>The claim is narrower: each medium takes over one mental job and changes what gets practised. Books took storage and search took finding, but learners still did the thinking. Generative AI can do the generating and explaining that produce learning. The strongest evidence so far is causal: unrestricted GPT-4 raised practice scores but lowered later no-AI exam scores, and a guarded tutor didn't (Bastani et al., 2025). So the design of the task, not the tool, decides the outcome, and CEAU is a design.</p>
+              <p class="sayline"><b>Say:</b> "Not a panic about the tool; a design response to what it lets learners skip."</p>
             </div></details>
           <details><summary><span>Why not just use Fink's taxonomy instead of CEAU?</span><span class="lvl">alternatives</span></summary>
             <div class="ans">
@@ -2788,6 +2859,52 @@
    ],
    "a": 2,
    "w": "Absorbed, not dropped."
+  }
+ ],
+ "medium": [
+  {
+   "q": "What did search engines mainly take off our hands?",
+   "o": [
+    "Storage",
+    "Finding (retrieval)",
+    "Generating explanations",
+    "Choosing what to attend to"
+   ],
+   "a": 1,
+   "w": "Books took storage; search took finding."
+  },
+  {
+   "q": "Why is generative AI a different kind of change?",
+   "o": [
+    "It's faster",
+    "It can do the generating and explaining that produce learning",
+    "It's more popular",
+    "It replaces books"
+   ],
+   "a": 1,
+   "w": "Generation effect: producing is what makes it stick."
+  },
+  {
+   "q": "Which search finding holds up best?",
+   "o": [
+    "Google effects on memory",
+    "Searching inflates people's sense of their own knowledge",
+    "Phones drain working memory",
+    "Screens erase memory"
+   ],
+   "a": 1,
+   "w": "Fisher, Goddu & Keil 2015."
+  },
+  {
+   "q": "What is CEAU's claim about AI and cognition?",
+   "o": [
+    "AI damages brains",
+    "The tool changes what gets practised, so assessment must ask for judgment",
+    "AI should be banned",
+    "Nothing changes"
+   ],
+   "a": 1,
+   "w": "Defensible, not alarmist."
   }
  ],
  "fink": [
